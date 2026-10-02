@@ -6,7 +6,7 @@ import UIEventBus from '../UI/EventBus';
  *
  * The scene's lighting is baked into its textures, so instead of real lights we
  * patch the baked materials' shaders: at night every texel is darkened to a cool
- * ambient and re-lit by a soft light pool from the monitor glow.
+ * ambient and re-lit by soft light pools from the monitor and the desk lamp.
  * uNight blends between the original day look (0) and the night look (1).
  */
 
@@ -14,6 +14,8 @@ import UIEventBus from '../UI/EventBus';
 export const nightUniforms = {
     uNight: { value: 0 },
     uScreenPos: { value: new THREE.Vector3(0, 900, 650) },
+    // Set by Props to just below the desk lamp's bulb
+    uLampPos: { value: new THREE.Vector3(-2950, -60, -880) },
 };
 
 const VERTEX_HEAD = /* glsl */ `
@@ -28,6 +30,7 @@ vNightWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
 const FRAGMENT_HEAD = /* glsl */ `
 uniform float uNight;
 uniform vec3 uScreenPos;
+uniform vec3 uLampPos;
 varying vec3 vNightWorldPos;
 
 vec3 lightPool(vec3 lightPos, vec3 color, float radius) {
@@ -38,7 +41,8 @@ vec3 lightPool(vec3 lightPos, vec3 color, float radius) {
 vec3 applyNight(vec3 day) {
     vec3 ambient = vec3(0.06, 0.075, 0.16);
     vec3 screen = lightPool(uScreenPos, vec3(0.55, 0.85, 0.95) * 1.9, 1500.0);
-    return mix(day, day * (ambient + screen), uNight);
+    vec3 lamp = lightPool(uLampPos, vec3(1.0, 0.66, 0.36) * 2.2, 1250.0);
+    return mix(day, day * (ambient + screen + lamp), uNight);
 }
 `;
 
