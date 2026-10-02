@@ -171,7 +171,7 @@ export const projects: Project[] = [
     name: 'Laporin Aja!',
     logo: logo('laporinaja.png'),
     date: 'Aug 2025',
-    event: 'GEMASTIK XVIII 2025',
+    event: 'GEMASTIK XVIII 2025 (Software Development)',
     team: 'Built with @AncungAulia',
     summary:
       'A public complaint platform for Yogyakarta residents. Citizens can report problems like broken street lights, polluted rivers or crime through the website or WhatsApp, track the status of each report, and upvote reports from others so the most urgent issues rise to the top.',
@@ -204,6 +204,7 @@ export type Achievement = {
   date: string
   project: string
   prize?: string
+  badge?: string // defaults to a trophy
 }
 
 export const achievements: Achievement[] = [
@@ -234,5 +235,12 @@ export const achievements: Achievement[] = [
     date: 'May 2026',
     project: 'PassChick',
     prize: '$250',
+  },
+  {
+    title: 'UGM Representative',
+    event: 'GEMASTIK XVIII 2025 (Software Development)',
+    date: 'Aug 2025',
+    project: 'Laporin Aja!',
+    badge: '🎖️',
   },
 ]

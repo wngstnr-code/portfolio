@@ -46,7 +46,7 @@ export default function Experience() {
         {achievements.map((a) => (
           <li key={a.event + a.title}>
             <span className="trophy" aria-hidden>
-              🏆
+              {a.badge ?? '🏆'}
             </span>
             <div>
               <b>{a.title}</b> · {a.event}
