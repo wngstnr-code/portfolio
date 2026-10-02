@@ -31,6 +31,7 @@ export default function Projects() {
           <img src={p.logo} alt={`${p.name} logo`} width={56} height={56} />
           <h1>{p.name}</h1>
         </div>
+        <p className="role">{p.role}</p>
         <p className="muted">
           {p.date}
           {p.event && ` · ${p.event}`}

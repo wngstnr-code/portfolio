@@ -5,6 +5,9 @@ const hackathons = projects
   .filter((p) => p.event)
   .sort((a, b) => Date.parse(`1 ${b.date}`) - Date.parse(`1 ${a.date}`))
 
+const totalPrize = achievements.reduce((sum, a) => sum + (a.prizeUsd ?? 0), 0)
+const wins = achievements.filter((a) => a.prizeUsd).length
+
 // A project can be submitted to several events, written as "Event A · Event B"
 const eventCount = hackathons.reduce((n, p) => n + p.event!.split(' · ').length, 0)
 
@@ -50,6 +53,9 @@ export default function Experience() {
       {organizations.map(renderJob)}
 
       <h2>Achievements</h2>
+      <p className="prize-total">
+        💰 <b>${totalPrize.toLocaleString('en-US')}</b> in hackathon prizes from {wins} awards
+      </p>
       <ul className="achievements">
         {achievements.map((a) => (
           <li key={a.event + a.title}>

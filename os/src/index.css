@@ -129,6 +129,7 @@ a { color: var(--navy); }
 .job + .job { border-top: 2px groove var(--light); }
 .entry-title { font-size: 18px; margin: 4px 0 2px; }
 .job p { margin: 0 0 4px; }
+.prize-total { font-size: 20px; margin: 0 0 10px !important; }
 .achievements { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .achievements li { display: flex; gap: 10px; padding: 8px 10px; background: #ffffe1; border: 1px solid var(--dark); }
 .achievements .muted { font-size: 16px; margin-top: 2px; }
@@ -160,6 +161,7 @@ a { color: var(--navy); }
   object-fit: contain; padding: 4px; background: #fff; box-shadow: var(--sunken); flex: none;
 }
 .project-head h1 { margin: 0; }
+.role { font-weight: 700; margin: 0 0 2px !important; }
 .list button.active .muted { color: var(--light); }
 
 /* Taskbar */

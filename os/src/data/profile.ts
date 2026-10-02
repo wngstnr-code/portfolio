@@ -29,6 +29,7 @@ export const profile = {
 
 export type Project = {
   name: string
+  role: string
   logo: string
   date: string
   summary: string
@@ -46,6 +47,7 @@ const logo = (file: string) => `${import.meta.env.BASE_URL}logos/${file}`
 export const projects: Project[] = [
   {
     name: 'Tarkam',
+    role: 'Full Stack Engineer',
     logo: logo('tarkam.png'),
     date: 'Jul 2026',
     event: 'Tether Developers Cup 2026',
@@ -58,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     name: 'PassChick',
+    role: 'Backend Engineer',
     logo: logo('passchick.png'),
     date: 'Apr 2026',
     event: 'Monad Blitz Jogja · Celo Proof of Ship',
@@ -70,6 +73,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Snitch',
+    role: 'Backend & Smart Contract Engineer',
     logo: logo('snitch.svg'),
     date: 'Aug 2026',
     event: 'ChainHack 2026 by CCACC',
@@ -82,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Nokturn',
+    role: 'Smart Contract Engineer',
     logo: logo('nokturn.svg'),
     date: 'Sep 2026',
     event: 'Arbitrum Open House Singapore Buildathon',
@@ -93,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Dayzro',
+    role: 'Full Stack Engineer',
     logo: logo('dayzro.svg'),
     date: 'Sep 2026',
     event: 'Arc Microgrants',
@@ -104,6 +110,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Reckonz',
+    role: 'Backend & Smart Contract Engineer',
     logo: logo('reckonz.svg'),
     date: 'Aug 2026',
     event: 'X Layer AI Season Hackathon (AI-RWA track)',
@@ -115,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Corolary',
+    role: 'Backend & Smart Contract Engineer',
     logo: logo('corolary.svg'),
     date: 'Aug 2026',
     event: 'BUIDL CTC 2026 Fall',
@@ -126,6 +134,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Cachet',
+    role: 'Backend & Frontend Engineer',
     logo: logo('cachet.svg'),
     date: 'Jul 2026',
     event: 'OKX.AI Genesis Hackathon',
@@ -137,6 +146,7 @@ export const projects: Project[] = [
   },
   {
     name: 'SealedFi',
+    role: 'Backend & Frontend Engineer',
     logo: logo('sealedfi.svg'),
     date: 'Jul 2026',
     event: 'Flare Summer Signal',
@@ -148,6 +158,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Tanur',
+    role: 'Full Stack Engineer',
     logo: logo('tanur.svg'),
     date: 'Jul 2026',
     event: 'APAC Stellar Hackathon 2026',
@@ -159,6 +170,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Traffic Volume Prediction',
+    role: 'Machine Learning Engineer',
     logo: logo('traffic-knn.svg'),
     date: 'Mar 2026',
     summary:
@@ -168,6 +180,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Laporin Aja!',
+    role: 'Frontend Engineer',
     logo: logo('laporinaja.png'),
     date: 'Aug 2025',
     event: 'GEMASTIK XVIII 2025 (Software Development)',
@@ -217,6 +230,7 @@ export type Achievement = {
   date: string
   project: string
   prize?: string
+  prizeUsd?: number
   note?: string
   badge?: string // defaults to a trophy
 }
@@ -228,6 +242,7 @@ export const achievements: Achievement[] = [
     date: 'Jul 2026',
     project: 'Tarkam',
     prize: '$6,000 ($5,000 overall + $1,000 track)',
+    prizeUsd: 6000,
   },
   {
     title: '1st Place',
@@ -235,6 +250,7 @@ export const achievements: Achievement[] = [
     date: 'Apr 2026',
     project: 'PassChick',
     prize: '$600',
+    prizeUsd: 600,
   },
   {
     title: '3rd Place',
@@ -242,6 +258,7 @@ export const achievements: Achievement[] = [
     date: 'Aug 2026',
     project: 'Snitch',
     prize: '$700',
+    prizeUsd: 700,
   },
   {
     title: 'Top 10',
@@ -250,6 +267,7 @@ export const achievements: Achievement[] = [
     project: 'PassChick',
     note: '1st ranked project from Indonesia',
     prize: '$250',
+    prizeUsd: 250,
   },
   {
     title: 'UGM Representative',
