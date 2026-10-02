@@ -4,6 +4,7 @@ import Taskbar from './components/Taskbar.tsx'
 import { ComputerIcon } from './components/icons.tsx'
 import { apps, appById, type AppId } from './apps/registry.tsx'
 import { useCompact } from './useCompact.ts'
+import { visitorNumber } from './guestbook.ts'
 
 type OpenWindow = { id: AppId; x: number; y: number; z: number; minimized: boolean; maximized: boolean }
 type Phase = 'booting' | 'desktop' | 'shutdown'
@@ -87,7 +88,11 @@ export default function App() {
 
   // Greet visitors with the About window once booted
   useEffect(() => {
-    if (phase === 'desktop') launch('about')
+    if (phase === 'desktop') {
+      launch('about')
+      // Count this visit once per session (shown in the Guestbook)
+      visitorNumber()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase])
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { achievements, education, profile, projects } from '../data/profile.ts'
 import type { AppContext, AppId } from './registry.tsx'
+import { setAdminToken } from '../guestbook.ts'
 
 type Line = { id: number; content: ReactNode }
 
@@ -16,6 +17,7 @@ const OPENABLE: Record<string, AppId> = {
   projects: 'projects',
   experience: 'experience',
   contact: 'contact',
+  guestbook: 'guestbook',
 }
 
 const COMMANDS: [string, string][] = [
@@ -28,7 +30,8 @@ const COMMANDS: [string, string][] = [
   ['education', 'Where I study'],
   ['contact', 'How to reach me'],
   ['cv', 'Open my résumé'],
-  ['open <app>', 'Open a window: about, projects, experience, contact'],
+  ['open <app>', 'Open a window: about, projects, experience, contact, guestbook'],
+  ['guestbook', 'Sign my guestbook'],
   ['sudo hire wangsit', 'You know you want to'],
   ['dir', 'List files'],
   ['cls', 'Clear the screen'],
@@ -121,6 +124,20 @@ function run(raw: string, ctx: AppContext): ReactNode | 'clear' {
       if (!profile.resumeUrl) return 'Résumé coming soon.'
       window.open(profile.resumeUrl, '_blank', 'noopener')
       return 'Opening résumé...'
+    case 'guestbook':
+      ctx.launch('guestbook')
+      return 'Opening guestbook...'
+    // Owner-only: stores the guestbook admin token in this browser (not listed in help)
+    case 'admin':
+      if (args[0] === 'login' && args[1]) {
+        setAdminToken(args[1])
+        return 'Admin token saved. Reopen the Guestbook to reply to or delete messages.'
+      }
+      if (args[0] === 'logout') {
+        setAdminToken(null)
+        return 'Admin token removed from this browser.'
+      }
+      return 'Usage: admin login <token> | admin logout'
     case 'open': {
       const id = OPENABLE[arg.toLowerCase()]
       if (!id) return `Cannot open "${arg}". Try: ${Object.keys(OPENABLE).join(', ')}`

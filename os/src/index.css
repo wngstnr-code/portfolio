@@ -171,6 +171,41 @@ a { color: var(--navy); }
   color: inherit; font: inherit; caret-color: #c0c0c0;
 }
 
+/* Guestbook */
+.guestbook { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 8px; background: var(--face); }
+.gb-form fieldset { margin: 0; padding: 6px 10px 10px; border: 2px groove var(--light); display: grid; gap: 6px; }
+.gb-form label { display: grid; gap: 2px; font-size: 16px; }
+.gb-form input, .gb-form textarea, .gb-reply-form textarea {
+  font: inherit; font-size: 16px; padding: 3px 6px; border: 0; background: #fff; box-shadow: var(--sunken); resize: none;
+}
+.gb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gb-actions { grid-template-columns: 1fr auto auto; align-items: center; }
+.gb-stickers { display: flex; flex-wrap: wrap; gap: 2px; }
+.gb-stickers button { width: 30px; height: 28px; padding: 0; border: 0; background: var(--face); box-shadow: var(--raised); font-size: 16px; }
+.gb-stickers button.pressed { box-shadow: var(--pressed); background: var(--light); }
+.gb-count { font-size: 14px; }
+.gb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.gb-status { margin: 0; font-size: 15px; }
+.gb-status.ok { color: #006000; }
+.gb-status.error { color: #b00000; }
+.gb-list { flex: 1; min-height: 0; overflow: auto; background: #fff; padding: 4px 8px; }
+.gb-empty { text-align: center; margin: 24px 0; color: var(--muted); }
+.gb-entry { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dotted var(--shadow); }
+.gb-sticker { font-size: 26px; line-height: 1; }
+.gb-body { flex: 1; min-width: 0; }
+.gb-body header { font-size: 16px; }
+.gb-body p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.gb-reply { margin-top: 6px !important; padding: 4px 8px; background: #ffffe1; border-left: 3px solid var(--navy); font-size: 16px; }
+.gb-reply-form { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-top: 6px; align-items: start; }
+.gb-admin { display: flex; gap: 6px; margin-top: 6px; }
+.gb-admin .btn, .gb-reply-form .btn { min-width: 0; padding: 2px 10px; font-size: 15px; }
+.gb-footer { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.lcd.small { font-size: 22px; padding: 0 6px; }
+@media (max-width: 700px) {
+  .gb-row { grid-template-columns: 1fr; }
+  .gb-actions { grid-template-columns: 1fr auto; }
+}
+
 /* Task Manager */
 .taskmgr { display: flex; flex-direction: column; height: 100%; padding: 8px; background: var(--face); gap: 6px; }
 .tabs { display: flex; gap: 2px; padding-left: 4px; }

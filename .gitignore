@@ -9,3 +9,5 @@ static/os/
 
 # source files (copied into os/public)
 assets/
+.vercel
+.env*

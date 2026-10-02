@@ -92,6 +92,18 @@ export function TerminalIcon(p: IconProps) {
   )
 }
 
+export function BookIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M5 4h20v24H5z" fill="#800000" stroke="#000" />
+      <path d="M8 4v24" stroke="#400000" strokeWidth="2" />
+      <rect x="12" y="8" width="10" height="6" fill="#ffe14a" stroke="#000" />
+      <path d="M25 6h2v22H8" fill="none" stroke="#fff" />
+      <path d="M14 20l6-6 2 2-6 6h-2z" fill="#fff" stroke="#000" />
+    </Svg>
+  )
+}
+
 export function TaskManagerIcon(p: IconProps) {
   return (
     <Svg {...p}>
