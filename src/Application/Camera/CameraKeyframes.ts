@@ -19,8 +19,8 @@ export class CameraKeyframeInstance {
 
 const keys: { [key in CameraKey]: CameraKeyframe } = {
     idle: {
-        position: new THREE.Vector3(-20000, 12000, 20000),
-        focalPoint: new THREE.Vector3(0, -1000, 0),
+        position: new THREE.Vector3(-13000, 8500, 13000),
+        focalPoint: new THREE.Vector3(0, -700, 0),
     },
     monitor: {
         position: new THREE.Vector3(0, 950, 2000),
@@ -92,10 +92,14 @@ export class DeskKeyframe extends CameraKeyframeInstance {
     }
 
     update() {
+        // How far the view turns towards the mouse: the focal point swings much
+        // further than the camera moves, so it feels like turning your head
+        const LOOK_X = 2.5;
+        const LOOK_Y = 1.6;
         this.targetFoc.x +=
-            (this.mouse.x - this.sizes.width / 2 - this.targetFoc.x) * 0.05;
+            ((this.mouse.x - this.sizes.width / 2) * LOOK_X - this.targetFoc.x) * 0.05;
         this.targetFoc.y +=
-            (-(this.mouse.y - this.sizes.height) - this.targetFoc.y) * 0.05;
+            (-(this.mouse.y - this.sizes.height) * LOOK_Y - this.targetFoc.y) * 0.05;
 
         this.targetPos.x +=
             (this.mouse.x - this.sizes.width / 2 - this.targetPos.x) * 0.025;
@@ -126,9 +130,9 @@ export class IdleKeyframe extends CameraKeyframeInstance {
         this.position.x =
             Math.sin((this.time.elapsed + 19000) * 0.00008) * this.origin.x;
         this.position.y =
-            Math.sin((this.time.elapsed + 1000) * 0.000004) * 4000 +
+            Math.sin((this.time.elapsed + 1000) * 0.000004) * 2600 +
             this.origin.y -
-            3000;
+            2000;
         this.position.z = this.position.z;
     }
 }
