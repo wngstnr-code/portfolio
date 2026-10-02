@@ -68,8 +68,19 @@ export class ComputerAudio extends AudioSource {
     }
 }
 
+// Background music comes in as the startup sound fades, then fades up
+const MUSIC_DELAY = 3000;
+const MUSIC_FADE = 4000;
+// Music volume relative to the rain at every camera position. Above 1 because the rain
+// covers the whole spectrum and would otherwise mask a soft pad.
+const MUSIC_LEVEL = 1.4;
+// The music is muffled less than the rain, so it stays clear while using the computer
+const MUSIC_CUTOFF_SCALE = 2.5;
+
 export class AmbienceAudio extends AudioSource {
     poolKey: string;
+    musicKey: string;
+    musicStart = 0;
 
     constructor(manager: AudioManager) {
         super(manager);
@@ -87,12 +98,25 @@ export class AmbienceAudio extends AudioSource {
                 volume: 0.4,
                 randDetuneScale: 0,
             });
+            setTimeout(() => {
+                this.musicKey = this.manager.playAudio('music', {
+                    volume: 0.0001,
+                    loop: true,
+                    randDetuneScale: 0,
+                    filter: {
+                        type: 'lowpass',
+                        frequency: 1000,
+                    },
+                });
+                this.musicStart = performance.now();
+            }, MUSIC_DELAY);
         });
     }
 
     update() {
         // Outdoor rain: open and crisp from the room view, like standing out in it, then
-        // muffled a bit at the desk and more at the monitor, as if stepping inside.
+        // muffled a bit at the desk and more at the monitor, as if stepping inside. The
+        // music follows the same curve, quieter.
         // Each stop is [camera distance, low-pass cutoff in Hz, volume]; the camera sits
         // ~2200 from the origin at the monitor, ~5800 at the desk and ~20000 idle.
         const stops: [number, number, number][] = [
@@ -107,7 +131,15 @@ export class AmbienceAudio extends AudioSource {
         const t = THREE.MathUtils.clamp((distance - d0) / (d1 - d0), 0, 1);
 
         // Cutoff moves on a log scale so each step sounds even
-        this.manager.setAudioFilterFrequency(this.poolKey, f0 * Math.pow(f1 / f0, t));
-        this.manager.setAudioVolume(this.poolKey, THREE.MathUtils.lerp(v0, v1, t));
+        const cutoff = f0 * Math.pow(f1 / f0, t);
+        const volume = THREE.MathUtils.lerp(v0, v1, t);
+        this.manager.setAudioFilterFrequency(this.poolKey, cutoff);
+        this.manager.setAudioVolume(this.poolKey, volume);
+
+        if (this.musicKey) {
+            const fade = Math.min(1, (performance.now() - this.musicStart) / MUSIC_FADE);
+            this.manager.setAudioFilterFrequency(this.musicKey, Math.min(20000, cutoff * MUSIC_CUTOFF_SCALE));
+            this.manager.setAudioVolume(this.musicKey, volume * MUSIC_LEVEL * fade);
+        }
     }
 }

@@ -26,3 +26,6 @@ The desk scene uses models credited in the original portfolio-website project:
 - Rain ambience: "Tropical Rain - light in a forest with drop hitting the leaves" by nyoz
   on Freesound (https://freesound.org/people/nyoz/sounds/615747/), Creative Commons 0.
   Loudness-normalized and crossfaded into a seamless loop.
+- Background music: "Decline (Loop)" by Andrewkn on Freesound
+  (https://freesound.org/people/Andrewkn/sounds/476772/), Creative Commons 0.
+  Trimmed to its calm sections (0-42 s and 86 s-end, crossfaded) and gain-adjusted.

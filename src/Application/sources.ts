@@ -90,6 +90,11 @@ const sources: Resource[] = [
         path: 'audio/atmosphere/rain.mp3',
     },
     {
+        name: 'music',
+        type: 'audio',
+        path: 'audio/music/decline.mp3',
+    },
+    {
         name: 'ccType',
         type: 'audio',
         path: 'audio/cc/type.mp3',
