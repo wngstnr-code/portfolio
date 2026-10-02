@@ -167,6 +167,18 @@ export const projects: Project[] = [
     stack: ['Python', 'Jupyter', 'NumPy', 'pandas', 'Matplotlib', 'Seaborn'],
     repo: gh('Traffic_Volume_Prediction_WeightedKNN'),
   },
+  {
+    name: 'Laporin Aja!',
+    logo: logo('laporinaja.png'),
+    date: 'Aug 2025',
+    event: 'GEMASTIK XVIII 2025',
+    team: 'Built with @AncungAulia',
+    summary:
+      'A public complaint platform for Yogyakarta residents. Citizens can report problems like broken street lights, polluted rivers or crime through the website or WhatsApp, track the status of each report, and upvote reports from others so the most urgent issues rise to the top.',
+    stack: ['React', 'Vite', 'React Router', 'Tailwind CSS'],
+    url: 'https://laporinaja-woad.vercel.app',
+    repo: 'https://github.com/AncungAulia/laporinaja',
+  },
 ]
 
 export type Job = {

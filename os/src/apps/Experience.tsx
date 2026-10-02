@@ -60,7 +60,7 @@ export default function Experience() {
       </ul>
 
       <h2>Hackathon track record</h2>
-      <p className="muted">{eventCount} hackathons and buildathons in 2026.</p>
+      <p className="muted">{eventCount} hackathons and competitions since 2025.</p>
       <table className="track">
         <tbody>
           {hackathons.map((p) => (
