@@ -27,6 +27,12 @@ export default class Decor {
     }
 
     setModel() {
-        this.scene.add(this.bakedModel.getModel());
+        const model = this.bakedModel.getModel();
+        // The binders make room for the trophy (see Props)
+        ['binder_1', 'binder_2'].forEach((name) => {
+            const binder = model.getObjectByName(name);
+            if (binder) binder.visible = false;
+        });
+        this.scene.add(model);
     }
 }

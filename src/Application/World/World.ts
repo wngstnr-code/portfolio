@@ -8,6 +8,8 @@ import CoffeeSteam from './CoffeeSteam';
 import Cursor from './Cursor';
 import Hitboxes from './Hitboxes';
 import AudioManager from '../Audio/AudioManager';
+import NightMode from './NightMode';
+import Props from './Props';
 export default class World {
     application: Application;
     scene: THREE.Scene;
@@ -21,6 +23,8 @@ export default class World {
     coffeeSteam: CoffeeSteam;
     cursor: Cursor;
     audioManager: AudioManager;
+    nightMode: NightMode;
+    props: Props;
 
     constructor() {
         this.application = new Application();
@@ -29,12 +33,14 @@ export default class World {
         // Wait for resources
         this.resources.on('ready', () => {
             // Setup
+            this.nightMode = new NightMode();
             this.environment = new Environment();
             this.decor = new Decor();
             this.computerSetup = new ComputerSetup();
             this.monitorScreen = new MonitorScreen();
             this.coffeeSteam = new CoffeeSteam();
             this.audioManager = new AudioManager();
+            this.props = new Props(this.nightMode);
             // const hb = new Hitboxes();
             // this.cursor = new Cursor();
         });
@@ -45,5 +51,6 @@ export default class World {
         if (this.environment) this.environment.update();
         if (this.coffeeSteam) this.coffeeSteam.update();
         if (this.audioManager) this.audioManager.update();
+        if (this.nightMode) this.nightMode.update();
     }
 }

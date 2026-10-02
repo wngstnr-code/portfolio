@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { applyNightShader } from '../World/NightMode';
 
 export default class BakedModel {
     model: LoadedModel;
@@ -15,6 +16,7 @@ export default class BakedModel {
         this.material = new THREE.MeshBasicMaterial({
             map: this.texture,
         });
+        applyNightShader(this.material);
 
         this.model.scene.traverse((child) => {
             if (child instanceof THREE.Mesh) {

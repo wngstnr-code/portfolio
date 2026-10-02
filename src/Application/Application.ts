@@ -71,6 +71,8 @@ export default class Application {
             this.stats.showPanel(0);
 
             document.body.appendChild(this.stats.dom);
+            // Expose the app for inspecting the scene from the console
+            (window as any).app = this;
         }
 
         // Resize event
