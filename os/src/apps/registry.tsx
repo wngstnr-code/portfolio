@@ -7,6 +7,7 @@ import RecycleBin from './RecycleBin.tsx'
 import Terminal from './Terminal.tsx'
 import TaskManager from './TaskManager.tsx'
 import Minesweeper from './Minesweeper.tsx'
+import Snake from './Snake.tsx'
 import Guestbook from './Guestbook.tsx'
 import {
   BookIcon,
@@ -16,12 +17,13 @@ import {
   MineIcon,
   PersonIcon,
   RecycleBinIcon,
+  SnakeIcon,
   TaskManagerIcon,
   TerminalIcon,
   type IconProps,
 } from '../components/icons.tsx'
 
-export type AppId = 'about' | 'projects' | 'experience' | 'contact' | 'terminal' | 'taskmgr' | 'minesweeper' | 'guestbook' | 'recycle'
+export type AppId = 'about' | 'projects' | 'experience' | 'contact' | 'terminal' | 'taskmgr' | 'minesweeper' | 'snake' | 'guestbook' | 'recycle'
 
 // Lets an app control windows (used by the Command Prompt for "open" and "exit")
 export type AppContext = { launch: (id: AppId) => void; close: () => void }
@@ -44,6 +46,7 @@ export const apps: AppDef[] = [
   { id: 'terminal', title: 'MS-DOS Prompt', Icon: TerminalIcon, width: 760, height: 480, render: (ctx) => <Terminal ctx={ctx} /> },
   { id: 'taskmgr', title: 'Task Manager', Icon: TaskManagerIcon, width: 640, height: 520, render: () => <TaskManager /> },
   { id: 'minesweeper', title: 'Minesweeper', Icon: MineIcon, width: 430, height: 560, render: () => <Minesweeper /> },
+  { id: 'snake', title: 'Snake', Icon: SnakeIcon, width: 430, height: 520, render: () => <Snake /> },
   { id: 'recycle', title: 'Recycle Bin', Icon: RecycleBinIcon, width: 400, height: 220, render: () => <RecycleBin /> },
 ]
 

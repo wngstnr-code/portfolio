@@ -127,6 +127,18 @@ export function MineIcon(p: IconProps) {
   )
 }
 
+export function SnakeIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="2" y="2" width="28" height="28" fill="#9ead86" stroke="#000" />
+      <path d="M7 24h8v-8h10V8" fill="none" stroke="#2b331a" strokeWidth="4" strokeLinejoin="miter" />
+      <rect x="23" y="5" width="4" height="4" fill="#2b331a" />
+      <rect x="24" y="6" width="1" height="1" fill="#9ead86" />
+      <rect x="7" y="8" width="4" height="4" fill="#c00000" />
+    </Svg>
+  )
+}
+
 export function RoomIcon(p: IconProps) {
   return (
     <Svg {...p}>
