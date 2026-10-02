@@ -6,3 +6,6 @@ node_modules
 public/
 os/dist/
 static/os/
+
+# source files (copied into os/public)
+assets/

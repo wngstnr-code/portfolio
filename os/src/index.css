@@ -112,6 +112,10 @@ a { color: var(--navy); }
 .doc h2 { font-size: 20px; margin: 24px 0 8px; padding-bottom: 3px; border-bottom: 2px groove var(--light); }
 .doc p { margin: 0 0 12px; }
 .doc .lead { font-weight: 700; }
+.about-head { display: flex; gap: 20px; align-items: flex-end; margin-bottom: 18px; }
+.portrait {
+  flex: none; object-fit: cover; padding: 4px; background: var(--face); box-shadow: var(--raised);
+}
 .muted { color: var(--muted); font-weight: 400; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .tags { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -200,6 +204,7 @@ a { color: var(--navy); }
   .controls button { width: 30px; height: 26px; }
   .doc { padding: 16px; }
   .doc h1 { font-size: 30px; }
+  .about-head { flex-direction: column; align-items: flex-start; }
   .split { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .list { border-right: 0; border-bottom: 2px groove var(--light); max-height: 40vh; }
   .taskbar { padding: 4px; }

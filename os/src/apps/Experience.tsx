@@ -1,4 +1,4 @@
-import { achievements, education, experience, projects } from '../data/profile.ts'
+import { achievements, education, experience, organizations, projects, type Job } from '../data/profile.ts'
 
 // Every project built for a hackathon, newest first
 const hackathons = projects
@@ -7,6 +7,23 @@ const hackathons = projects
 
 // A project can be submitted to several events, written as "Event A · Event B"
 const eventCount = hackathons.reduce((n, p) => n + p.event!.split(' · ').length, 0)
+
+function renderJob(job: Job) {
+  return (
+    <section key={job.title + job.period} className="job">
+      <h3 className="entry-title">{job.title}</h3>
+      <p>{job.company}</p>
+      <p className="muted">{job.period}</p>
+      {job.points.length > 0 && (
+        <ul>
+          {job.points.map((pt) => (
+            <li key={pt}>{pt}</li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
 
 export default function Experience() {
   return (
@@ -25,21 +42,12 @@ export default function Experience() {
       {experience.length > 0 && (
         <>
           <h2>Work</h2>
-          {experience.map((job) => (
-            <section key={job.company + job.period} className="job">
-              <h3 className="entry-title">
-                {job.title} <span className="muted">@ {job.company}</span>
-              </h3>
-              <p className="muted">{job.period}</p>
-              <ul>
-                {job.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            </section>
-          ))}
+          {experience.map(renderJob)}
         </>
       )}
+
+      <h2>Organizations &amp; Committees</h2>
+      {organizations.map(renderJob)}
 
       <h2>Achievements</h2>
       <ul className="achievements">
@@ -53,6 +61,7 @@ export default function Experience() {
               <div className="muted">
                 {a.date} · with <i>{a.project}</i>
                 {a.prize && ` · Prize: ${a.prize}`}
+                {a.note && ` · ${a.note}`}
               </div>
             </div>
           </li>

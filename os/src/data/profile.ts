@@ -23,7 +23,8 @@ export const profile = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/wangsitnursyahada' },
     { label: 'X / Twitter', url: 'https://x.com/Dudung_gg' },
   ],
-  resumeUrl: '', // TODO: put the PDF in os/public and set this to e.g. '/resume.pdf'
+  photo: `${import.meta.env.BASE_URL}photo.jpg`,
+  resumeUrl: `${import.meta.env.BASE_URL}CV_Wangsit_Nursyahada.pdf`,
 }
 
 export type Project = {
@@ -34,7 +35,6 @@ export type Project = {
   stack: string[]
   event?: string
   awards?: string[]
-  team?: string
   url?: string
   repo?: string
 }
@@ -59,9 +59,9 @@ export const projects: Project[] = [
   {
     name: 'PassChick',
     logo: logo('passchick.png'),
-    date: 'May 2026',
+    date: 'Apr 2026',
     event: 'Monad Blitz Jogja · Celo Proof of Ship',
-    awards: ['1st Place, Monad Blitz Jogja', 'Top 10, Celo Proof of Ship (May)'],
+    awards: ['1st Place, Monad Blitz Jogja', 'Top 10, Celo Proof of Ship (May), 1st ranked project from Indonesia'],
     summary:
       'A skill-based Web3 arcade game: log in with your wallet, play in real time, climb the leaderboard, and get rewards settled on-chain.',
     stack: ['Next.js', 'Three.js', 'Socket.IO', 'Express', 'Supabase', 'Solidity', 'wagmi'],
@@ -118,7 +118,6 @@ export const projects: Project[] = [
     logo: logo('corolary.svg'),
     date: 'Aug 2026',
     event: 'BUIDL CTC 2026 Fall',
-    team: 'Built with @Nabil-Aufa',
     summary:
       'Portable on-chain credit history. Corolary proves real Aave repayments on Ethereum mainnet through the Attestcoin Protocol, turns them into a credit score on Creditcoin, and lets borrowers with a proven track record lock less collateral (150% down to 110%).',
     stack: ['Next.js', 'Solidity', 'Foundry', 'Hono', 'PostgreSQL', 'wagmi', 'GSAP'],
@@ -172,9 +171,8 @@ export const projects: Project[] = [
     logo: logo('laporinaja.png'),
     date: 'Aug 2025',
     event: 'GEMASTIK XVIII 2025 (Software Development)',
-    team: 'Built with @AncungAulia',
     summary:
-      'A public complaint platform for Yogyakarta residents. Citizens can report problems like broken street lights, polluted rivers or crime through the website or WhatsApp, track the status of each report, and upvote reports from others so the most urgent issues rise to the top.',
+      'A public complaint platform for citizens across Indonesia. People can report problems like broken street lights, polluted rivers or crime through the website or WhatsApp, track the status of each report, and upvote reports from others so the most urgent issues rise to the top.',
     stack: ['React', 'Vite', 'React Router', 'Tailwind CSS'],
     url: 'https://laporinaja-woad.vercel.app',
     repo: 'https://github.com/AncungAulia/laporinaja',
@@ -191,6 +189,21 @@ export type Job = {
 // Work experience (internships, freelance). The section stays hidden while this is empty.
 export const experience: Job[] = []
 
+export const organizations: Job[] = [
+  {
+    company: 'Open House DTETI UGM 2025 (KMTETI FT UGM)',
+    title: 'Sub Coordinator of Event',
+    period: 'Oct – Nov 2025',
+    points: [],
+  },
+  {
+    company: 'Open House DTETI UGM 2024 (KMTETI FT UGM)',
+    title: 'Staff of Event',
+    period: 'Sep – Nov 2024',
+    points: [],
+  },
+]
+
 export const education = {
   school: 'Universitas Gadjah Mada (UGM)',
   degree: 'Bachelor of Engineering in Information Engineering',
@@ -204,6 +217,7 @@ export type Achievement = {
   date: string
   project: string
   prize?: string
+  note?: string
   badge?: string // defaults to a trophy
 }
 
@@ -218,7 +232,7 @@ export const achievements: Achievement[] = [
   {
     title: '1st Place',
     event: 'Monad Blitz Jogja',
-    date: 'May 2026',
+    date: 'Apr 2026',
     project: 'PassChick',
     prize: '$600',
   },
@@ -234,6 +248,7 @@ export const achievements: Achievement[] = [
     event: 'Celo Proof of Ship (May)',
     date: 'May 2026',
     project: 'PassChick',
+    note: '1st ranked project from Indonesia',
     prize: '$250',
   },
   {
