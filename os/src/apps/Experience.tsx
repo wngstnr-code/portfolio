@@ -1,22 +1,80 @@
-import { experience } from '../data/profile.ts'
+import { achievements, education, experience, projects } from '../data/profile.ts'
+
+// Every project built for a hackathon, newest first
+const hackathons = projects
+  .filter((p) => p.event)
+  .sort((a, b) => Date.parse(`1 ${b.date}`) - Date.parse(`1 ${a.date}`))
+
+// A project can be submitted to several events, written as "Event A · Event B"
+const eventCount = hackathons.reduce((n, p) => n + p.event!.split(' · ').length, 0)
 
 export default function Experience() {
   return (
     <div className="doc">
       <h1>Experience</h1>
-      {experience.map((job) => (
-        <section key={job.company + job.period} className="job">
-          <h2>
-            {job.title} <span className="muted">@ {job.company}</span>
-          </h2>
-          <p className="muted">{job.period}</p>
-          <ul>
-            {job.points.map((pt) => (
-              <li key={pt}>{pt}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
+
+      <h2>Education</h2>
+      <section className="job">
+        <h3 className="entry-title">{education.school}</h3>
+        <p>{education.degree}</p>
+        <p className="muted">
+          {education.period} · {education.location}
+        </p>
+      </section>
+
+      {experience.length > 0 && (
+        <>
+          <h2>Work</h2>
+          {experience.map((job) => (
+            <section key={job.company + job.period} className="job">
+              <h3 className="entry-title">
+                {job.title} <span className="muted">@ {job.company}</span>
+              </h3>
+              <p className="muted">{job.period}</p>
+              <ul>
+                {job.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </>
+      )}
+
+      <h2>Achievements</h2>
+      <ul className="achievements">
+        {achievements.map((a) => (
+          <li key={a.event + a.title}>
+            <span className="trophy" aria-hidden>
+              🏆
+            </span>
+            <div>
+              <b>{a.title}</b> · {a.event}
+              <div className="muted">
+                {a.date} · with <i>{a.project}</i>
+                {a.prize && ` · Prize: ${a.prize}`}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h2>Hackathon track record</h2>
+      <p className="muted">{eventCount} hackathons and buildathons in 2026.</p>
+      <table className="track">
+        <tbody>
+          {hackathons.map((p) => (
+            <tr key={p.name}>
+              <td className="muted">{p.date}</td>
+              <td>{p.event}</td>
+              <td>
+                <i>{p.name}</i>
+                {p.awards && ' 🏆'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }

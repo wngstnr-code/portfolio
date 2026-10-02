@@ -176,17 +176,48 @@ export type Job = {
   points: string[]
 }
 
-export const experience: Job[] = [
+// Work experience (internships, freelance). The section stays hidden while this is empty.
+export const experience: Job[] = []
+
+export const education = {
+  school: 'Universitas Gadjah Mada (UGM)',
+  degree: 'Bachelor of Engineering in Information Engineering',
+  period: '2024 – 2028 (expected)',
+  location: 'Yogyakarta, Indonesia',
+}
+
+export type Achievement = {
+  title: string
+  event: string
+  date: string
+  project: string
+  prize?: string
+}
+
+export const achievements: Achievement[] = [
   {
-    company: 'Company A',
-    title: 'Frontend Developer',
-    period: '2024 – Now',
-    points: ['What you built or shipped.', 'A measurable result you are proud of.'],
+    title: 'Overall Winner & WDK Track Winner',
+    event: 'Tether Developers Cup 2026',
+    date: 'Jul 2026',
+    project: 'Tarkam',
+    prize: '$6,000 ($5,000 overall + $1,000 track)',
   },
   {
-    company: 'Company B',
-    title: 'Web Developer Intern',
-    period: '2023',
-    points: ['What you learned and delivered.'],
+    title: '1st Place',
+    event: 'Monad Blitz Jogja',
+    date: 'May 2026',
+    project: 'PassChick',
+  },
+  {
+    title: '3rd Place',
+    event: 'ChainHack 2026 by CCACC',
+    date: 'Aug 2026',
+    project: 'Snitch',
+  },
+  {
+    title: 'Top 10',
+    event: 'Celo Proof of Ship (May)',
+    date: 'May 2026',
+    project: 'PassChick',
   },
 ]
