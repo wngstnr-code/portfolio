@@ -171,6 +171,77 @@ a { color: var(--navy); }
   color: inherit; font: inherit; caret-color: #c0c0c0;
 }
 
+/* Task Manager */
+.taskmgr { display: flex; flex-direction: column; height: 100%; padding: 8px; background: var(--face); gap: 6px; }
+.tabs { display: flex; gap: 2px; padding-left: 4px; }
+.tabs button {
+  padding: 4px 14px; border: 0; background: var(--face); position: relative; top: 2px;
+  box-shadow: inset 1px 1px var(--hilite), inset -1px 0 var(--dark), inset -2px 0 var(--shadow);
+}
+.tabs button.active { top: 0; padding-bottom: 6px; font-weight: 700; z-index: 1; }
+.tab-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px; box-shadow: var(--raised); }
+.taskmgr-msg { margin: auto; text-align: center; }
+.table-wrap { flex: 1; min-height: 0; overflow: auto; background: #fff; padding: 2px; }
+.proc-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.proc-table th {
+  position: sticky; top: 0; text-align: left; font-weight: 400; padding: 3px 8px;
+  background: var(--face); box-shadow: var(--raised); white-space: nowrap;
+}
+.proc-table td { padding: 2px 8px; white-space: nowrap; cursor: default; }
+.proc-table tr.selected td { background: var(--navy); color: #fff; }
+.status-running { color: #008000; }
+.status-idle { color: #806000; }
+.status-sleeping { color: var(--shadow); }
+.proc-table tr.selected td[class^='status-'] { color: #fff; }
+.taskmgr-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.taskmgr-actions .muted { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status-bar { display: flex; gap: 4px; }
+.status-bar span { flex: 1; padding: 2px 8px; font-size: 15px; white-space: nowrap; }
+.perf { display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+.perf fieldset { margin: 0; padding: 8px 10px 10px; border: 2px groove var(--light); }
+.perf legend { padding: 0 4px; }
+.perf-row { display: flex; gap: 10px; height: 130px; }
+.meter { width: 46px; background: #000; display: flex; align-items: flex-end; padding: 4px; }
+.meter-fill { width: 100%; background: repeating-linear-gradient(to top, #00ff00 0 3px, transparent 3px 5px); }
+.graph {
+  flex: 1; display: flex; align-items: flex-end; gap: 2px; padding: 4px;
+  background-color: #000;
+  background-image: linear-gradient(#003300 1px, transparent 1px), linear-gradient(90deg, #003300 1px, transparent 1px);
+  background-size: 100% 25%, 10% 100%;
+}
+.graph .bar { flex: 1; min-height: 2px; background: #00ff00; }
+.perf-caption { margin: 6px 0 0; font-size: 15px; }
+.lang-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lang-list li { display: grid; grid-template-columns: 110px 1fr 28px; gap: 8px; align-items: center; font-size: 16px; }
+.lang-bar { height: 16px; background: #fff; padding: 2px; }
+.lang-bar span { display: block; height: 100%; background: var(--navy); }
+.lang-count { text-align: right; }
+.perf-foot { font-size: 14px; margin: 0; }
+
+/* Minesweeper */
+.mines { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; min-height: 100%; background: var(--face); }
+.mines-menu { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.mines-menu .btn { min-width: 0; padding: 4px 10px; font-size: 16px; }
+.mines-menu .btn.pressed { box-shadow: var(--pressed); background: var(--light); }
+.mines-frame { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.mines-head { display: flex; justify-content: space-between; align-items: center; padding: 5px 6px; }
+.lcd {
+  font-family: 'VT323', monospace; font-size: 34px; line-height: 1; padding: 0 4px;
+  background: #000; color: #ff2020; letter-spacing: 2px;
+}
+.face { width: 38px; height: 38px; border: 0; font-size: 22px; padding: 0; display: grid; place-items: center; }
+.face:active { box-shadow: var(--pressed); }
+.mines-grid { display: grid; padding: 3px; background: var(--shadow); user-select: none; }
+.cell {
+  width: var(--cell); height: var(--cell); padding: 0; border: 0; font-size: calc(var(--cell) * 0.65); font-weight: 700;
+  font-family: Tahoma, 'W95FA', sans-serif; line-height: var(--cell); background: var(--face);
+}
+.cell.open { box-shadow: inset 1px 1px var(--shadow); background: #c6c6c6; }
+.cell.exploded { background: #ff3030; }
+.n1 { color: #0000ff; } .n2 { color: #008000; } .n3 { color: #ff0000; } .n4 { color: #000080; }
+.n5 { color: #800000; } .n6 { color: #008080; } .n7 { color: #000; } .n8 { color: #808080; }
+.mines-status { margin: 0; font-size: 16px; text-align: center; }
+
 /* Projects: Explorer-style list + preview */
 .split { display: grid; grid-template-columns: 250px 1fr; height: 100%; }
 .list { list-style: none; margin: 0; padding: 4px; border-right: 2px groove var(--light); overflow: auto; }

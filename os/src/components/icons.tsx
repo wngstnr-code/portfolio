@@ -92,6 +92,29 @@ export function TerminalIcon(p: IconProps) {
   )
 }
 
+export function TaskManagerIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="2" y="4" width="28" height="22" fill="#c0c0c0" stroke="#000" />
+      <rect x="2" y="4" width="28" height="4" fill="#000080" />
+      <rect x="5" y="11" width="22" height="12" fill="#000" />
+      <path d="M6 20l4-3 3 2 4-6 3 3 3-4 3 2" fill="none" stroke="#00ff00" strokeWidth="1.5" />
+      <rect x="9" y="26" width="14" height="3" fill="#808080" stroke="#000" />
+    </Svg>
+  )
+}
+
+export function MineIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="2" y="2" width="28" height="28" fill="#c0c0c0" stroke="#808080" />
+      <path d="M16 5v22M5 16h22M8.5 8.5l15 15M23.5 8.5l-15 15" stroke="#000" strokeWidth="2" />
+      <circle cx="16" cy="16" r="8" fill="#000" />
+      <rect x="12" y="12" width="3" height="3" fill="#fff" />
+    </Svg>
+  )
+}
+
 export function RoomIcon(p: IconProps) {
   return (
     <Svg {...p}>
