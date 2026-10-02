@@ -42,6 +42,7 @@ export default function Projects() {
             ))}
           </ul>
         )}
+        {p.team && <p className="muted">👥 {p.team}</p>}
         <p>{p.summary}</p>
         <ul className="tags">
           {p.stack.map((s) => (

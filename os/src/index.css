@@ -141,6 +141,7 @@ a { color: var(--navy); }
 }
 .list button.active { background: var(--navy); color: #fff; }
 .list-name { display: flex; align-items: center; gap: 8px; }
+.list button > .muted { white-space: nowrap; }
 .list-name img { object-fit: contain; flex: none; padding: 1px; background: #fff; }
 .project-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
 .project-head img {

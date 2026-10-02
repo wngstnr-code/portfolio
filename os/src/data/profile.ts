@@ -34,6 +34,7 @@ export type Project = {
   stack: string[]
   event?: string
   awards?: string[]
+  team?: string
   url?: string
   repo?: string
 }
@@ -113,6 +114,18 @@ export const projects: Project[] = [
     repo: gh('reckonz'),
   },
   {
+    name: 'Corolary',
+    logo: logo('corolary.svg'),
+    date: 'Aug 2026',
+    event: 'BUIDL CTC 2026 Fall',
+    team: 'Built with @Nabil-Aufa',
+    summary:
+      'Portable on-chain credit history. Corolary proves real Aave repayments on Ethereum mainnet through the Attestcoin Protocol, turns them into a credit score on Creditcoin, and lets borrowers with a proven track record lock less collateral (150% down to 110%).',
+    stack: ['Next.js', 'Solidity', 'Foundry', 'Hono', 'PostgreSQL', 'wagmi', 'GSAP'],
+    url: 'https://corolary.vercel.app',
+    repo: 'https://github.com/Nabil-Aufa/Corolary',
+  },
+  {
     name: 'Cachet',
     logo: logo('cachet.svg'),
     date: 'Jul 2026',
@@ -144,6 +157,15 @@ export const projects: Project[] = [
     stack: ['Rust (Soroban)', 'Stellar', 'TypeScript', 'Python'],
     url: 'https://tanur.app',
     repo: gh('Tanur'),
+  },
+  {
+    name: 'Traffic Volume Prediction',
+    logo: logo('traffic-knn.svg'),
+    date: 'Mar 2026',
+    summary:
+      'Predicting hourly traffic on Interstate 94 (Minneapolis-St Paul) with a Weighted K-Nearest Neighbors regressor. Covers data cleaning, exploratory analysis of time and weather effects, and model tuning on 48k rows of real traffic data.',
+    stack: ['Python', 'Jupyter', 'pandas', 'scikit-learn', 'Matplotlib'],
+    repo: gh('Traffic_Volume_Prediction_WeightedKNN'),
   },
 ]
 
