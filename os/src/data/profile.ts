@@ -28,21 +28,24 @@ export const profile = {
 
 export type Project = {
   name: string
+  logo: string
   date: string
   summary: string
   stack: string[]
   event?: string
-  eventUrl?: string
   awards?: string[]
   url?: string
   repo?: string
 }
 
 const gh = (name: string) => `https://github.com/wngstnr-code/${name}`
+// Logos live in os/public/logos; BASE_URL keeps paths right when served under /os/
+const logo = (file: string) => `${import.meta.env.BASE_URL}logos/${file}`
 
 export const projects: Project[] = [
   {
     name: 'Tarkam',
+    logo: logo('tarkam.png'),
     date: 'Jul 2026',
     event: 'Tether Developers Cup 2026',
     awards: ['Overall Winner', 'WDK Track Winner'],
@@ -54,6 +57,7 @@ export const projects: Project[] = [
   },
   {
     name: 'PassChick',
+    logo: logo('passchick.png'),
     date: 'May 2026',
     event: 'Monad Blitz Jogja · Celo Proof of Ship',
     awards: ['1st Place, Monad Blitz Jogja', 'Top 10, Celo Proof of Ship (May)'],
@@ -65,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Snitch',
+    logo: logo('snitch.svg'),
     date: 'Aug 2026',
     event: 'ChainHack 2026 by CCACC',
     awards: ['3rd Place'],
@@ -76,6 +81,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Nokturn',
+    logo: logo('nokturn.svg'),
     date: 'Sep 2026',
     event: 'Arbitrum Open House Singapore Buildathon',
     summary:
@@ -86,9 +92,9 @@ export const projects: Project[] = [
   },
   {
     name: 'Dayzro',
+    logo: logo('dayzro.svg'),
     date: 'Sep 2026',
     event: 'Arc Microgrants',
-    eventUrl: 'https://dorahacks.io/hackathon/arc-microgrants/detail',
     summary:
       'Get paid on day zero. Buyer-accepted invoices become transferable on-chain receivables on Arc, so businesses can sell them instead of waiting weeks for payment.',
     stack: ['Next.js', 'Solidity', 'Foundry', 'wagmi', 'GSAP', 'Three.js'],
@@ -97,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Reckonz',
+    logo: logo('reckonz.svg'),
     date: 'Aug 2026',
     event: 'X Layer AI Season Hackathon (AI-RWA track)',
     summary:
@@ -107,9 +114,9 @@ export const projects: Project[] = [
   },
   {
     name: 'Cachet',
+    logo: logo('cachet.svg'),
     date: 'Jul 2026',
     event: 'OKX.AI Genesis Hackathon',
-    eventUrl: 'https://www.hackquest.io/hackathons/OKXAI-Genesis-Hackathon',
     summary:
       'Collateralized "first-seen" certificates for digital work. Creators mint a certificate backed by real collateral; if the work turns out to be a copy, the current holder gets paid. AI agents use it through a pay-per-call x402 API, live on X Layer mainnet.',
     stack: ['Solidity', 'Fastify', 'x402', 'MCP', 'viem', 'Python'],
@@ -118,9 +125,9 @@ export const projects: Project[] = [
   },
   {
     name: 'SealedFi',
+    logo: logo('sealedfi.svg'),
     date: 'Jul 2026',
     event: 'Flare Summer Signal',
-    eventUrl: 'https://dorahacks.io/hackathon/flaresummersignal/build',
     summary:
       'Proof of Alpha: on-chain asset management on Flare. Trading strategies stay sealed inside a trusted execution environment, NAV comes from the FTSO oracle, and risk guardrails are enforced on-chain.',
     stack: ['Solidity', 'Go', 'Next.js', 'wagmi', 'Flare TEE'],
@@ -129,6 +136,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Tanur',
+    logo: logo('tanur.svg'),
     date: 'Jul 2026',
     event: 'APAC Stellar Hackathon 2026',
     summary:

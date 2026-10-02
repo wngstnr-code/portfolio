@@ -140,6 +140,13 @@ a { color: var(--navy); }
   padding: 3px 8px; border: 0; background: none; text-align: left; font-size: 17px;
 }
 .list button.active { background: var(--navy); color: #fff; }
+.list-name { display: flex; align-items: center; gap: 8px; }
+.list-name img { object-fit: contain; flex: none; padding: 1px; background: #fff; }
+.project-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.project-head img {
+  object-fit: contain; padding: 4px; background: #fff; box-shadow: var(--sunken); flex: none;
+}
+.project-head h1 { margin: 0; }
 .list button.active .muted { color: var(--light); }
 
 /* Taskbar */

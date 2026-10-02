@@ -16,7 +16,8 @@ export default function Projects() {
               role="option"
               aria-selected={i === selected}
             >
-              <span>
+              <span className="list-name">
+                <img src={proj.logo} alt="" width={20} height={20} />
                 {proj.name}
                 {proj.awards && <span aria-label="Award winner"> 🏆</span>}
               </span>
@@ -26,18 +27,13 @@ export default function Projects() {
         ))}
       </ul>
       <div className="doc">
-        <h1>{p.name}</h1>
+        <div className="project-head">
+          <img src={p.logo} alt={`${p.name} logo`} width={56} height={56} />
+          <h1>{p.name}</h1>
+        </div>
         <p className="muted">
           {p.date}
-          {p.event && ' · '}
-          {p.event &&
-            (p.eventUrl ? (
-              <a href={p.eventUrl} target="_blank" rel="noreferrer">
-                {p.event}
-              </a>
-            ) : (
-              p.event
-            ))}
+          {p.event && ` · ${p.event}`}
         </p>
         {p.awards && (
           <ul className="awards">
