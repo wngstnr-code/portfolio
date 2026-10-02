@@ -80,6 +80,18 @@ export function ComputerIcon(p: IconProps) {
   )
 }
 
+export function RoomIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M2 10l14-7 14 7v18H2z" fill="#dfdfdf" stroke="#000" />
+      <rect x="6" y="18" width="20" height="3" fill="#a0522d" stroke="#000" />
+      <rect x="12" y="11" width="8" height="7" fill="#c0c0c0" stroke="#000" />
+      <rect x="13" y="12" width="6" height="4" fill="#008080" />
+      <path d="M8 21v6M24 21v6" stroke="#000" strokeWidth="1.5" />
+    </Svg>
+  )
+}
+
 // Personal logo for the Start button (stands in for a vendor logo)
 export function Logo({ size = 20 }: IconProps) {
   return (

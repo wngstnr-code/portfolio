@@ -158,9 +158,31 @@ a { color: var(--navy); }
 .start-menu ul { list-style: none; margin: 0; padding: 0; flex: 1; }
 .start-menu li button { width: 100%; height: 48px !important; gap: 12px !important; border: 0; background: none; box-shadow: none; }
 .start-menu li button:hover { background: var(--navy); color: #fff; }
+.start-link {
+  height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 8px;
+  color: inherit; text-decoration: none;
+}
+.start-link:hover { background: var(--navy); color: #fff; }
 .start-menu .sep { margin: 3px 2px; border-top: 1px solid var(--shadow); border-bottom: 1px solid var(--hilite); }
 .tasks { flex: 1; display: flex; gap: 4px; overflow: hidden; }
 .task { width: 180px; min-width: 0; justify-content: flex-start; }
 .task span { overflow: hidden; text-overflow: ellipsis; }
 .task.pressed { font-weight: 700; background: repeating-conic-gradient(var(--face) 0 25%, var(--hilite) 0 50%) 0 0 / 2px 2px; }
 .tray { height: 32px; padding: 0 14px; display: flex; align-items: center; }
+
+/* Phones: full-screen windows, icons in a grid, roomier touch targets */
+@media (max-width: 700px) {
+  :root { font-size: 17px; --taskbar-h: 48px; }
+  .icons { grid-template-columns: repeat(3, 1fr); width: 100%; padding: 16px 8px; }
+  .icon { width: auto; }
+  .titlebar { height: 34px; }
+  .controls button { width: 30px; height: 26px; }
+  .doc { padding: 16px; }
+  .doc h1 { font-size: 30px; }
+  .split { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .list { border-right: 0; border-bottom: 2px groove var(--light); max-height: 40vh; }
+  .taskbar { padding: 4px; }
+  .taskbar button { height: 40px; }
+  .task { width: auto; flex: 1; max-width: 160px; }
+  .start-menu { bottom: 44px; min-width: 260px; }
+}

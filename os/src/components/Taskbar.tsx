@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { appById, programApps, type AppId } from '../apps/registry.tsx'
 import { profile } from '../data/profile.ts'
-import { ComputerIcon, Logo } from './icons.tsx'
+import { isStandalone } from '../useCompact.ts'
+import { ComputerIcon, Logo, RoomIcon } from './icons.tsx'
 
 type Props = {
   open: { id: AppId; minimized: boolean }[]
@@ -66,6 +67,13 @@ export default function Taskbar({ open, focusedId, onLaunch, onTaskClick, onShut
                 </li>
               ))}
               <li className="sep" role="separator" />
+              {isStandalone && (
+                <li>
+                  <a className="start-link" href="/?3d">
+                    <RoomIcon size={32} /> View 3D Room
+                  </a>
+                </li>
+              )}
               <li>
                 <button onClick={pick(onShutDown)}>
                   <ComputerIcon size={32} /> Shut Down…

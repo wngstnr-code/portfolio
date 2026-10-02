@@ -157,17 +157,19 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                             </div>
                         </div>
                         <div style={styles.headerInfo}>
-                            <p>Released: 01/13/2000</p>
+                            <p>Released: 10/02/2026</p>
                             <p>WNBIOS (C)2026 Nursyahada Wangsit Inc.,</p>
                         </div>
                     </div>
                     <div style={styles.body} className="loading-screen-body">
-                        <p>WSP S13 2000-2026 Special UC131S</p>
+                        <p>WN-BIOS v2.6 Hackathon Edition</p>
                         <div style={styles.spacer} />
                         {showBiosInfo && (
                             <>
-                                <p>WSP Showcase(tm) XX 113</p>
-                                <p>Checking RAM : {14000} OK</p>
+                                <p>Builder Engine(tm) - powered by late nights</p>
+                                <p>Checking coffee reserves : {14000} mg OK</p>
+                                <p>Detecting hackathon builds ... OK</p>
+                                <p>Syncing wallet ... 0.00 ETH (still a student)</p>
                                 <div style={styles.spacer} />
                                 <div style={styles.spacer} />
                                 {showLoadingResources ? (
@@ -240,6 +242,13 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                                 </p>
                             </b>
                             <br />
+                            <p>
+                                Or open the lite version:{' '}
+                                <a href="/os/" style={styles.liteLink}>
+                                    Wangsit95
+                                </a>
+                            </p>
+                            <br />
                         </>
                     )}
                     <div style={{ display: 'flex', alignItems: 'flex-end' }}>
@@ -279,6 +288,13 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                             Please enable it or switch to a browser which
                             supports WebGL
                         </p>
+                        <div style={styles.spacer} />
+                        <p>
+                            Or open the lite version:{' '}
+                            <a href="/os/" style={styles.liteLink}>
+                                Wangsit95
+                            </a>
+                        </p>
                     </div>
                 </div>
             )}
@@ -287,6 +303,10 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
 };
 
 const styles: StyleSheetCSS = {
+    liteLink: {
+        color: '#00ff00',
+        pointerEvents: 'auto',
+    },
     overlay: {
         backgroundColor: 'black',
         width: '100%',

@@ -4,6 +4,7 @@ import Taskbar from './components/Taskbar.tsx'
 import { ComputerIcon } from './components/icons.tsx'
 import { apps, appById, type AppId } from './apps/registry.tsx'
 import { profile } from './data/profile.ts'
+import { useCompact } from './useCompact.ts'
 
 type OpenWindow = { id: AppId; x: number; y: number; z: number; minimized: boolean; maximized: boolean }
 type Phase = 'booting' | 'desktop' | 'shutdown'
@@ -43,6 +44,7 @@ export default function App() {
   const [windows, setWindows] = useState<OpenWindow[]>([])
   const [topZ, setTopZ] = useState(1)
   const [selectedIcon, setSelectedIcon] = useState<AppId | null>(null)
+  const compact = useCompact()
 
   useEffect(() => {
     if (phase !== 'booting') return
@@ -102,7 +104,7 @@ export default function App() {
           <li key={a.id}>
             <button
               className={`icon ${selectedIcon === a.id ? 'selected' : ''}`}
-              onClick={() => setSelectedIcon(a.id)}
+              onClick={() => (compact ? launch(a.id) : setSelectedIcon(a.id))}
               onDoubleClick={() => launch(a.id)}
               onKeyDown={(e) => e.key === 'Enter' && launch(a.id)}
             >
@@ -129,7 +131,8 @@ export default function App() {
             height={app.height}
             z={w.z}
             focused={focusedId === w.id}
-            maximized={w.maximized}
+            maximized={compact || w.maximized}
+            canMaximize={!compact}
             onFocus={() => focusedId !== w.id && bringToFront(w.id)}
             onMove={(x, y) => update(w.id, { x, y })}
             onMinimize={() => update(w.id, { minimized: true })}

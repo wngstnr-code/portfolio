@@ -11,6 +11,7 @@ type Props = {
   z: number
   focused: boolean
   maximized: boolean
+  canMaximize: boolean
   onFocus: () => void
   onMove: (x: number, y: number) => void
   onMinimize: () => void
@@ -54,18 +55,20 @@ export default function Window(props: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        onDoubleClick={props.onToggleMaximize}
+        onDoubleClick={props.canMaximize ? props.onToggleMaximize : undefined}
       >
         <span className="title">
           <props.Icon size={16} /> {props.title}
         </span>
         <span className="controls">
           <button aria-label="Minimize" className="ctl-min" onClick={props.onMinimize} />
-          <button
-            aria-label={props.maximized ? 'Restore' : 'Maximize'}
-            className={props.maximized ? 'ctl-restore' : 'ctl-max'}
-            onClick={props.onToggleMaximize}
-          />
+          {props.canMaximize && (
+            <button
+              aria-label={props.maximized ? 'Restore' : 'Maximize'}
+              className={props.maximized ? 'ctl-restore' : 'ctl-max'}
+              onClick={props.onToggleMaximize}
+            />
+          )}
           <button aria-label="Close" className="ctl-close" onClick={props.onClose} />
         </span>
       </div>
