@@ -163,8 +163,8 @@ export const projects: Project[] = [
     logo: logo('traffic-knn.svg'),
     date: 'Mar 2026',
     summary:
-      'Predicting hourly traffic on Interstate 94 (Minneapolis-St Paul) with a Weighted K-Nearest Neighbors regressor. Covers data cleaning, exploratory analysis of time and weather effects, and model tuning on 48k rows of real traffic data.',
-    stack: ['Python', 'Jupyter', 'pandas', 'scikit-learn', 'Matplotlib'],
+      'Predicting hourly traffic on Interstate 94 (Minneapolis-St Paul) with a Weighted K-Nearest Neighbors regressor implemented from scratch. Covers data cleaning, exploratory analysis of time and weather effects, and model tuning on 48k rows of real traffic data.',
+    stack: ['Python', 'Jupyter', 'NumPy', 'pandas', 'Matplotlib', 'Seaborn'],
     repo: gh('Traffic_Volume_Prediction_WeightedKNN'),
   },
 ]
