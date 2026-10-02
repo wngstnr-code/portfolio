@@ -29,7 +29,15 @@ export default function Projects() {
         <h1>{p.name}</h1>
         <p className="muted">
           {p.date}
-          {p.event && ` · ${p.event}`}
+          {p.event && ' · '}
+          {p.event &&
+            (p.eventUrl ? (
+              <a href={p.eventUrl} target="_blank" rel="noreferrer">
+                {p.event}
+              </a>
+            ) : (
+              p.event
+            ))}
         </p>
         {p.awards && (
           <ul className="awards">

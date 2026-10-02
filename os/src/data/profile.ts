@@ -32,6 +32,7 @@ export type Project = {
   summary: string
   stack: string[]
   event?: string
+  eventUrl?: string
   awards?: string[]
   url?: string
   repo?: string
@@ -86,6 +87,8 @@ export const projects: Project[] = [
   {
     name: 'Dayzro',
     date: 'Sep 2026',
+    event: 'Arc Microgrants',
+    eventUrl: 'https://dorahacks.io/hackathon/arc-microgrants/detail',
     summary:
       'Get paid on day zero. Buyer-accepted invoices become transferable on-chain receivables on Arc, so businesses can sell them instead of waiting weeks for payment.',
     stack: ['Next.js', 'Solidity', 'Foundry', 'wagmi', 'GSAP', 'Three.js'],
@@ -105,6 +108,8 @@ export const projects: Project[] = [
   {
     name: 'Cachet',
     date: 'Jul 2026',
+    event: 'OKX.AI Genesis Hackathon',
+    eventUrl: 'https://www.hackquest.io/hackathons/OKXAI-Genesis-Hackathon',
     summary:
       'Collateralized "first-seen" certificates for digital work. Creators mint a certificate backed by real collateral; if the work turns out to be a copy, the current holder gets paid. AI agents use it through a pay-per-call x402 API, live on X Layer mainnet.',
     stack: ['Solidity', 'Fastify', 'x402', 'MCP', 'viem', 'Python'],
@@ -114,6 +119,8 @@ export const projects: Project[] = [
   {
     name: 'SealedFi',
     date: 'Jul 2026',
+    event: 'Flare Summer Signal',
+    eventUrl: 'https://dorahacks.io/hackathon/flaresummersignal/build',
     summary:
       'Proof of Alpha: on-chain asset management on Flare. Trading strategies stay sealed inside a trusted execution environment, NAV comes from the FTSO oracle, and risk guardrails are enforced on-chain.',
     stack: ['Solidity', 'Go', 'Next.js', 'wagmi', 'Flare TEE'],
