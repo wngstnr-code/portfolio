@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import FreeCamToggle from './FreeCamToggle';
 import MuteToggle from './MuteToggle';
-import NightToggle from './NightToggle';
 
 interface InfoOverlayProps {
     visible: boolean;
@@ -131,11 +130,6 @@ const InfoOverlay: React.FC<InfoOverlayProps> = ({ visible }) => {
                     {volumeVisible && (
                         <div style={styles.lastRowChild}>
                             <MuteToggle />
-                        </div>
-                    )}
-                    {volumeVisible && (
-                        <div style={styles.lastRowChild}>
-                            <NightToggle />
                         </div>
                     )}
                     {freeCamVisible && (

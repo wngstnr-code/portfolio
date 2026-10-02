@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import UIEventBus from '../UI/EventBus';
 
 /**
  * Night mode for the baked scene.
@@ -67,23 +66,14 @@ export function applyNightShader(material: THREE.Material) {
     material.needsUpdate = true;
 }
 
-// Visitors see night mode between 18:00 and 06:00 their local time
-export const isNightNow = () => {
-    const hour = new Date().getHours();
-    return hour >= 18 || hour < 6;
-};
-
 export default class NightMode {
     target: number;
     listeners: ((night: number) => void)[] = [];
 
     constructor() {
-        this.target = isNightNow() ? 1 : 0;
+        // The room is always shown at night
+        this.target = 1;
         nightUniforms.uNight.value = this.target;
-
-        UIEventBus.on('nightToggle', (night: boolean) => {
-            this.target = night ? 1 : 0;
-        });
     }
 
     // Lets non-baked objects (real lights, reflections) follow the transition
