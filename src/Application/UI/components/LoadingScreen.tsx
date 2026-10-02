@@ -17,8 +17,8 @@ const STATS: [string, string][] = [
 ];
 
 const SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
-const VISIBLE_LINES = 7;
-const BAR_WIDTH = 24;
+const VISIBLE_LINES = window.innerWidth < 768 ? 7 : 40;
+const BAR_WIDTH = window.innerWidth < 768 ? 24 : 40;
 // Delay between build lines, so they appear one by one even when assets load instantly
 const LINE_INTERVAL = 55;
 
@@ -202,7 +202,9 @@ const LoadingScreen: React.FC = () => {
                                     <span className="deploy-muted"> [{elapsed}s]</span>
                                 </p>
                                 <button className="deploy-enter" onClick={start} autoFocus>
-                                    Enter the room <span aria-hidden>↵</span>
+                                    <span className="deploy-prompt">$</span>{' '}
+                                    <span className="deploy-enter-label">enter the room ↵</span>
+                                    <span className="deploy-cursor" aria-hidden />
                                 </button>
                                 {mobile && (
                                     <p className="deploy-warning">
