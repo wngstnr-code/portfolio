@@ -75,14 +75,30 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wangsit Nursyahada - Software Engineer">
   <meta property="og:description" content="Wangsit Nursyahada is a software engineering student who builds web apps, APIs, and Web3 projects. Step into the room and explore the portfolio.">
-  <!-- TODO: add og:url and og:image once the site has a domain -->
+  <!-- TODO: make og:image absolute (https://<domain>/og-image.png) once the site has a domain -->
+  <meta property="og:image" content="../static/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wangsit Nursyahada - Software Engineer">
+  <meta name="twitter:image" content="../static/og-image.png">
   <meta name="twitter:description" content="Wangsit Nursyahada is a software engineering student who builds web apps, APIs, and Web3 projects. Step into the room and explore the portfolio.">
 
-  <link rel="shortcut icon" href="../static/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
+
+  <!-- Vercel Web Analytics (only active once deployed on Vercel with Analytics enabled) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    (function () {
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = '/_vercel/insights/script.js';
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 
 <body>

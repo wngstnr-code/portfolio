@@ -1,4 +1,11 @@
 /* Windows 95 look */
+/* W95FA by FontsArena, SIL OFL 1.1 (see public/fonts/W95FA-OFL.txt) */
+@font-face {
+  font-family: 'W95FA';
+  src: url('/fonts/W95FA.woff') format('woff');
+  font-display: swap;
+}
+
 :root {
   --face: #c0c0c0;
   --light: #dfdfdf;
