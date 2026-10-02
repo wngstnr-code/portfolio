@@ -118,11 +118,12 @@ const LoadingScreen: React.FC = () => {
     }, [done, statsShown]);
 
     useEffect(() => {
-        if (!ready) return;
+        // Stop listening once inside: keys typed in the OS are forwarded to this window too
+        if (!ready || hidden) return;
         const onKey = (e: KeyboardEvent) => e.key === 'Enter' && start();
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [ready, start]);
+    }, [ready, hidden, start]);
 
     const loaded = lines.length;
     const progress = toLoad ? loaded / toLoad : 0;

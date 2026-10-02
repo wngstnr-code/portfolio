@@ -11,3 +11,6 @@ static/os/
 assets/
 .vercel
 .env*
+
+# local knowledge graph
+graphify-out/
