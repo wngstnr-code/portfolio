@@ -17,10 +17,11 @@ export default class Loading extends EventEmitter {
         this.resources = this.application.resources;
 
         this.scene = this.application.scene;
-        this.on('loadedSource', (sourceName, loaded, toLoad) => {
+        this.on('loadedSource', (sourceName, loaded, toLoad, path) => {
             this.progress = loaded / toLoad;
             UIEventBus.dispatch('loadedSource', {
                 sourceName: sourceName,
+                path: path,
                 progress: loaded / toLoad,
                 toLoad: toLoad,
                 loaded: loaded,

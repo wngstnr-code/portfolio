@@ -82,6 +82,7 @@ export default class Resources extends EventEmitter {
             source.name,
             this.loaded,
             this.toLoad,
+            source.path,
         ]);
 
         if (this.loaded === this.toLoad) {

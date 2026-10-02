@@ -1,421 +1,223 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import eventBus from '../EventBus';
 
-type LoadingProps = {};
+/**
+ * Loading screen styled as a deploy log: every 3D asset that finishes loading
+ * becomes a build line with its real file size, then the visitor "enters the
+ * room" with a click or Enter (a user gesture is needed before audio can play).
+ */
 
-const LoadingScreen: React.FC<LoadingProps> = () => {
-    const [progress, setProgress] = useState(0);
+type Line = { path: string; size: string };
+
+// Shown once the build finishes (kept in sync with the OS content by hand)
+const STATS: [string, string][] = [
+    ['Projects shipped', '12'],
+    ['Hackathons won', '3'],
+    ['Prize money', '$7,550'],
+];
+
+const SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+const VISIBLE_LINES = 7;
+const BAR_WIDTH = 24;
+// Delay between build lines, so they appear one by one even when assets load instantly
+const LINE_INTERVAL = 55;
+
+const formatSize = (bytes: number) => {
+    if (!bytes) return '';
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} kB`;
+    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+};
+
+// Real transfer size from the Resource Timing API (0 when unavailable)
+const sizeOf = (path: string) => {
+    const entry = performance
+        .getEntriesByType('resource')
+        .find((e) => e.name.endsWith(path)) as PerformanceResourceTiming | undefined;
+    return formatSize(entry ? entry.encodedBodySize || entry.transferSize : 0);
+};
+
+const detectWebGL = () => {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    return Boolean(gl && gl instanceof WebGLRenderingContext);
+};
+
+const LoadingScreen: React.FC = () => {
+    const [lines, setLines] = useState<Line[]>([]);
+    const queue = useRef<Line[]>([]);
     const [toLoad, setToLoad] = useState(0);
-    const [loaded, setLoaded] = useState(0);
-    const [overlayOpacity, setLoadingOverlayOpacity] = useState(1);
-    const [loadingTextOpacity, setLoadingTextOpacity] = useState(1);
-    const [startPopupOpacity, setStartPopupOpacity] = useState(0);
-    const [firefoxPopupOpacity, setFirefoxPopupOpacity] = useState(0);
-    const [webGLErrorOpacity, setWebGLErrorOpacity] = useState(0);
+    const [allLoaded, setAllLoaded] = useState(false);
+    const [done, setDone] = useState(false);
+    const [statsShown, setStatsShown] = useState(0);
+    const [ready, setReady] = useState(false);
+    const [frame, setFrame] = useState(0);
+    const [webGLError] = useState(() => !detectWebGL());
+    const [mobile, setMobile] = useState(window.innerWidth < 768);
+    const [hidden, setHidden] = useState(false);
+    const [elapsed, setElapsed] = useState('');
 
-    const [showBiosInfo, setShowBiosInfo] = useState(false);
-    const [showLoadingResources, setShowLoadingResources] = useState(false);
-    const [doneLoading, setDoneLoading] = useState(false);
-    const [webGLError, setWebGLError] = useState(false);
-    const [counter, setCounter] = useState(0);
-    const [resources] = useState<string[]>([]);
-    const [mobileWarning, setMobileWarning] = useState(window.innerWidth < 768);
-
-    const onResize = () => {
-        if (window.innerWidth < 768) {
-            setMobileWarning(true);
-        } else {
-            setMobileWarning(false);
-        }
-    };
-
-    window.addEventListener('resize', onResize);
+    const start = useCallback(() => {
+        setHidden(true);
+        eventBus.dispatch('loadingScreenDone', {});
+        const ui = document.getElementById('ui');
+        if (ui) ui.style.pointerEvents = 'none';
+    }, []);
 
     useEffect(() => {
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.has('debug')) {
-            start();
-        } else if (!detectWebGLContext()) {
-            setWebGLError(true);
-        } else {
-            setShowBiosInfo(true);
-        }
-    }, []);
+        if (new URLSearchParams(window.location.search).has('debug')) start();
+        const onResize = () => setMobile(window.innerWidth < 768);
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+    }, [start]);
 
     useEffect(() => {
         eventBus.on('loadedSource', (data) => {
-            setProgress(data.progress);
             setToLoad(data.toLoad);
-            setLoaded(data.loaded);
-            resources.push(
-                `Loaded ${data.sourceName}${getSpace(
-                    data.sourceName
-                )} ... ${Math.round(data.progress * 100)}%`
-            );
-            if (resources.length > 8) {
-                resources.shift();
-            }
+            queue.current.push({ path: String(data.path), size: sizeOf(String(data.path)) });
+            if (data.progress >= 1) setAllLoaded(true);
         });
     }, []);
 
+    // Reveal queued build lines one at a time; the build is done once every line is shown
     useEffect(() => {
-        setShowLoadingResources(true);
-        setCounter(counter + 1);
-    }, [loaded]);
+        if (done) return;
+        let last = performance.now();
+        const t = setInterval(() => {
+            // Background tabs throttle timers to ~1/s, so catch up on the lines that are due
+            const now = performance.now();
+            const due = Math.max(1, Math.floor((now - last) / LINE_INTERVAL));
+            last = now;
+            const next = queue.current.splice(0, due);
+            if (next.length) setLines((ls) => [...ls, ...next]);
+            else if (allLoaded) {
+                // Time since the page started loading
+                setElapsed((performance.now() / 1000).toFixed(1));
+                setDone(true);
+            }
+        }, LINE_INTERVAL);
+        return () => clearInterval(t);
+    }, [allLoaded, done]);
+
+    // Spinner
+    useEffect(() => {
+        if (ready) return;
+        const t = setInterval(() => setFrame((f) => (f + 1) % SPINNER.length), 80);
+        return () => clearInterval(t);
+    }, [ready]);
+
+    // After the build: reveal the stats one by one, then the "Ready" line
+    useEffect(() => {
+        if (!done) return;
+        if (statsShown < STATS.length) {
+            const t = setTimeout(() => setStatsShown((n) => n + 1), 220);
+            return () => clearTimeout(t);
+        }
+        const t = setTimeout(() => setReady(true), 350);
+        return () => clearTimeout(t);
+    }, [done, statsShown]);
 
     useEffect(() => {
-        if (progress >= 1 && !webGLError) {
-            setDoneLoading(true);
+        if (!ready) return;
+        const onKey = (e: KeyboardEvent) => e.key === 'Enter' && start();
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [ready, start]);
 
-            setTimeout(() => {
-                setLoadingTextOpacity(0);
-                setTimeout(() => {
-                    setStartPopupOpacity(1);
-                }, 500);
-            }, 1000);
-        }
-    }, [progress]);
-
-    useEffect(() => {
-        if (webGLError) {
-            setTimeout(() => {
-                setWebGLErrorOpacity(1);
-            }, 500);
-        }
-    }, [webGLError]);
-
-    const start = useCallback(() => {
-        setLoadingOverlayOpacity(0);
-        eventBus.dispatch('loadingScreenDone', {});
-        const ui = document.getElementById('ui');
-        if (ui) {
-            ui.style.pointerEvents = 'none';
-        }
-    }, []);
-
-    const getSpace = (sourceName: string) => {
-        let spaces = '';
-        for (let i = 0; i < 24 - sourceName.length; i++) spaces += '\xa0';
-        return spaces;
-    };
-
-    const getCurrentDate = () => {
-        const date = new Date();
-        const month = date.getMonth() + 1;
-        const day = date.getDate();
-        const year = date.getFullYear();
-        // add leading zero
-        const monthFormatted = month < 10 ? `0${month}` : month;
-        const dayFormatted = day < 10 ? `0${day}` : day;
-        return `${monthFormatted}/${dayFormatted}/${year}`;
-    };
-
-    const detectWebGLContext = () => {
-        var canvas = document.createElement('canvas');
-
-        // Get WebGLRenderingContext from canvas element.
-        var gl =
-            canvas.getContext('webgl') ||
-            canvas.getContext('experimental-webgl');
-        // Report the result.
-        if (gl && gl instanceof WebGLRenderingContext) {
-            return true;
-        }
-        return false;
-    };
+    const loaded = lines.length;
+    const progress = toLoad ? loaded / toLoad : 0;
+    const filled = Math.round(progress * BAR_WIDTH);
+    const bar = '█'.repeat(filled) + '░'.repeat(BAR_WIDTH - filled);
+    const visible = lines.slice(-VISIBLE_LINES);
 
     return (
-        <div
-            style={Object.assign({}, styles.overlay, {
-                opacity: overlayOpacity,
-                transform: `scale(${overlayOpacity === 0 ? 1.1 : 1})`,
-            })}
-        >
-            {startPopupOpacity === 0 && loadingTextOpacity === 0 && (
-                <div style={styles.blinkingContainer}>
-                    <span className="blinking-cursor" />
-                </div>
-            )}
-            {!webGLError && (
-                <div
-                    style={Object.assign({}, styles.overlayText, {
-                        opacity: loadingTextOpacity,
-                    })}
-                >
-                    <div
-                        style={styles.header}
-                        className="loading-screen-header"
-                    >
-                        <div style={styles.logoContainer}>
-                            <div>
-                                <p style={styles.green}>
-                                    <b>Nursyahada,</b>{' '}
+        <div className={`deploy ${hidden ? 'deploy-hidden' : ''}`}>
+            <div className="deploy-log">
+                <p className="deploy-cmd">
+                    <span className="deploy-prompt">$</span> wngstnr deploy --prod
+                </p>
+
+                {webGLError ? (
+                    <>
+                        <p className="deploy-error">✗ Build failed: WebGL is not available in this browser.</p>
+                        <p className="deploy-muted">The 3D room needs WebGL. Enable it or try another browser.</p>
+                        <p>
+                            Or open the lite version:{' '}
+                            <a className="deploy-link" href="/os/">
+                                wngstnr OS →
+                            </a>
+                        </p>
+                    </>
+                ) : (
+                    <>
+                        <p className="deploy-title">
+                            <span className="deploy-mark">◆</span> Building wngstnr@2026.10
+                        </p>
+                        <div className="deploy-files">
+                            {lines.length > VISIBLE_LINES && (
+                                <p className="deploy-muted">
+                                    {'  '}… {lines.length - VISIBLE_LINES} more
                                 </p>
-                                <p style={styles.green}>
-                                    <b>Wangsit Inc.</b>
+                            )}
+                            {visible.map((l, i) => (
+                                <p key={`${l.path}-${i}`}>
+                                    <span className="deploy-ok">{'  '}✓</span> <span className="deploy-path">{l.path}</span>
+                                    <span className="deploy-muted"> {l.size}</span>
                                 </p>
+                            ))}
+                            {!done && (
+                                <p className="deploy-muted">
+                                    {'  '}
+                                    {SPINNER[frame]} loading assets
+                                </p>
+                            )}
+                        </div>
+
+                        <p className="deploy-bar">
+                            {'  '}[{bar}] {Math.round(progress * 100)}%
+                            <span className="deploy-muted">
+                                {'  '}
+                                {loaded}/{toLoad || '–'}
+                            </span>
+                        </p>
+
+                        {done && (
+                            <div className="deploy-stats">
+                                {STATS.slice(0, statsShown).map(([label, value]) => (
+                                    <p key={label}>
+                                        <span className="deploy-ok">{'  '}✓</span> {label}{' '}
+                                        <span className="deploy-muted">{'.'.repeat(Math.max(2, 20 - label.length))}</span>{' '}
+                                        <b>{value}</b>
+                                    </p>
+                                ))}
                             </div>
-                        </div>
-                        <div style={styles.headerInfo}>
-                            <p>Released: 10/02/2026</p>
-                            <p>WNBIOS (C)2026 Nursyahada Wangsit Inc.,</p>
-                        </div>
-                    </div>
-                    <div style={styles.body} className="loading-screen-body">
-                        <p>WN-BIOS v2.6 Hackathon Edition</p>
-                        <div style={styles.spacer} />
-                        {showBiosInfo && (
+                        )}
+
+                        {ready && (
                             <>
-                                <p>Builder Engine(tm) - powered by late nights</p>
-                                <p>Checking coffee reserves : {14000} mg OK</p>
-                                <p>Detecting hackathon builds ... OK</p>
-                                <p>Syncing wallet ... 0.00 ETH (still a student)</p>
-                                <div style={styles.spacer} />
-                                <div style={styles.spacer} />
-                                {showLoadingResources ? (
-                                    progress == 1 ? (
-                                        <p>FINISHED LOADING RESOURCES</p>
-                                    ) : (
-                                        <p className="loading">
-                                            LOADING RESOURCES ({loaded}/
-                                            {toLoad === 0 ? '-' : toLoad})
-                                        </p>
-                                    )
-                                ) : (
-                                    <p className="loading">WAIT</p>
+                                <p className="deploy-ready">
+                                    <span className="deploy-mark">◆</span> Ready! Deployed to{' '}
+                                    <span className="deploy-path">{window.location.host}</span>
+                                    <span className="deploy-muted"> [{elapsed}s]</span>
+                                </p>
+                                <button className="deploy-enter" onClick={start} autoFocus>
+                                    Enter the room <span aria-hidden>↵</span>
+                                </button>
+                                {mobile && (
+                                    <p className="deploy-warning">
+                                        ⚠ Best viewed on a desktop or laptop. Or open the lite version:{' '}
+                                        <a className="deploy-link" href="/os/">
+                                            wngstnr OS →
+                                        </a>
+                                    </p>
                                 )}
                             </>
                         )}
-                        <div style={styles.spacer} />
-                        <div style={styles.resourcesLoadingList}>
-                            {resources.map((sourceName) => (
-                                <p key={sourceName}>{sourceName}</p>
-                            ))}
-                        </div>
-                        <div style={styles.spacer} />
-                        {showLoadingResources && doneLoading && (
-                            <p>
-                                All Content Loaded, launching{' '}
-                                <b style={styles.green}>
-                                    'Wangsit Nursyahada Portfolio Showcase'
-                                </b>{' '}
-                                V1.0
-                            </p>
-                        )}
-                        <div style={styles.spacer} />
-                        <span className="blinking-cursor" />
-                    </div>
-                    <div
-                        style={styles.footer}
-                        className="loading-screen-footer"
-                    >
-                        <p>
-                            Press <b>DEL</b> to enter SETUP , <b>ESC</b> to skip
-                            memory test
-                        </p>
-                        <p>{getCurrentDate()}</p>
-                    </div>
-                </div>
-            )}
-            <div
-                style={Object.assign({}, styles.popupContainer, {
-                    opacity: startPopupOpacity,
-                })}
-            >
-                <div style={styles.startPopup}>
-                    {/* <p style={styles.red}>
-                        <b>THIS SITE IS CURRENTLY A W.I.P.</b>
-                    </p>
-                    <p>But do enjoy what I have done so far :)</p>
-                    <div style={styles.spacer} />
-                    <div style={styles.spacer} /> */}
-                    <p>Wangsit Nursyahada Portfolio Showcase 2026</p>
-                    {mobileWarning && (
-                        <>
-                            <br />
-                            <b>
-                                <p style={styles.warning}>
-                                    WARNING: This experience is best viewed on
-                                </p>
-                                <p style={styles.warning}>
-                                    a desktop or laptop computer.
-                                </p>
-                            </b>
-                            <br />
-                            <p>
-                                Or open the lite version:{' '}
-                                <a href="/os/" style={styles.liteLink}>
-                                    wngstnr
-                                </a>
-                            </p>
-                            <br />
-                        </>
-                    )}
-                    <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-                        <p>Click start to begin{'\xa0'}</p>
-                        <span className="blinking-cursor" />
-                    </div>
-                    <div
-                        style={{
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            marginTop: '16px',
-                        }}
-                    >
-                        <div className="bios-start-button" onClick={start}>
-                            <p>START</p>
-                        </div>
-                    </div>
-                </div>
+                    </>
+                )}
             </div>
-            {webGLError && (
-                <div
-                    style={Object.assign({}, styles.popupContainer, {
-                        opacity: webGLErrorOpacity,
-                    })}
-                >
-                    <div style={styles.startPopup}>
-                        <p>
-                            <b style={{ color: 'red' }}>CRITICAL ERROR:</b> No
-                            WebGL Detected
-                        </p>
-                        <div style={styles.spacer} />
-                        <div style={styles.spacer} />
-
-                        <p>WebGL is required to run this site.</p>
-                        <p>
-                            Please enable it or switch to a browser which
-                            supports WebGL
-                        </p>
-                        <div style={styles.spacer} />
-                        <p>
-                            Or open the lite version:{' '}
-                            <a href="/os/" style={styles.liteLink}>
-                                wngstnr
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            )}
         </div>
     );
-};
-
-const styles: StyleSheetCSS = {
-    liteLink: {
-        color: '#00ff00',
-        pointerEvents: 'auto',
-    },
-    overlay: {
-        backgroundColor: 'black',
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        transition: 'opacity 0.2s, transform 0.2s',
-        MozTransition: 'opacity 0.2s, transform 0.2s',
-        WebkitTransition: 'opacity 0.2s, transform 0.2s',
-        OTransition: 'opacity 0.2s, transform 0.2s',
-        msTransition: 'opacity 0.2s, transform 0.2s',
-
-        transitionTimingFunction: 'ease-in-out',
-        MozTransitionTimingFunction: 'ease-in-out',
-        WebkitTransitionTimingFunction: 'ease-in-out',
-        OTransitionTimingFunction: 'ease-in-out',
-        msTransitionTimingFunction: 'ease-in-out',
-
-        boxSizing: 'border-box',
-        fontSize: 16,
-        letterSpacing: 0.8,
-    },
-
-    spacer: {
-        height: 16,
-    },
-    header: {
-        width: '100%',
-        boxSizing: 'border-box',
-        display: 'flex',
-        flexDirection: 'row',
-    },
-    popupContainer: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    warning: {
-        color: 'yellow',
-    },
-    blinkingContainer: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        boxSizing: 'border-box',
-        padding: 48,
-    },
-    startPopup: {
-        backgroundColor: '#000',
-        padding: 24,
-        border: '7px solid #fff',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        maxWidth: 500,
-        // alignItems: 'center',
-    },
-    headerInfo: {
-        marginLeft: 64,
-    },
-    red: {
-        color: '#00ff00',
-    },
-    link: {
-        // textDecoration: 'none',
-        color: '#4598ff',
-        cursor: 'pointer',
-    },
-    overlayText: {
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-    },
-    body: {
-        flex: 1,
-        display: 'flex',
-        width: '100%',
-        boxSizing: 'border-box',
-        flexDirection: 'column',
-    },
-    logoContainer: {
-        display: 'flex',
-        flexDirection: 'row',
-    },
-    resourcesLoadingList: {
-        display: 'flex',
-        paddingLeft: 32,
-        paddingBottom: 32,
-        flexDirection: 'column',
-    },
-    logoImage: {
-        width: 64,
-        height: 42,
-        imageRendering: 'pixelated',
-        marginRight: 16,
-    },
-    footer: {
-        boxSizing: 'border-box',
-        width: '100%',
-    },
 };
 
 export default LoadingScreen;
