@@ -229,7 +229,9 @@ export default class MonitorScreen extends EventEmitter {
         this.cssScene.add(object);
 
         // Create GL plane
-        const material = new THREE.MeshLambertMaterial();
+        // Unlit black: the scene now has lights (see Props), and a lit material here
+        // would render the screen hole white instead of transparent
+        const material = new THREE.MeshBasicMaterial({ color: 0x000000 });
         material.side = THREE.DoubleSide;
         material.opacity = 0;
         material.transparent = true;

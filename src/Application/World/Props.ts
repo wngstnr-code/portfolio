@@ -73,7 +73,7 @@ export default class Props {
 
         // Cup profile (radius, height), revolved around the y axis
         const profile = [
-            [0, 190], [95, 190], [95, 210], [40, 240], [30, 330], [45, 380],
+            [0, 200], [95, 200], [95, 215], [40, 240], [30, 330], [45, 380],
             [150, 420], [185, 520], [190, 640], [175, 640], [170, 525], [140, 435], [0, 425],
         ].map(([r, y]) => new THREE.Vector2(r, y));
         const cup = new THREE.Mesh(new THREE.LatheGeometry(profile, 64), gold);
@@ -88,7 +88,7 @@ export default class Props {
         right.rotation.z = -Math.PI / 2;
 
         const plate = new THREE.Mesh(new THREE.PlaneGeometry(170, 60), gold);
-        plate.position.set(0, 60, 166);
+        plate.position.set(0, 60, 172);
 
         trophy.add(base, plinth, cup, left, right, plate);
         trophy.position.set(1830, DESK_Y, -500);
@@ -105,10 +105,11 @@ export default class Props {
         const H = 520;
 
         const border = new THREE.Mesh(new THREE.BoxGeometry(W, H, 30), wood);
+        // Keep the picture well in front of the frame's face (z = 15) to avoid z-fighting
         const art = new THREE.MeshBasicMaterial({ map: this.awardTexture() });
         applyNightShader(art);
         const picture = new THREE.Mesh(new THREE.PlaneGeometry(W - 70, H - 70), art);
-        picture.position.z = 16;
+        picture.position.z = 24;
         const stand = new THREE.Mesh(new THREE.BoxGeometry(60, 420, 20), wood);
         stand.position.set(0, -60, -150);
         stand.rotation.x = 0.55;

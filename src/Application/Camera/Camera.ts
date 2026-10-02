@@ -126,7 +126,9 @@ export default class Camera extends EventEmitter {
         this.instance = new THREE.PerspectiveCamera(
             35,
             this.sizes.width / this.sizes.height,
-            10,
+            // Near plane of 100 (the closest keyframe is ~1750 away) keeps depth
+            // precision high enough that nearby surfaces don't flicker
+            100,
             900000
         );
         this.currentKeyframe = CameraKey.LOADING;
