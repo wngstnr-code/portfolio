@@ -107,17 +107,15 @@ export function RoomIcon(p: IconProps) {
 // Personal logo for the Start button (stands in for a vendor logo)
 export function Logo({ size = 20 }: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" width={size} height={size} shapeRendering="crispEdges" aria-hidden>
-      <defs>
-        <clipPath id="w-logo">
-          <path d="M1 3h3.5l1.8 8.5L9 3h2l2.7 8.5L15.5 3H19l-4 14h-2.6L10 9.5 7.6 17H5z" />
-        </clipPath>
-      </defs>
-      <g clipPath="url(#w-logo)">
-        <rect width="20" height="7" fill="#ff0000" />
-        <rect y="7" width="20" height="6" fill="#00a000" />
-        <rect y="13" width="20" height="7" fill="#0000ff" />
-      </g>
+    <svg viewBox="0 0 20 20" width={size} height={size} aria-hidden>
+      <polyline
+        points="2,4 6,16 10,7 14,16 18,4"
+        fill="none"
+        stroke="#000080"
+        strokeWidth="3.2"
+        strokeLinejoin="miter"
+        strokeLinecap="square"
+      />
     </svg>
   )
 }

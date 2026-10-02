@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { appById, programApps, type AppId } from '../apps/registry.tsx'
-import { profile } from '../data/profile.ts'
 import { isStandalone } from '../useCompact.ts'
 import { ComputerIcon, Logo, RoomIcon } from './icons.tsx'
 
@@ -56,7 +55,7 @@ export default function Taskbar({ open, focusedId, onLaunch, onTaskClick, onShut
         {menuOpen && (
           <nav className="start-menu raised" aria-label="Start menu">
             <div className="start-banner">
-              <b>{profile.name.split(' ')[0]}</b>95
+              <b>wngstnr</b>
             </div>
             <ul>
               {programApps.map((a) => (

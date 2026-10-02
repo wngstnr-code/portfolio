@@ -1,6 +1,6 @@
 # Wangsit Nursyahada — 3D Portfolio
 
-An interactive 3D portfolio: a Three.js room with a working retro computer. The monitor runs **Wangsit95**, a small Windows 95-style OS built with React.
+An interactive 3D portfolio: a Three.js room with a working retro computer. The monitor runs **wngstnr**, a small Windows 95-style OS built with React.
 
 - `src/` — the 3D scene (Three.js, TypeScript, webpack)
 - `os/` — the OS shown on the monitor (Vite + React + TypeScript). Portfolio content lives in `os/src/data/profile.ts`.

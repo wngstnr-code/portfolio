@@ -245,7 +245,7 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                             <p>
                                 Or open the lite version:{' '}
                                 <a href="/os/" style={styles.liteLink}>
-                                    Wangsit95
+                                    wngstnr
                                 </a>
                             </p>
                             <br />
@@ -292,7 +292,7 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                         <p>
                             Or open the lite version:{' '}
                             <a href="/os/" style={styles.liteLink}>
-                                Wangsit95
+                                wngstnr
                             </a>
                         </p>
                     </div>

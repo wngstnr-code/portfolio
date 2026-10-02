@@ -3,14 +3,12 @@ import Window from './components/Window.tsx'
 import Taskbar from './components/Taskbar.tsx'
 import { ComputerIcon } from './components/icons.tsx'
 import { apps, appById, type AppId } from './apps/registry.tsx'
-import { profile } from './data/profile.ts'
 import { useCompact } from './useCompact.ts'
 
 type OpenWindow = { id: AppId; x: number; y: number; z: number; minimized: boolean; maximized: boolean }
 type Phase = 'booting' | 'desktop' | 'shutdown'
 
 const BOOT_MS = 2400
-const firstName = profile.name.split(' ')[0]
 
 function Boot() {
   return (
@@ -18,8 +16,7 @@ function Boot() {
       <div className="boot-logo">
         <ComputerIcon size={96} />
         <p>
-          <b>{firstName}</b>
-          <span>95</span>
+          <b>wngstnr</b>
         </p>
       </div>
       <div className="boot-bar">

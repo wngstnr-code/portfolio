@@ -4,7 +4,7 @@ import type { AppContext, AppId } from './registry.tsx'
 
 type Line = { id: number; content: ReactNode }
 
-const PROMPT = 'C:\\WANGSIT>'
+const PROMPT = 'C:\\WNGSTNR>'
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '')
 const findProject = (query: string) => projects.find((p) => slug(p.name).startsWith(slug(query)))
@@ -145,8 +145,8 @@ function run(raw: string, ctx: AppContext): ReactNode | 'clear' {
       return `${raw.trim()}: Permission denied. Nice try though.`
     case 'dir':
       return [
-        ` Volume in drive C is WANGSIT95`,
-        ` Directory of C:\\WANGSIT\n`,
+        ` Volume in drive C is WNGSTNR`,
+        ` Directory of C:\\WNGSTNR\n`,
         `  ABOUT    TXT         1,337  10-02-26`,
         `  PROJECTS     <DIR>          10-02-26`,
         `  CV       PDF       184,000  10-02-26`,
@@ -164,7 +164,7 @@ function run(raw: string, ctx: AppContext): ReactNode | 'clear' {
     case 'date':
       return new Date().toString()
     case 'ver':
-      return 'Wangsit95 [Version 4.00.2026]'
+      return 'wngstnr [Version 4.00.2026]'
     case 'rm':
     case 'del':
     case 'format':
@@ -196,7 +196,7 @@ function Link({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
-const BANNER = `Wangsit95 [Version 4.00.2026]
+const BANNER = `wngstnr [Version 4.00.2026]
 (C) Wangsit Nursyahada. All rights reserved.
 
 Type "help" to see available commands, or try "sudo hire wangsit".
