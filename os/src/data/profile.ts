@@ -28,33 +28,107 @@ export const profile = {
 
 export type Project = {
   name: string
-  year: string
+  date: string
   summary: string
   stack: string[]
+  event?: string
+  awards?: string[]
   url?: string
   repo?: string
 }
 
+const gh = (name: string) => `https://github.com/wngstnr-code/${name}`
+
 export const projects: Project[] = [
   {
-    name: '3D Portfolio',
-    year: '2026',
-    summary: 'This website: a Three.js room with a working retro computer inside.',
-    stack: ['Three.js', 'TypeScript', 'React'],
-    repo: 'https://github.com/your-username/portfolio',
+    name: 'Tarkam',
+    date: 'Jul 2026',
+    event: 'Tether Developers Cup 2026',
+    awards: ['Overall Winner', 'WDK Track Winner'],
+    summary:
+      'On-chain prize escrow for grassroots football tournaments in Indonesia. Entry fees and prizes move in USDT through self-custodial Tether WDK wallets, and an escrow contract makes sure organizers can never run off with the prize pot. Anyone can verify the pot on a public page, no account needed.',
+    stack: ['Next.js', 'Tether WDK', 'Solidity', 'ethers', 'Zustand'],
+    url: 'https://tarkam.vercel.app',
+    repo: gh('tarkam'),
   },
   {
-    name: 'Project Two',
-    year: '2025',
-    summary: 'Short description of what it does and what you were responsible for.',
-    stack: ['Next.js', 'PostgreSQL'],
-    url: 'https://example.com',
+    name: 'PassChick',
+    date: 'May 2026',
+    event: 'Monad Blitz Jogja · Celo Proof of Ship',
+    awards: ['1st Place, Monad Blitz Jogja', 'Top 10, Celo Proof of Ship (May)'],
+    summary:
+      'A skill-based Web3 arcade game: log in with your wallet, play in real time, climb the leaderboard, and get rewards settled on-chain.',
+    stack: ['Next.js', 'Three.js', 'Socket.IO', 'Express', 'Supabase', 'Solidity', 'wagmi'],
+    url: 'https://passchick.xyz',
+    repo: gh('PassChick'),
   },
   {
-    name: 'Project Three',
-    year: '2024',
-    summary: 'Another project. Mention the impact: users, speed, revenue, awards.',
-    stack: ['React Native', 'Firebase'],
+    name: 'Snitch',
+    date: 'Aug 2026',
+    event: 'ChainHack 2026 by CCACC',
+    awards: ['3rd Place'],
+    summary:
+      'Living compliance attestations for the EU deforestation regulation (EUDR). An AI agent checks exporter claims against satellite deforestation alerts, a human signs off, and the resulting attestation on Base revokes itself when new evidence contradicts it.',
+    stack: ['Next.js', 'Vercel AI SDK', 'EAS', 'Base', 'Drizzle', 'viem'],
+    url: 'https://snitch-lyart.vercel.app',
+    repo: gh('snitch'),
+  },
+  {
+    name: 'Nokturn',
+    date: 'Sep 2026',
+    event: 'Arbitrum Open House Singapore Buildathon',
+    summary:
+      'Intent-based settlement for tokenized equities on Robinhood Chain. Orders clear in batch auctions at session boundaries, and every execution is published next to a venue baseline so users can see the price they actually got.',
+    stack: ['Next.js', 'Fastify', 'Solidity', 'Rust (Stylus)', 'wagmi', 'Three.js'],
+    url: 'https://nokturn-cyan.vercel.app',
+    repo: gh('nokturn'),
+  },
+  {
+    name: 'Dayzro',
+    date: 'Sep 2026',
+    summary:
+      'Get paid on day zero. Buyer-accepted invoices become transferable on-chain receivables on Arc, so businesses can sell them instead of waiting weeks for payment.',
+    stack: ['Next.js', 'Solidity', 'Foundry', 'wagmi', 'GSAP', 'Three.js'],
+    url: 'https://dayzro.vercel.app',
+    repo: gh('dayzro'),
+  },
+  {
+    name: 'Reckonz',
+    date: 'Aug 2026',
+    event: 'X Layer AI Season Hackathon (AI-RWA track)',
+    summary:
+      'Non-custodial execution and risk tooling for tokenized equities on X Layer: a fair-value oracle that withholds a price rather than guessing, capacity-aware execution planning, and fills bounded on-chain by Permit2 and a policy guard.',
+    stack: ['Next.js', 'Solidity', 'Foundry', 'viem', 'Uniswap v3', 'Gemini API'],
+    url: 'https://reckonz.xyz',
+    repo: gh('reckonz'),
+  },
+  {
+    name: 'Cachet',
+    date: 'Jul 2026',
+    summary:
+      'Collateralized "first-seen" certificates for digital work. Creators mint a certificate backed by real collateral; if the work turns out to be a copy, the current holder gets paid. AI agents use it through a pay-per-call x402 API, live on X Layer mainnet.',
+    stack: ['Solidity', 'Fastify', 'x402', 'MCP', 'viem', 'Python'],
+    url: 'https://cachetprotocol.vercel.app',
+    repo: gh('cachet'),
+  },
+  {
+    name: 'SealedFi',
+    date: 'Jul 2026',
+    summary:
+      'Proof of Alpha: on-chain asset management on Flare. Trading strategies stay sealed inside a trusted execution environment, NAV comes from the FTSO oracle, and risk guardrails are enforced on-chain.',
+    stack: ['Solidity', 'Go', 'Next.js', 'wagmi', 'Flare TEE'],
+    url: 'https://sealedfi.xyz',
+    repo: gh('SealedFi'),
+  },
+  {
+    name: 'Tanur',
+    date: 'Jul 2026',
+    event: 'APAC Stellar Hackathon 2026',
+    summary:
+      "Tokenized Indonesian nickel revenue on Stellar. Investors buy a fractional, yield-bearing claim on real nickel production and earn USDC, with an AI oracle that rejects bad data before it reaches the chain.",
+    stack: ['Rust (Soroban)', 'Stellar', 'TypeScript', 'Python'],
+    url: 'https://tanur.app',
+    repo: gh('Tanur'),
   },
 ]
 

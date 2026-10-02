@@ -16,15 +16,28 @@ export default function Projects() {
               role="option"
               aria-selected={i === selected}
             >
-              <span>{proj.name}</span>
-              <span className="muted">{proj.year}</span>
+              <span>
+                {proj.name}
+                {proj.awards && <span aria-label="Award winner"> 🏆</span>}
+              </span>
+              <span className="muted">{proj.date}</span>
             </button>
           </li>
         ))}
       </ul>
       <div className="doc">
         <h1>{p.name}</h1>
-        <p className="muted">{p.year}</p>
+        <p className="muted">
+          {p.date}
+          {p.event && ` · ${p.event}`}
+        </p>
+        {p.awards && (
+          <ul className="awards">
+            {p.awards.map((a) => (
+              <li key={a}>🏆 {a}</li>
+            ))}
+          </ul>
+        )}
         <p>{p.summary}</p>
         <ul className="tags">
           {p.stack.map((s) => (
@@ -33,13 +46,13 @@ export default function Projects() {
         </ul>
         <p className="row">
           {p.url && (
-            <a href={p.url} target="_blank" rel="noreferrer">
-              Live site ↗
+            <a className="btn" href={p.url} target="_blank" rel="noreferrer">
+              Live site
             </a>
           )}
           {p.repo && (
-            <a href={p.repo} target="_blank" rel="noreferrer">
-              Source ↗
+            <a className="btn" href={p.repo} target="_blank" rel="noreferrer">
+              Source code
             </a>
           )}
         </p>
