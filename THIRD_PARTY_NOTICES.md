@@ -20,3 +20,9 @@ The desk scene uses models credited in the original portfolio-website project:
 
 - Computer model by Mickael Boitte
 - Environment by Sean Nicolas
+
+## Audio
+
+- Rain ambience: "Tropical Rain - light in a forest with drop hitting the leaves" by nyoz
+  on Freesound (https://freesound.org/people/nyoz/sounds/615747/), Creative Commons 0.
+  Loudness-normalized and crossfaded into a seamless loop.

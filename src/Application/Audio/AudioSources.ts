@@ -74,7 +74,7 @@ export class AmbienceAudio extends AudioSource {
     constructor(manager: AudioManager) {
         super(manager);
         UIEventBus.on('loadingScreenDone', () => {
-            this.poolKey = this.manager.playAudio('office', {
+            this.poolKey = this.manager.playAudio('rain', {
                 volume: 1,
                 loop: true,
                 randDetuneScale: 0,
@@ -90,36 +90,24 @@ export class AmbienceAudio extends AudioSource {
         });
     }
 
-    mapValues(
-        input: number,
-        input_start: number,
-        input_end: number,
-        output_start: number,
-        output_end: number
-    ) {
-        return (
-            output_start +
-            ((output_end - output_start) / (input_end - input_start)) *
-                (input - input_start)
-        );
-    }
-
     update() {
-        const cameraPosition =
-            this.manager.application.camera.instance.position;
-        const y = cameraPosition.y;
-        const x = cameraPosition.x;
-        const z = cameraPosition.z;
+        // Outdoor rain: open and crisp from the room view, like standing out in it, then
+        // muffled a bit at the desk and more at the monitor, as if stepping inside.
+        // Each stop is [camera distance, low-pass cutoff in Hz, volume]; the camera sits
+        // ~2200 from the origin at the monitor, ~5800 at the desk and ~20000 idle.
+        const stops: [number, number, number][] = [
+            [2200, 800, 0.08],
+            [5800, 2500, 0.15],
+            [15000, 20000, 0.25],
+        ];
+        const distance = this.manager.application.camera.instance.position.length();
+        const i = distance < stops[1][0] ? 0 : 1;
+        const [d0, f0, v0] = stops[i];
+        const [d1, f1, v1] = stops[i + 1];
+        const t = THREE.MathUtils.clamp((distance - d0) / (d1 - d0), 0, 1);
 
-        // calculate distance to origin
-        const distance = Math.sqrt(x * x + y * y + z * z);
-
-        const freq = this.mapValues(distance, 0, 10000, 100, 22000);
-
-        const volume = this.mapValues(distance, 1200, 10000, 0, 0.2);
-        const volumeClamped = Math.min(Math.max(volume, 0.05), 0.1);
-
-        this.manager.setAudioFilterFrequency(this.poolKey, freq - 3000);
-        this.manager.setAudioVolume(this.poolKey, volumeClamped);
+        // Cutoff moves on a log scale so each step sounds even
+        this.manager.setAudioFilterFrequency(this.poolKey, f0 * Math.pow(f1 / f0, t));
+        this.manager.setAudioVolume(this.poolKey, THREE.MathUtils.lerp(v0, v1, t));
     }
 }
