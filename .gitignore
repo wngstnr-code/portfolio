@@ -1,0 +1,8 @@
+node_modules
+.DS_Store
+*.psd
+
+# build output
+public/
+os/dist/
+static/os/

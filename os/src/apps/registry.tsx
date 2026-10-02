@@ -1,0 +1,31 @@
+import type { ComponentType, ReactNode } from 'react'
+import About from './About.tsx'
+import Projects from './Projects.tsx'
+import Experience from './Experience.tsx'
+import Contact from './Contact.tsx'
+import RecycleBin from './RecycleBin.tsx'
+import { BriefcaseIcon, FolderIcon, MailIcon, PersonIcon, RecycleBinIcon, type IconProps } from '../components/icons.tsx'
+
+export type AppId = 'about' | 'projects' | 'experience' | 'contact' | 'recycle'
+
+export type AppDef = {
+  id: AppId
+  title: string
+  Icon: ComponentType<IconProps>
+  width: number
+  height: number
+  render: () => ReactNode
+}
+
+export const apps: AppDef[] = [
+  { id: 'about', title: 'About Me', Icon: PersonIcon, width: 640, height: 600, render: () => <About /> },
+  { id: 'projects', title: 'Projects', Icon: FolderIcon, width: 720, height: 560, render: () => <Projects /> },
+  { id: 'experience', title: 'Experience', Icon: BriefcaseIcon, width: 620, height: 500, render: () => <Experience /> },
+  { id: 'contact', title: 'Contact', Icon: MailIcon, width: 520, height: 460, render: () => <Contact /> },
+  { id: 'recycle', title: 'Recycle Bin', Icon: RecycleBinIcon, width: 400, height: 220, render: () => <RecycleBin /> },
+]
+
+// Shown in the Start menu (the Recycle Bin only lives on the desktop)
+export const programApps = apps.filter((a) => a.id !== 'recycle')
+
+export const appById = (id: AppId) => apps.find((a) => a.id === id)!

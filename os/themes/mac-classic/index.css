@@ -1,0 +1,170 @@
+/* Classic Mac OS (System 7 / OS 8 era) look */
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey: #bbb;
+  --grey-light: #ddd;
+  --grey-dark: #777;
+  --muted: #555;
+  --select: #000;
+  --desk-a: #8f8fc7;
+  --desk-b: #a3a3d6;
+  --chrome-font: 'ChicagoFLF', 'Chicago', 'Charcoal', system-ui, sans-serif;
+  --text-font: 'Geneva', 'Verdana', 'Helvetica Neue', sans-serif;
+  font-family: var(--text-font);
+  font-size: 17px;
+  color: var(--black);
+  -webkit-font-smoothing: none;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--desk-a); user-select: none; cursor: default; }
+button { font: inherit; color: inherit; cursor: default; }
+a { color: #0000c8; }
+:focus-visible { outline: 2px dotted var(--black); outline-offset: 2px; }
+
+/* Classic scrollbars */
+::-webkit-scrollbar { width: 18px; height: 18px; }
+::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--grey-dark) 0 25%, var(--white) 0 50%) 0 0 / 2px 2px;
+  border-left: 1px solid var(--black);
+}
+::-webkit-scrollbar-thumb { background: var(--white); border: 1px solid var(--black); }
+
+/* Boot */
+.boot {
+  height: 100%; display: grid; place-content: center; justify-items: center; gap: 28px;
+  background: repeating-conic-gradient(var(--grey) 0 25%, var(--grey-light) 0 50%) 0 0 / 4px 4px;
+}
+.boot-box {
+  background: var(--white); border: 1px solid var(--black); box-shadow: 2px 2px 0 var(--black);
+  padding: 28px 48px; text-align: center;
+}
+.boot-title { font-family: var(--chrome-font); font-size: 26px; margin: 0 0 18px; }
+.boot-bar { width: 320px; height: 16px; border: 1px solid var(--black); margin: 0 auto; }
+.boot-bar span {
+  display: block; height: 100%; width: 0;
+  background: repeating-linear-gradient(90deg, var(--black) 0 6px, var(--grey-dark) 6px 8px);
+  animation: load linear forwards;
+}
+@keyframes load { to { width: 100% } }
+
+/* Screen + desktop */
+.screen { position: relative; height: 100%; }
+.desktop {
+  position: absolute; inset: 0;
+  background: repeating-conic-gradient(var(--desk-a) 0 25%, var(--desk-b) 0 50%) 0 0 / 4px 4px;
+}
+
+/* Menu bar */
+.menubar {
+  position: absolute; inset: 0 0 auto 0; height: 28px; z-index: 100000;
+  display: flex; justify-content: space-between; align-items: stretch;
+  background: var(--white); border-bottom: 1px solid var(--black);
+  font-family: var(--chrome-font); font-size: 16px;
+}
+.menus { display: flex; padding-left: 10px; }
+.menu { position: relative; }
+.menu-title {
+  height: 100%; padding: 0 12px; border: 0; background: none;
+  display: flex; align-items: center;
+}
+.menu-title.open { background: var(--select); color: var(--white); }
+.dropdown {
+  position: absolute; top: 28px; left: 0; min-width: 240px; margin: 0; padding: 2px 0;
+  list-style: none; background: var(--white);
+  border: 1px solid var(--black); box-shadow: 2px 2px 0 var(--black);
+}
+.dropdown button {
+  width: 100%; display: flex; gap: 4px; padding: 4px 16px 4px 4px;
+  border: 0; background: none; text-align: left; white-space: nowrap;
+}
+.dropdown button:hover:not(:disabled) { background: var(--select); color: var(--white); }
+.dropdown button:disabled { color: var(--grey-dark); }
+.dropdown .check { width: 18px; text-align: center; }
+.dropdown .sep { border-top: 1px dotted var(--grey-dark); margin: 3px 0; }
+.menubar-right { display: flex; align-items: center; gap: 18px; padding-right: 14px; }
+.app-indicator { padding-left: 14px; border-left: 1px solid var(--black); height: 100%; display: flex; align-items: center; }
+
+/* Desktop icons: right-hand column, like the Finder */
+.icons {
+  position: absolute; top: 44px; right: 16px; margin: 0; padding: 0;
+  list-style: none; display: grid; gap: 10px;
+}
+.icon {
+  width: 104px; padding: 4px; border: 0; background: none;
+  display: grid; justify-items: center; gap: 4px;
+}
+.icon .glyph { display: grid; }
+.icon .label {
+  font-family: var(--chrome-font); font-size: 14px;
+  padding: 0 4px; background: var(--white);
+}
+.icon.selected .glyph svg { filter: invert(1); }
+.icon.selected .label { background: var(--select); color: var(--white); }
+.icon.trash { position: absolute; right: 16px; bottom: 16px; }
+
+/* Windows */
+.window {
+  position: absolute; display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid var(--black); box-shadow: 2px 2px 0 var(--black);
+}
+.titlebar {
+  height: 26px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 6px;
+  border-bottom: 1px solid var(--black); touch-action: none;
+  font-family: var(--chrome-font); font-size: 15px;
+}
+.window.collapsed .titlebar { border-bottom: 0; }
+.stripes { flex: 1; height: 13px; display: flex; justify-content: center; align-items: center; }
+.window.focused .stripes {
+  background: repeating-linear-gradient(to bottom, var(--black) 0 1px, var(--white) 1px 2px);
+}
+.title { background: var(--white); padding: 0 10px; line-height: 16px; white-space: nowrap; }
+.window:not(.focused) .title { color: var(--grey-dark); }
+.box {
+  width: 15px; height: 15px; padding: 0; flex: none;
+  border: 1px solid var(--black); background: var(--white);
+  box-shadow: 0 0 0 2px var(--white);
+}
+.box:active { background: var(--black); }
+.shade-box { background: linear-gradient(var(--black) 0 0) center 4px / 9px 1px no-repeat, linear-gradient(var(--black) 0 0) center 8px / 9px 1px no-repeat, var(--white); }
+.window:not(.focused) .box { visibility: hidden; }
+.window-body { flex: 1; overflow: auto; user-select: text; }
+
+/* Content */
+.doc { padding: 20px 26px; line-height: 1.55; }
+.doc h1 { font-family: var(--chrome-font); font-size: 30px; font-weight: 400; margin: 0 0 6px; line-height: 1.1; }
+.doc h2 {
+  font-family: var(--chrome-font); font-size: 17px; font-weight: 400;
+  margin: 26px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--black);
+}
+.doc p { margin: 0 0 12px; }
+.doc .lead { font-weight: 700; }
+.muted { color: var(--muted); font-weight: 400; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.tags { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { padding: 1px 10px; border: 1px solid var(--black); border-radius: 10px; font-size: 14px; }
+.skill-group h3 { font-family: var(--chrome-font); font-size: 14px; font-weight: 400; margin: 12px 0 6px; color: var(--muted); }
+.job + .job { border-top: 1px dotted var(--grey-dark); }
+.job h2 { border: 0; margin-top: 14px; padding: 0; }
+
+/* Classic rounded push button */
+.btn {
+  display: inline-block; padding: 4px 18px; text-decoration: none;
+  font-family: var(--chrome-font); font-size: 15px; color: var(--black);
+  background: var(--white); border: 1px solid var(--black); border-radius: 8px;
+  box-shadow: 1px 1px 0 var(--black);
+}
+.btn:active:not(:disabled) { background: var(--black); color: var(--white); }
+.btn:disabled { color: var(--grey-dark); border-color: var(--grey-dark); box-shadow: none; }
+
+/* Projects: Finder-style list + preview */
+.split { display: grid; grid-template-columns: 250px 1fr; height: 100%; }
+.list { list-style: none; margin: 0; padding: 6px 0; border-right: 1px solid var(--black); overflow: auto; }
+.list button {
+  width: 100%; display: flex; justify-content: space-between; gap: 8px;
+  padding: 4px 12px; border: 0; background: none; text-align: left; font-size: 15px;
+}
+.list button.active { background: var(--select); color: var(--white); }
+.list button.active .muted { color: var(--grey-light); }

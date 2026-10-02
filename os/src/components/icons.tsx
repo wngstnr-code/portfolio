@@ -1,0 +1,99 @@
+// Pixel-style desktop icons in the 16-colour Windows 95 palette, drawn on a 32x32 grid.
+import type { ReactNode } from 'react'
+
+export type IconProps = { size?: number }
+
+function Svg({ size = 32, children }: IconProps & { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 32 32" width={size} height={size} shapeRendering="crispEdges" aria-hidden>
+      {children}
+    </svg>
+  )
+}
+
+export function FolderIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M2 7h10l2 3h15v17H2z" fill="#c8a400" stroke="#000" />
+      <path d="M2 12h27v15H2z" fill="#ffe14a" stroke="#000" />
+      <path d="M3 13h25" stroke="#fff" />
+    </Svg>
+  )
+}
+
+export function PersonIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="3" y="4" width="26" height="22" fill="#fff" stroke="#000" />
+      <rect x="3" y="4" width="26" height="4" fill="#000080" />
+      <circle cx="11" cy="15" r="3.5" fill="#ffcc99" stroke="#000" />
+      <path d="M5.5 24c.5-3 2.5-4.5 5.5-4.5s5 1.5 5.5 4.5z" fill="#008080" stroke="#000" />
+      <path d="M19 13h7M19 17h7M19 21h5" stroke="#808080" strokeWidth="1.5" />
+    </Svg>
+  )
+}
+
+export function BriefcaseIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M12 9V5h8v4" fill="none" stroke="#000" strokeWidth="2" />
+      <rect x="2" y="9" width="28" height="18" fill="#a0522d" stroke="#000" />
+      <path d="M3 10h26" stroke="#d2884f" />
+      <path d="M2 17h28" stroke="#000" />
+      <rect x="14" y="15" width="4" height="4" fill="#ffe14a" stroke="#000" />
+    </Svg>
+  )
+}
+
+export function MailIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="2" y="7" width="28" height="19" fill="#fff" stroke="#000" />
+      <path d="M2 7l14 11 14-11" fill="#dfdfdf" stroke="#000" />
+      <rect x="23" y="9" width="5" height="5" fill="#ff0000" />
+    </Svg>
+  )
+}
+
+export function RecycleBinIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M7 9h18l-2 20H9z" fill="#dfdfdf" stroke="#000" />
+      <path d="M5 6h22v3H5z" fill="#c0c0c0" stroke="#000" />
+      <path d="M13 6V4h6v2" fill="none" stroke="#000" />
+      <path d="M12 12v14M16 12v14M20 12v14" stroke="#808080" />
+      <path d="M13 17l3-3 3 3M16 14v6" fill="none" stroke="#008000" strokeWidth="1.5" />
+    </Svg>
+  )
+}
+
+export function ComputerIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="4" y="3" width="24" height="18" fill="#c0c0c0" stroke="#000" />
+      <rect x="7" y="6" width="18" height="12" fill="#008080" stroke="#808080" />
+      <path d="M9 8h6" stroke="#fff" />
+      <rect x="11" y="21" width="10" height="3" fill="#808080" stroke="#000" />
+      <rect x="4" y="24" width="24" height="5" fill="#c0c0c0" stroke="#000" />
+      <path d="M20 26h5" stroke="#008000" />
+    </Svg>
+  )
+}
+
+// Personal logo for the Start button (stands in for a vendor logo)
+export function Logo({ size = 20 }: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" width={size} height={size} shapeRendering="crispEdges" aria-hidden>
+      <defs>
+        <clipPath id="w-logo">
+          <path d="M1 3h3.5l1.8 8.5L9 3h2l2.7 8.5L15.5 3H19l-4 14h-2.6L10 9.5 7.6 17H5z" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#w-logo)">
+        <rect width="20" height="7" fill="#ff0000" />
+        <rect y="7" width="20" height="6" fill="#00a000" />
+        <rect y="13" width="20" height="7" fill="#0000ff" />
+      </g>
+    </svg>
+  )
+}
