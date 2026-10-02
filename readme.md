@@ -24,6 +24,6 @@ npm run dev
 npm run build   # builds the OS into static/os, then the 3D site into public/
 ```
 
-## Credits
+## License
 
-The 3D scene is based on [henryjeff/portfolio-website](https://github.com/henryjeff/portfolio-website) by Henry Heffernan, used under the MIT License (see `LICENSE.md`). The OS in `os/` is an original implementation.
+MIT, see `LICENSE.md`.
