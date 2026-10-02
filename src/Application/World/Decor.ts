@@ -28,10 +28,10 @@ export default class Decor {
 
     setModel() {
         const model = this.bakedModel.getModel();
-        // The binders make room for the trophy (see Props)
-        ['binder_1', 'binder_2'].forEach((name) => {
-            const binder = model.getObjectByName(name);
-            if (binder) binder.visible = false;
+        // The binders make room for the trophy, the loose paper stack for the books (see Props)
+        ['binder_1', 'binder_2', 'paper_stack_1'].forEach((name) => {
+            const object = model.getObjectByName(name);
+            if (object) object.visible = false;
         });
         this.scene.add(model);
     }

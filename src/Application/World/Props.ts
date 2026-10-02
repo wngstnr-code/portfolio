@@ -32,6 +32,7 @@ export default class Props {
         const lights = this.createLights();
         this.createTrophy();
         this.createAwardFrame();
+        this.createBooks();
 
         nightMode.onChange((night) => {
             lights.hemi.intensity = THREE.MathUtils.lerp(1.0, 0.25, night);
@@ -214,6 +215,127 @@ export default class Props {
         this.group.add(frame);
     }
 
+    /**
+     * Three hardcover books where the loose paper stack used to be, spines facing
+     * the camera, with a rubber debugging duck sitting on top. Each book is built
+     * like a real hardcover: two boards and a spine wrapped around an inset page
+     * block, so the covers read as lines above and below the pages.
+     */
+    createBooks() {
+        const stack = new THREE.Group();
+        const pages = new THREE.MeshStandardMaterial({ map: pagesTexture(), roughness: 0.9 });
+        const BOARD = 14; // cover thickness
+        const INSET = 22; // how far the pages sit inside the covers
+
+        const books = [
+            {
+                title: 'DESIGNING DATA-INTENSIVE APPLICATIONS',
+                cover: ['Designing Data-', 'Intensive Applications'],
+                author: 'KLEPPMANN',
+                art: 'database' as CoverArt,
+                color: '#1f2f4f',
+                ink: '#f2ead8',
+                size: [900, 130, 680],
+                turn: 0.06,
+            },
+            {
+                title: 'MASTERING ETHEREUM',
+                cover: ['Mastering', 'Ethereum'],
+                author: 'ANTONOPOULOS · WOOD',
+                art: 'ethereum' as CoverArt,
+                color: '#6d2a1f',
+                ink: '#f3c66b',
+                size: [820, 110, 620],
+                turn: -0.1,
+            },
+            {
+                title: 'CLEAN CODE',
+                cover: ['Clean Code'],
+                author: 'ROBERT C. MARTIN',
+                art: 'braces' as CoverArt,
+                color: '#2a2a2e',
+                ink: '#f2efe6',
+                size: [760, 100, 560],
+                turn: 0.14,
+            },
+        ];
+
+        let y = 0;
+        books.forEach((b) => {
+            const [length, thickness, width] = b.size;
+            const book = new THREE.Group();
+            const cover = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.6 });
+            const spineFace = new THREE.MeshStandardMaterial({
+                map: spineTexture(b.title, b.author, b.color, b.ink, length / thickness),
+                roughness: 0.6,
+            });
+
+            // Boards stop at the spine so the two never overlap (no z-fighting at the corner)
+            const boardGeometry = new THREE.BoxGeometry(length, BOARD, width - BOARD);
+            const art = new THREE.MeshStandardMaterial({
+                map: coverTexture(b.cover, b.author, b.art, b.color, b.ink, length / (width - BOARD)),
+                roughness: 0.6,
+            });
+            // The front cover art goes on the top face (+y)
+            const top = new THREE.Mesh(boardGeometry, [cover, cover, art, cover, cover, cover]);
+            top.position.set(0, thickness / 2 - BOARD / 2, -BOARD / 2);
+            const bottom = new THREE.Mesh(boardGeometry, cover);
+            bottom.position.set(0, -top.position.y, -BOARD / 2);
+            // BoxGeometry faces: +x, -x, +y, -y, +z, -z; the title goes on +z
+            const spine = new THREE.Mesh(new THREE.BoxGeometry(length, thickness, BOARD), [cover, cover, cover, cover, spineFace, cover]);
+            spine.position.z = width / 2 - BOARD / 2;
+            const block = new THREE.Mesh(new THREE.BoxGeometry(length - INSET * 2, thickness - BOARD * 2, width - BOARD - INSET), pages);
+            block.position.z = (INSET - BOARD) / 2;
+
+            book.add(top, bottom, spine, block);
+            book.position.y = y + thickness / 2;
+            book.rotation.y = b.turn;
+            stack.add(book);
+            y += thickness;
+        });
+
+        const duck = this.createDuck();
+        // Towards the back-left of the top cover, so the cover title stays in view
+        duck.position.set(-150, y, -110);
+        duck.rotation.y = 0.5;
+        stack.add(duck);
+
+        stack.position.set(-1640, DESK_Y, -210);
+        // The default camera sits towards -x/+z. Turned a little past facing it, so both the
+        // spines (+z) and the page edges at the +x end (clear of the paper tray) are in view
+        stack.rotation.y = -Math.PI / 4 - 0.35;
+        this.group.add(stack);
+    }
+
+    /** Classic yellow rubber duck, about 9 cm tall, looking along +z. */
+    createDuck() {
+        const duck = new THREE.Group();
+        const yellow = new THREE.MeshStandardMaterial({ color: 0xffcf1f, roughness: 0.35 });
+        const orange = new THREE.MeshStandardMaterial({ color: 0xff8a1c, roughness: 0.4 });
+        const black = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2 });
+
+        const body = new THREE.Mesh(new THREE.SphereGeometry(150, 40, 28), yellow);
+        body.scale.set(1, 0.72, 1.22);
+        body.position.y = 108;
+        // Tail: a small cone pointing up and back
+        const tail = new THREE.Mesh(new THREE.ConeGeometry(55, 120, 24), yellow);
+        tail.position.set(0, 175, -165);
+        tail.rotation.x = -0.9;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(92, 36, 24), yellow);
+        head.position.set(0, 285, 75);
+        const beak = new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), orange);
+        beak.scale.set(1.1, 0.42, 1.25);
+        beak.position.set(0, 262, 160);
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(13, 16, 12), black);
+        const left = eye.clone();
+        left.position.set(-46, 312, 140);
+        const right = eye.clone();
+        right.position.set(46, 312, 140);
+
+        duck.add(body, tail, head, beak, left, right);
+        return duck;
+    }
+
     awardTexture() {
         const canvas = document.createElement('canvas');
         canvas.width = 1260;
@@ -249,6 +371,169 @@ export default class Props {
         texture.anisotropy = 8;
         return texture;
     }
+}
+
+// Book spine: author and title along the spine, sized to the face's aspect ratio
+function spineTexture(title: string, author: string, color: string, ink: string, aspect: number) {
+    const c = document.createElement('canvas');
+    c.height = 128;
+    c.width = Math.round(128 * aspect);
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, c.width, c.height);
+    // Thin rules near the ends, like a printed hardcover
+    ctx.fillStyle = ink;
+    ctx.fillRect(28, 18, 6, 92);
+    ctx.fillRect(c.width - 34, 18, 6, 92);
+    ctx.textBaseline = 'middle';
+    // Author on the left, title on the right: the left end of the stack sits behind the paper tray
+    ctx.font = '30px Georgia, serif';
+    const authorWidth = ctx.measureText(author).width;
+    ctx.fillText(author, 64, 66);
+
+    // The title gets the space right of the author: one line if it fits at a readable
+    // size, otherwise two lines split at the word break that balances them best
+    const room = c.width - 64 - authorWidth - 48 - 64;
+    const fits = (lines: string[], size: number) => {
+        ctx.font = `bold ${size}px Georgia, serif`;
+        return lines.every((l) => ctx.measureText(l).width <= room);
+    };
+    let lines = [title];
+    let size = 54;
+    while (size > 34 && !fits(lines, size)) size--;
+    if (!fits(lines, size)) {
+        const words = title.split(' ');
+        let best = lines;
+        let bestWidth = Infinity;
+        for (let i = 1; i < words.length; i++) {
+            const pair = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+            ctx.font = 'bold 40px Georgia, serif';
+            const w = Math.max(...pair.map((l) => ctx.measureText(l).width));
+            if (w < bestWidth) [best, bestWidth] = [pair, w];
+        }
+        lines = best;
+        size = 44;
+        while (size > 16 && !fits(lines, size)) size--;
+    }
+    ctx.font = `bold ${size}px Georgia, serif`;
+    ctx.textAlign = 'right';
+    lines.forEach((l, i) => ctx.fillText(l, c.width - 64, 66 + (i - (lines.length - 1) / 2) * size * 1.05));
+    const texture = new THREE.CanvasTexture(c);
+    texture.encoding = THREE.sRGBEncoding;
+    texture.anisotropy = 8;
+    return texture;
+}
+
+type CoverArt = 'braces' | 'ethereum' | 'database';
+
+/**
+ * Front cover: a simple graphic in the back half and the title near the spine (the
+ * edge facing the camera). The two sit in separate bands, and every line of text
+ * is shrunk to fit its width, so nothing overlaps.
+ */
+function coverTexture(lines: string[], author: string, art: CoverArt, color: string, ink: string, aspect: number) {
+    const c = document.createElement('canvas');
+    c.height = 512;
+    c.width = Math.round(512 * aspect);
+    const ctx = c.getContext('2d')!;
+    const W = c.width;
+    const H = c.height;
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = ink;
+    ctx.fillStyle = ink;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+
+    // Graphic band: top 45% of the canvas, on the right (the duck sits on the left)
+    const gx = W * 0.72;
+    const gy = H * 0.27;
+    const g = H * 0.17;
+    ctx.lineWidth = 10;
+    ctx.lineJoin = 'round';
+    if (art === 'ethereum') {
+        ctx.beginPath();
+        ctx.moveTo(gx, gy - g * 1.1);
+        ctx.lineTo(gx + g * 0.7, gy + g * 0.05);
+        ctx.lineTo(gx, gy + g * 0.4);
+        ctx.lineTo(gx - g * 0.7, gy + g * 0.05);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(gx - g * 0.7, gy + g * 0.25);
+        ctx.lineTo(gx, gy + g * 0.6);
+        ctx.lineTo(gx + g * 0.7, gy + g * 0.25);
+        ctx.lineTo(gx, gy + g * 1.1);
+        ctx.closePath();
+        ctx.fill();
+    } else if (art === 'database') {
+        for (let i = 0; i < 3; i++) {
+            const y = gy - g * 0.75 + i * g * 0.6;
+            ctx.beginPath();
+            ctx.ellipse(gx, y, g * 0.9, g * 0.25, 0, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.moveTo(gx - g * 0.9, gy - g * 0.75);
+        ctx.lineTo(gx - g * 0.9, gy + g * 0.45);
+        ctx.moveTo(gx + g * 0.9, gy - g * 0.75);
+        ctx.lineTo(gx + g * 0.9, gy + g * 0.45);
+        ctx.stroke();
+    } else {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `bold ${Math.round(g * 1.9)}px Menlo, Consolas, monospace`;
+        ctx.fillText('{ }', gx, gy);
+    }
+
+    // Title band: bottom half, left aligned; each line shrinks until it fits
+    const left = 60;
+    const maxWidth = W - left * 2;
+    const fit = (text: string, size: number, weight: string) => {
+        ctx.font = `${weight} ${size}px Georgia, serif`;
+        while (size > 18 && ctx.measureText(text).width > maxWidth) ctx.font = `${weight} ${--size}px Georgia, serif`;
+        return size;
+    };
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    // The title lines and the author share the band from 52% down to the inner border
+    const AUTHOR = 34;
+    const GAP = 16;
+    const band = H - 48 - H * 0.52;
+    const byHeight = Math.floor((band - AUTHOR - GAP) / (lines.length * 1.12));
+    const titleSize = Math.min(byHeight, ...lines.map((l) => fit(l, 76, 'bold')));
+    let y = H * 0.52;
+    lines.forEach((l) => {
+        y += titleSize * 1.12;
+        ctx.font = `bold ${titleSize}px Georgia, serif`;
+        ctx.fillText(l, left, y);
+    });
+    const authorSize = fit(author, AUTHOR, 'normal');
+    ctx.fillText(author, left, y + GAP + authorSize);
+
+    const texture = new THREE.CanvasTexture(c);
+    texture.encoding = THREE.sRGBEncoding;
+    texture.anisotropy = 8;
+    return texture;
+}
+
+// Page edges: off-white with a few uneven lines, like the edges of stacked sheets
+function pagesTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 128;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = '#f4f0e6';
+    ctx.fillRect(0, 0, 256, 128);
+    ctx.fillStyle = 'rgba(70, 62, 50, 0.55)';
+    for (let y = 18; y < 120; y += 18) {
+        const start = 8 + ((y * 37) % 60);
+        ctx.fillRect(start, y, 120 + ((y * 53) % 110), 3);
+    }
+    const texture = new THREE.CanvasTexture(c);
+    texture.encoding = THREE.sRGBEncoding;
+    texture.anisotropy = 8;
+    return texture;
 }
 
 // Soft round glow; fades to black because it is drawn with additive blending
