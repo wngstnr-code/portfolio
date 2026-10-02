@@ -3,7 +3,7 @@ node_modules
 *.psd
 
 # build output
-public/
+/public/
 os/dist/
 static/os/
 
