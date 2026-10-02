@@ -207,17 +207,20 @@ export const achievements: Achievement[] = [
     event: 'Monad Blitz Jogja',
     date: 'May 2026',
     project: 'PassChick',
+    prize: '$600',
   },
   {
     title: '3rd Place',
     event: 'ChainHack 2026 by CCACC',
     date: 'Aug 2026',
     project: 'Snitch',
+    prize: '$700',
   },
   {
     title: 'Top 10',
     event: 'Celo Proof of Ship (May)',
     date: 'May 2026',
     project: 'PassChick',
+    prize: '$250',
   },
 ]
