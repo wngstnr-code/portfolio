@@ -5,6 +5,12 @@
   src: url('/fonts/W95FA.woff') format('woff');
   font-display: swap;
 }
+/* VT323 (monospace, for the MS-DOS Prompt), SIL OFL 1.1 (see public/fonts/VT323-OFL.txt) */
+@font-face {
+  font-family: 'VT323';
+  src: url('/fonts/VT323.woff2') format('woff2');
+  font-display: swap;
+}
 
 :root {
   --face: #c0c0c0;
@@ -151,6 +157,19 @@ a { color: var(--navy); }
 }
 .btn:active:not(:disabled) { box-shadow: var(--pressed); }
 .btn:disabled { color: var(--shadow); text-shadow: 1px 1px var(--hilite); }
+
+/* MS-DOS Prompt */
+.terminal {
+  min-height: 100%; padding: 8px 10px; background: #000; color: #c0c0c0;
+  font-family: 'VT323', 'Courier New', monospace; font-size: 21px; line-height: 1.15; cursor: text;
+}
+.terminal pre { margin: 0; font: inherit; white-space: pre-wrap; word-break: break-word; }
+.terminal a { color: #ffff55; }
+.terminal-input { display: flex; }
+.terminal-input input {
+  flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent;
+  color: inherit; font: inherit; caret-color: #c0c0c0;
+}
 
 /* Projects: Explorer-style list + preview */
 .split { display: grid; grid-template-columns: 250px 1fr; height: 100%; }

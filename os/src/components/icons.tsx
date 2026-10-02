@@ -80,6 +80,18 @@ export function ComputerIcon(p: IconProps) {
   )
 }
 
+export function TerminalIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="2" y="4" width="28" height="24" fill="#c0c0c0" stroke="#000" />
+      <rect x="2" y="4" width="28" height="4" fill="#000080" />
+      <rect x="4" y="10" width="24" height="16" fill="#000" />
+      <path d="M7 14l4 3-4 3" fill="none" stroke="#c0c0c0" strokeWidth="1.6" />
+      <path d="M13 21h6" stroke="#c0c0c0" strokeWidth="1.6" />
+    </Svg>
+  )
+}
+
 export function RoomIcon(p: IconProps) {
   return (
     <Svg {...p}>

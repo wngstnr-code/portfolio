@@ -139,7 +139,7 @@ export default function App() {
             onToggleMaximize={() => update(w.id, { maximized: !w.maximized })}
             onClose={() => setWindows((ws) => ws.filter((o) => o.id !== w.id))}
           >
-            {app.render()}
+            {app.render({ launch, close: () => setWindows((ws) => ws.filter((o) => o.id !== w.id)) })}
           </Window>
         )
       })}

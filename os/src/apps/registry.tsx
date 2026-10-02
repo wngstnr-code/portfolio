@@ -4,9 +4,13 @@ import Projects from './Projects.tsx'
 import Experience from './Experience.tsx'
 import Contact from './Contact.tsx'
 import RecycleBin from './RecycleBin.tsx'
-import { BriefcaseIcon, FolderIcon, MailIcon, PersonIcon, RecycleBinIcon, type IconProps } from '../components/icons.tsx'
+import Terminal from './Terminal.tsx'
+import { BriefcaseIcon, FolderIcon, MailIcon, PersonIcon, RecycleBinIcon, TerminalIcon, type IconProps } from '../components/icons.tsx'
 
-export type AppId = 'about' | 'projects' | 'experience' | 'contact' | 'recycle'
+export type AppId = 'about' | 'projects' | 'experience' | 'contact' | 'terminal' | 'recycle'
+
+// Lets an app control windows (used by the Command Prompt for "open" and "exit")
+export type AppContext = { launch: (id: AppId) => void; close: () => void }
 
 export type AppDef = {
   id: AppId
@@ -14,7 +18,7 @@ export type AppDef = {
   Icon: ComponentType<IconProps>
   width: number
   height: number
-  render: () => ReactNode
+  render: (ctx: AppContext) => ReactNode
 }
 
 export const apps: AppDef[] = [
@@ -22,6 +26,7 @@ export const apps: AppDef[] = [
   { id: 'projects', title: 'Projects', Icon: FolderIcon, width: 720, height: 560, render: () => <Projects /> },
   { id: 'experience', title: 'Experience', Icon: BriefcaseIcon, width: 680, height: 600, render: () => <Experience /> },
   { id: 'contact', title: 'Contact', Icon: MailIcon, width: 520, height: 460, render: () => <Contact /> },
+  { id: 'terminal', title: 'MS-DOS Prompt', Icon: TerminalIcon, width: 760, height: 480, render: (ctx) => <Terminal ctx={ctx} /> },
   { id: 'recycle', title: 'Recycle Bin', Icon: RecycleBinIcon, width: 400, height: 220, render: () => <RecycleBin /> },
 ]
 
