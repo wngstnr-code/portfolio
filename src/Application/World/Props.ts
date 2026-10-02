@@ -204,14 +204,25 @@ export default class Props {
         applyNightShader(art);
         const picture = new THREE.Mesh(new THREE.PlaneGeometry(W - 70, H - 70), art);
         picture.position.z = 24;
-        const stand = new THREE.Mesh(new THREE.BoxGeometry(60, 420, 20), wood);
-        stand.position.set(0, -60, -150);
-        stand.rotation.x = 0.55;
+        // The frame leans back by TILT and rests its lowest back edge on the desk
+        const TILT = 0.3;
+        const lowest = (H / 2) * Math.cos(TILT) + 15 * Math.sin(TILT);
+
+        // Stand: a strut from the back of the frame down to the desk. Its foot is placed
+        // in frame space at the desk's height, so it never pokes through the picture.
+        const top = new THREE.Vector3(0, 60, -25);
+        const footZ = -330;
+        const footY = (-(lowest - 2) - footZ * Math.sin(TILT)) / Math.cos(TILT);
+        const foot = new THREE.Vector3(0, footY, footZ);
+        const strut = foot.clone().sub(top);
+        const stand = new THREE.Mesh(new THREE.BoxGeometry(60, strut.length(), 20), wood);
+        stand.position.copy(top).add(foot).multiplyScalar(0.5);
+        stand.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), strut.normalize());
 
         frame.add(border, picture, stand);
-        frame.position.set(-3050, DESK_Y + H / 2 - 10, 1150);
-        // The default camera looks in from +x/+z, so face that way
-        frame.rotation.set(-0.12, Math.PI / 4, 0, 'YXZ');
+        frame.position.set(-3050, DESK_Y + lowest - 2, 1150);
+        // The default camera looks in from +x/+z, so face that way, tilted up a little
+        frame.rotation.set(-TILT, Math.PI / 4, 0, 'YXZ');
         this.group.add(frame);
     }
 
