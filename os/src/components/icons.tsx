@@ -154,13 +154,15 @@ export function RoomIcon(p: IconProps) {
 // Personal logo for the Start button (stands in for a vendor logo)
 export function Logo({ size = 20 }: IconProps) {
   return (
-    <svg viewBox="0 0 20 20" width={size} height={size} aria-hidden>
+    <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden>
+      <rect width="32" height="32" rx="6" fill="#0b0b0b" />
+      {/* W runs into N: the W's last stroke doubles as the N's first stem */}
       <polyline
-        points="2,4 6,16 10,7 14,16 18,4"
+        points="5.6,8.85 9.5,23.15 13.4,13.4 17.3,23.15 17.3,8.85 26.4,23.15 26.4,8.85"
         fill="none"
-        stroke="#000080"
-        strokeWidth="3.2"
-        strokeLinejoin="miter"
+        stroke="#fff"
+        strokeWidth="3.1"
+        strokeLinejoin="bevel"
         strokeLinecap="square"
       />
     </svg>
