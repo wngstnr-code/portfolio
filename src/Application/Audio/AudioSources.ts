@@ -68,9 +68,9 @@ export class ComputerAudio extends AudioSource {
     }
 }
 
-// Background music comes in as the startup sound fades, then fades up
-const MUSIC_DELAY = 3000;
-const MUSIC_FADE = 4000;
+// Background music comes in right under the startup sound, then fades up
+const MUSIC_DELAY = 500;
+const MUSIC_FADE = 2500;
 // Music volume relative to the rain at every camera position. Above 1 because the rain
 // covers the whole spectrum and would otherwise mask a soft pad.
 const MUSIC_LEVEL = 1.4;
