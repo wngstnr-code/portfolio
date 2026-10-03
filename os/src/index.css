@@ -67,12 +67,46 @@ a { color: var(--navy); }
 }
 @keyframes sweep { from { transform: translateX(-100%) } to { transform: translateX(400%) } }
 
-/* Shut down */
-.shutdown {
-  width: 100%; height: 100%; border: 0; background: #000; color: #f08000;
-  display: grid; place-content: center; gap: 6px; font-size: 40px; text-align: center;
+/* Shut down dialog */
+.shutdown-overlay {
+  position: absolute; inset: 0; z-index: 10000; display: grid; place-items: center;
+  background: repeating-conic-gradient(rgba(0, 0, 0, 0.55) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
 }
-.shutdown small { color: #555; font-size: 18px; margin-top: 30px; }
+.shutdown-dialog { position: relative; width: 460px; max-width: calc(100% - 24px); }
+.shutdown-body { display: flex; gap: 18px; padding: 18px 16px 8px; }
+.shutdown-body svg { flex: none; }
+.shutdown-body fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.shutdown-body legend { padding: 0; margin-bottom: 10px; }
+.shutdown-body label { display: flex; align-items: center; gap: 8px; }
+.shutdown-body input[type='radio'] {
+  appearance: none; flex: none; width: 14px; height: 14px; margin: 0; border-radius: 50%;
+  background: #fff; box-shadow: var(--sunken);
+}
+.shutdown-body input[type='radio']:checked { background: radial-gradient(#000 0 2.5px, #fff 3px); }
+.shutdown-actions { display: flex; justify-content: center; gap: 8px; padding: 10px 0 12px; }
+
+/* Shutting down, then the CRT switching off */
+.screen-off { width: 100%; height: 100%; background: #000; }
+.shutting .boot-logo p { font-size: 30px; }
+.crt-off { animation: crt-off 0.7s ease-in forwards; }
+@keyframes crt-off {
+  0% { transform: scale(1, 1); filter: brightness(1); }
+  45% { transform: scale(1, 0.004); filter: brightness(4); }
+  75% { transform: scale(0.02, 0.004); filter: brightness(6); }
+  100% { transform: scale(0, 0); filter: brightness(8); opacity: 0; }
+}
+.powered-off { display: grid; place-items: end center; padding-bottom: 32px; border: 0; }
+.power-hint { color: #444; font-size: 24px; animation: hint 3s ease-in-out infinite; }
+@keyframes hint { 50% { color: #666; } }
+
+/* Power-on self test */
+.bios {
+  position: relative; height: 100%; padding: 28px 32px; background: #000; color: #aaa;
+  font-family: 'VT323', monospace; font-size: 26px; line-height: 1.15; white-space: pre;
+}
+.bios p { margin: 0; }
+.bios-logo { position: absolute; top: 28px; right: 32px; }
+.bios-footer { position: absolute; left: 32px; bottom: 28px; }
 
 /* Desktop */
 .desktop { position: relative; height: 100%; background: var(--desk); }

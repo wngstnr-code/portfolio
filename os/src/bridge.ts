@@ -14,3 +14,12 @@ export function startParentBridge() {
   window.addEventListener('keydown', (e) => post({ type: 'keydown', key: e.key }))
   window.addEventListener('keyup', (e) => post({ type: 'keyup', key: e.key }))
 }
+
+// Power events for the 3D scene: it plays the matching sounds, moves the camera
+// out of the monitor while the computer is off, and back in when it's switched on
+export type PowerEvent = 'shutdown' | 'restart' | 'off' | 'on' | 'post'
+
+export function notifyParent(event: PowerEvent) {
+  if (window.parent === window) return
+  window.parent.postMessage({ type: 'os', event }, '*')
+}

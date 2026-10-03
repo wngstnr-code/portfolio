@@ -85,6 +85,16 @@ const sources: Resource[] = [
         path: 'audio/startup/startup.mp3',
     },
     {
+        name: 'shutdown',
+        type: 'audio',
+        path: 'audio/computer/shutdown.mp3',
+    },
+    {
+        name: 'postBeep',
+        type: 'audio',
+        path: 'audio/computer/post.mp3',
+    },
+    {
         name: 'rain',
         type: 'audio',
         path: 'audio/atmosphere/rain.mp3',

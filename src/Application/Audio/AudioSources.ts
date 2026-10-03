@@ -38,6 +38,18 @@ export class ComputerAudio extends AudioSource {
             }
         });
 
+        UIEventBus.on('computerPower', (event: string) => {
+            if (event === 'shutdown' || event === 'restart') {
+                this.manager.playAudio('shutdown', { volume: 0.4, randDetuneScale: 0 });
+            } else if (event === 'post') {
+                this.manager.playAudio('postBeep', {
+                    volume: 0.25,
+                    randDetuneScale: 0,
+                    position: new THREE.Vector3(0, 950, 255),
+                });
+            }
+        });
+
         document.addEventListener('keyup', (event) => {
             // @ts-ignore
             if (event.inComputer) {
@@ -76,14 +88,22 @@ const MUSIC_FADE = 2500;
 const MUSIC_LEVEL = 1.4;
 // The music is muffled less than the rain, so it stays clear while using the computer
 const MUSIC_CUTOFF_SCALE = 2.5;
+// The music drops back while the computer is switched off, leaving mostly the rain
+const MUSIC_OFF_LEVEL = 0.35;
 
 export class AmbienceAudio extends AudioSource {
     poolKey: string;
     musicKey: string;
     musicStart = 0;
+    musicPower = 1;
+    musicPowerTarget = 1;
 
     constructor(manager: AudioManager) {
         super(manager);
+        UIEventBus.on('computerPower', (event: string) => {
+            if (event === 'off') this.musicPowerTarget = MUSIC_OFF_LEVEL;
+            if (event === 'on') this.musicPowerTarget = 1;
+        });
         UIEventBus.on('loadingScreenDone', () => {
             this.poolKey = this.manager.playAudio('rain', {
                 volume: 1,
@@ -138,8 +158,9 @@ export class AmbienceAudio extends AudioSource {
 
         if (this.musicKey) {
             const fade = Math.min(1, (performance.now() - this.musicStart) / MUSIC_FADE);
+            this.musicPower += (this.musicPowerTarget - this.musicPower) * 0.02;
             this.manager.setAudioFilterFrequency(this.musicKey, Math.min(20000, cutoff * MUSIC_CUTOFF_SCALE));
-            this.manager.setAudioVolume(this.musicKey, volume * MUSIC_LEVEL * fade);
+            this.manager.setAudioVolume(this.musicKey, volume * MUSIC_LEVEL * fade * this.musicPower);
         }
     }
 }

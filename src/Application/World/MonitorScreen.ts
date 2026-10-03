@@ -5,8 +5,9 @@ import Application from '../Application';
 import Debug from '../Utils/Debug';
 import Resources from '../Utils/Resources';
 import Sizes from '../Utils/Sizes';
-import Camera from '../Camera/Camera';
+import Camera, { CameraKey } from '../Camera/Camera';
 import EventEmitter from '../Utils/EventEmitter';
+import UIEventBus from '../UI/EventBus';
 
 const SCREEN_SIZE = { w: 1280, h: 1024 };
 const IFRAME_PADDING = 32;
@@ -31,6 +32,8 @@ export default class MonitorScreen extends EventEmitter {
     shouldLeaveMonitor: boolean;
     inComputer: boolean;
     mouseClickInProgress: boolean;
+    // Set while the inner OS is shut down: the screen no longer pulls the camera in
+    poweredOff: boolean;
     dimmingPlane: THREE.Mesh;
     videoTextures: { [key in string]: THREE.VideoTexture };
 
@@ -48,6 +51,7 @@ export default class MonitorScreen extends EventEmitter {
         this.videoTextures = {};
         this.mouseClickInProgress = false;
         this.shouldLeaveMonitor = false;
+        this.poweredOff = false;
 
         // Create screen
         this.initializeScreenEvents();
@@ -69,7 +73,7 @@ export default class MonitorScreen extends EventEmitter {
                 }
 
                 // @ts-ignore
-                this.inComputer = event.inComputer;
+                this.inComputer = event.inComputer && !this.poweredOff;
 
                 if (this.inComputer && !this.prevInComputer) {
                     this.camera.trigger('enterMonitor');
@@ -103,7 +107,7 @@ export default class MonitorScreen extends EventEmitter {
             'mousedown',
             (event) => {
                 // @ts-ignore
-                this.inComputer = event.inComputer;
+                this.inComputer = event.inComputer && !this.poweredOff;
                 this.application.mouse.trigger('mousedown', [event]);
 
                 this.mouseClickInProgress = true;
@@ -115,7 +119,7 @@ export default class MonitorScreen extends EventEmitter {
             'mouseup',
             (event) => {
                 // @ts-ignore
-                this.inComputer = event.inComputer;
+                this.inComputer = event.inComputer && !this.poweredOff;
                 this.application.mouse.trigger('mouseup', [event]);
 
                 if (this.shouldLeaveMonitor) {
@@ -148,6 +152,11 @@ export default class MonitorScreen extends EventEmitter {
         iframe.onload = () => {
             if (iframe.contentWindow) {
                 window.addEventListener('message', (event) => {
+                    if (event.data?.type === 'os') {
+                        this.onPowerEvent(event.data.event);
+                        return;
+                    }
+
                     var evt = new CustomEvent(event.data.type, {
                         bubbles: true,
                         cancelable: false,
@@ -211,6 +220,29 @@ export default class MonitorScreen extends EventEmitter {
 
         // Create CSS plane
         this.createCssPlane(container);
+    }
+
+    /**
+     * Reacts to the inner OS shutting down or powering on (see os/src/bridge.ts)
+     * @param event 'shutdown' | 'restart' | 'off' | 'on' | 'post'
+     */
+    onPowerEvent(event: string) {
+        // Sounds and music react in AudioSources
+        UIEventBus.dispatch('computerPower', event);
+
+        if (event === 'off') {
+            // Step back to the room while the screen sits dark
+            this.poweredOff = true;
+            this.prevInComputer = false;
+            if (!this.camera.freeCam) {
+                this.camera.transition(CameraKey.IDLE, 2500);
+                UIEventBus.dispatch('leftMonitor', {});
+            }
+        } else if (event === 'on') {
+            this.poweredOff = false;
+            this.prevInComputer = true;
+            if (!this.camera.freeCam) this.camera.trigger('enterMonitor');
+        }
     }
 
     /**

@@ -1,15 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Window from './components/Window.tsx'
 import Taskbar from './components/Taskbar.tsx'
 import { ComputerIcon } from './components/icons.tsx'
 import { apps, appById, type AppId } from './apps/registry.tsx'
 import { useCompact } from './useCompact.ts'
 import { visitorNumber } from './guestbook.ts'
+import { notifyParent } from './bridge.ts'
+import { Bios, BIOS_MS, PoweredOff, ShutDownDialog, ShuttingDown, type ShutDownChoice } from './components/Power.tsx'
 
 type OpenWindow = { id: AppId; x: number; y: number; z: number; minimized: boolean; maximized: boolean }
-type Phase = 'booting' | 'desktop' | 'shutdown'
+type Phase = 'bios' | 'booting' | 'desktop' | 'closing' | 'crt-off' | 'off'
 
 const BOOT_MS = 2400
+// "Please wait…" screen, then the CRT collapse animation
+const CLOSING_MS = 2200
+const CRT_OFF_MS = 700
 
 function Boot() {
   return (
@@ -27,27 +32,33 @@ function Boot() {
   )
 }
 
-function ShutDown({ onRestart }: { onRestart: () => void }) {
-  return (
-    <button className="shutdown" onClick={onRestart}>
-      <span>It's now safe to turn off</span>
-      <span>your computer.</span>
-      <small>(or click anywhere to start again)</small>
-    </button>
-  )
-}
-
 export default function App() {
   const [phase, setPhase] = useState<Phase>('booting')
   const [windows, setWindows] = useState<OpenWindow[]>([])
   const [topZ, setTopZ] = useState(1)
   const [selectedIcon, setSelectedIcon] = useState<AppId | null>(null)
+  const [dialogOpen, setDialogOpen] = useState(false)
+  // What to do once the "Please wait…" screen is done
+  const afterClosing = useRef<ShutDownChoice>('shutdown')
   const compact = useCompact()
 
+  // Each timed phase moves on to the next one
   useEffect(() => {
-    if (phase !== 'booting') return
-    const t = setTimeout(() => setPhase('desktop'), BOOT_MS)
+    const next: Partial<Record<Phase, [Phase, number]>> = {
+      bios: ['booting', BIOS_MS],
+      booting: ['desktop', BOOT_MS],
+      closing: [afterClosing.current === 'shutdown' ? 'crt-off' : 'bios', CLOSING_MS],
+      'crt-off': ['off', CRT_OFF_MS],
+    }
+    const step = next[phase]
+    if (!step) return
+    const t = setTimeout(() => setPhase(step[0]), step[1])
     return () => clearTimeout(t)
+  }, [phase])
+
+  useEffect(() => {
+    if (phase === 'bios') notifyParent('post')
+    if (phase === 'off') notifyParent('off')
   }, [phase])
 
   const focusedId = windows.filter((w) => !w.minimized).sort((a, b) => b.z - a.z)[0]?.id ?? null
@@ -61,7 +72,7 @@ export default function App() {
     update(id, { ...patch, z })
   }
 
-  const launch = (id: AppId) => {
+  const launch = (id: AppId, maximized = false) => {
     const app = appById(id)
     const z = topZ + 1
     setTopZ(z)
@@ -70,7 +81,7 @@ export default function App() {
       const offset = ws.length * 28
       const x = Math.max(16, (window.innerWidth - app.width) / 2 + offset)
       const y = Math.max(16, (window.innerHeight - 40 - app.height) / 2 - 20 + offset)
-      return [...ws, { id, x, y, z, minimized: false, maximized: false }]
+      return [...ws, { id, x, y, z, minimized: false, maximized }]
     })
   }
 
@@ -80,24 +91,37 @@ export default function App() {
     else bringToFront(id, { minimized: false })
   }
 
-  const shutDown = () => {
+  const shutDown = (choice: ShutDownChoice) => {
+    afterClosing.current = choice
+    setDialogOpen(false)
     setWindows([])
     setSelectedIcon(null)
-    setPhase('shutdown')
+    setPhase('closing')
+    notifyParent(choice === 'shutdown' ? 'shutdown' : 'restart')
   }
 
-  // Greet visitors with the About window once booted
+  const powerOn = () => {
+    afterClosing.current = 'restart'
+    setPhase('bios')
+    notifyParent('on')
+  }
+
+  // Greet visitors with the About window once booted, or the MS-DOS Prompt when
+  // restarted in MS-DOS mode
   useEffect(() => {
     if (phase === 'desktop') {
-      launch('about')
+      if (afterClosing.current === 'dos') launch('terminal', true)
+      else launch('about')
       // Count this visit once per session (shown in the Guestbook)
       visitorNumber()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase])
 
+  if (phase === 'bios') return <Bios />
   if (phase === 'booting') return <Boot />
-  if (phase === 'shutdown') return <ShutDown onRestart={() => setPhase('booting')} />
+  if (phase === 'closing' || phase === 'crt-off') return <ShuttingDown crt={phase === 'crt-off'} />
+  if (phase === 'off') return <PoweredOff onPowerOn={powerOn} />
 
   return (
     <div className="desktop" onPointerDown={(e) => e.target === e.currentTarget && setSelectedIcon(null)}>
@@ -151,8 +175,10 @@ export default function App() {
         focusedId={focusedId}
         onLaunch={launch}
         onTaskClick={onTaskClick}
-        onShutDown={shutDown}
+        onShutDown={() => setDialogOpen(true)}
       />
+
+      {dialogOpen && <ShutDownDialog onConfirm={shutDown} onCancel={() => setDialogOpen(false)} />}
     </div>
   )
 }
