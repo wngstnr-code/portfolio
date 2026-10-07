@@ -36,6 +36,8 @@ export async function POST(request: Request) {
     const message = clean(body.message, LIMITS.message);
     const link = clean(body.link, LIMITS.link);
     const sticker = STICKERS.includes(body.sticker) ? body.sticker : STICKERS[0];
+    // Two-letter code only, so a forged header can't store arbitrary text
+    const country = request.headers.get('x-vercel-ip-country')?.toUpperCase();
 
     if (!name || !message) return json({ error: 'Name and message are required.' }, 400);
     if (link && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(link)) return json({ error: 'Link must start with http:// or https://' }, 400);
@@ -51,7 +53,7 @@ export async function POST(request: Request) {
         sticker,
         createdAt: Date.now(),
         ...(link && { link }),
-        ...(request.headers.get('x-vercel-ip-country') && { country: request.headers.get('x-vercel-ip-country')! }),
+        ...(country && /^[A-Z]{2}$/.test(country) && { country }),
     };
     await redis.set(KEYS.entry(entry.id), entry);
     await redis.zadd(KEYS.index, { score: entry.createdAt, member: entry.id });

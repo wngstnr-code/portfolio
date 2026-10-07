@@ -35,7 +35,10 @@ export const json = (data: unknown, status = 200) =>
 
 /** Visitor IP, hashed so the raw address is never stored. */
 export function visitorId(request: Request) {
-    const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown';
+    // x-real-ip is set by Vercel; otherwise use the last X-Forwarded-For hop (added by the
+    // nearest proxy), never the first one, which the client can send itself
+    const forwarded = request.headers.get('x-forwarded-for')?.split(',').pop()?.trim();
+    const ip = request.headers.get('x-real-ip')?.trim() || forwarded || 'unknown';
     const salt = process.env.GUESTBOOK_ADMIN_TOKEN ?? 'wngstnr';
     return createHash('sha256').update(`${salt}:${ip}`).digest('hex').slice(0, 32);
 }
