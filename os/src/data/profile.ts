@@ -85,6 +85,18 @@ export const projects: Project[] = [
     repo: gh('snitch'),
   },
   {
+    name: 'Halyard',
+    role: 'Full Stack Engineer',
+    logo: logo('halyard.svg'),
+    date: 'Oct 2026',
+    event: 'BNB Hack: Tokenized Stocks Edition',
+    summary:
+      'Borrow more against tokenized stocks on BNB Chain, safely. Halyard de-risks bStock loans on Venus before the US market closes for the weekend or when health gets low, using a flash loan, a PancakeSwap sale and a repay in one atomic transaction, so a weekend gap costs a few dollars instead of a 10% liquidation.',
+    stack: ['Solidity', 'Foundry', 'Next.js', 'wagmi', 'viem', 'Chakra UI'],
+    url: 'https://halyard-bnb.vercel.app',
+    repo: gh('halyard'),
+  },
+  {
     name: 'Nokturn',
     role: 'Smart Contract Engineer',
     logo: logo('nokturn.svg'),
