@@ -54,6 +54,9 @@ export const profile = {
     { group: 'Web3', items: ['viem', 'wagmi', 'Foundry', 'Reown AppKit'] },
   ],
   email: 'wangsitsada1234@gmail.com',
+  // Pinned at the top of the Guestbook
+  guestbookWelcome:
+    "Hi, I'm Wangsit! Thanks for stopping by. Leave a note, a link to your own work, or just say hi. I read every message and reply when I can.",
   // Shown in the Contact window, with a live clock in this time zone
   city: 'Yogyakarta, Indonesia',
   timeZone: 'Asia/Jakarta',

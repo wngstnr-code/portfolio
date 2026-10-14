@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import {
   LIMITS,
   STICKERS,
@@ -12,29 +12,104 @@ import {
   visitorNumber,
   type Entry,
 } from '../guestbook.ts'
+import { profile } from '../data/profile.ts'
 
 const OWNER = 'Wangsit'
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
 export default function Guestbook() {
   const [entries, setEntries] = useState<Entry[] | null>(null)
+  const [nextBefore, setNextBefore] = useState<number | undefined>()
+  const [totals, setTotals] = useState<{ total: number; countries: number } | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
+  const [loadingMore, setLoadingMore] = useState(false)
   const [visitor, setVisitor] = useState<number | null>(null)
+  const [signing, setSigning] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
   const isAdmin = Boolean(adminToken())
 
-  useEffect(() => {
+  const load = useCallback(() => {
     listEntries()
-      .then((d) => setEntries(d.entries))
+      .then((d) => {
+        setEntries(d.entries)
+        setNextBefore(d.nextBefore)
+        setTotals({ total: d.total, countries: d.countries })
+      })
       .catch((e: Error) => setLoadError(e.message))
-    visitorNumber().then(setVisitor)
   }, [])
+
+  useEffect(() => {
+    load()
+    visitorNumber().then(setVisitor)
+  }, [load])
+
+  const refresh = () => {
+    setLoadError(null)
+    load()
+  }
+
+  const loadMore = async () => {
+    if (!nextBefore) return
+    setLoadingMore(true)
+    try {
+      const page = await listEntries(nextBefore)
+      setEntries((es) => [...(es ?? []), ...page.entries])
+      setNextBefore(page.nextBefore)
+    } catch (e) {
+      setLoadError((e as Error).message)
+    } finally {
+      setLoadingMore(false)
+    }
+  }
 
   const replace = (entry: Entry) => setEntries((es) => es?.map((e) => (e.id === entry.id ? entry : e)) ?? null)
 
   return (
     <div className="guestbook">
-      <SignForm onSigned={(e) => setEntries((es) => [e, ...(es ?? [])])} />
+      <header className="gb-head">
+        <div>
+          <h1>Guestbook</h1>
+          <p>
+            Every personal homepage in the 90s had a guestbook, so this one does too. Leave a note, a link to your own
+            work, or just say hi.
+          </p>
+          {totals && (
+            <p className="muted">
+              {plural(totals.total, 'message')} · from {plural(totals.countries, 'country', 'countries')}
+            </p>
+          )}
+        </div>
+        {visitor !== null && (
+          <div className="gb-counter">
+            <span>You are visitor</span>
+            <span className="lcd">#{String(visitor).padStart(6, '0')}</span>
+          </div>
+        )}
+      </header>
+
+      <div className="gb-toolbar">
+        <button type="button" className="btn" onClick={() => setSigning(true)}>
+          ✍️ Sign the guestbook
+        </button>
+        <button type="button" className="btn" onClick={refresh}>
+          🔄 Refresh
+        </button>
+        {notice && <span className="gb-status ok">{notice}</span>}
+      </div>
 
       <div className="gb-list sunken">
+        <article className="gb-entry gb-pinned">
+          <div className="gb-sticker" aria-hidden>
+            📌
+          </div>
+          <div className="gb-body">
+            <header>
+              <b>{OWNER}</b> <span className="muted">· pinned</span>
+            </header>
+            <p>{profile.guestbookWelcome}</p>
+          </div>
+        </article>
+
         {!entries && !loadError && <p className="gb-empty">Loading messages…</p>}
         {loadError && <p className="gb-empty">Could not load the guestbook: {loadError}</p>}
         {entries?.length === 0 && <p className="gb-empty">No messages yet. Be the first to sign! ✍️</p>}
@@ -44,108 +119,139 @@ export default function Guestbook() {
             entry={e}
             isAdmin={isAdmin}
             onChange={replace}
-            onDelete={() => setEntries((es) => es?.filter((x) => x.id !== e.id) ?? null)}
+            onDelete={() => {
+              setEntries((es) => es?.filter((x) => x.id !== e.id) ?? null)
+              setTotals((t) => t && { ...t, total: t.total - 1 })
+            }}
           />
         ))}
-      </div>
-
-      <div className="gb-footer">
-        <span>{entries ? `${entries.length} message${entries.length === 1 ? '' : 's'}` : ''}</span>
-        {visitor !== null && (
-          <span>
-            You are visitor <span className="lcd small">#{String(visitor).padStart(6, '0')}</span>
-          </span>
+        {nextBefore && (
+          <p className="gb-more">
+            <button type="button" className="btn" disabled={loadingMore} onClick={loadMore}>
+              {loadingMore ? 'Loading…' : 'Load older messages'}
+            </button>
+          </p>
         )}
       </div>
+
+      <div className="statusbar">
+        {entries && totals ? `Showing ${entries.length} of ${plural(totals.total, 'message')}` : 'Loading…'}
+      </div>
+
+      {signing && (
+        <div className="gb-backdrop" onKeyDown={(e) => e.key === 'Escape' && setSigning(false)}>
+          <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="gb-sign-title">
+            <div className="dialog-title">
+              <span id="gb-sign-title">Sign the Guestbook</span>
+              <span className="controls">
+                <button type="button" className="ctl-close" aria-label="Close" onClick={() => setSigning(false)} />
+              </span>
+            </div>
+            <SignForm
+              onCancel={() => setSigning(false)}
+              onSigned={(entry) => {
+                setEntries((es) => [entry, ...(es ?? [])])
+                setTotals((t) => t && { ...t, total: t.total + 1 })
+                setSigning(false)
+                setNotice('Thanks for signing! 🎉')
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
 
-function SignForm({ onSigned }: { onSigned: (e: Entry) => void }) {
+function SignForm({ onSigned, onCancel }: { onSigned: (e: Entry) => void; onCancel: () => void }) {
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
   const [link, setLink] = useState('')
   const [sticker, setSticker] = useState(STICKERS[0])
   const [website, setWebsite] = useState('') // honeypot
-  const [status, setStatus] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
+  const [error, setError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
 
   const submit = async (ev: FormEvent) => {
     ev.preventDefault()
     setSending(true)
-    setStatus(null)
+    setError(null)
     try {
       const { entry } = await signGuestbook({ name, message, link, sticker, website })
       if (entry) onSigned(entry)
-      setMessage('')
-      setStatus({ kind: 'ok', text: 'Thanks for signing! 🎉' })
+      else onCancel()
     } catch (e) {
-      setStatus({ kind: 'error', text: (e as Error).message })
+      setError((e as Error).message)
     } finally {
       setSending(false)
     }
   }
 
   return (
-    <form className="gb-form" onSubmit={submit}>
-      <fieldset>
-        <legend>Sign the guestbook</legend>
-        <div className="gb-row">
-          <label>
-            Name
-            <input value={name} maxLength={LIMITS.name} onChange={(e) => setName(e.target.value)} required />
-          </label>
-          <label>
-            <span>
-              Link <span className="muted">(optional)</span>
-            </span>
-            <input
-              value={link}
-              maxLength={LIMITS.link}
-              onChange={(e) => setLink(e.target.value)}
-              placeholder="https://github.com/you"
-              inputMode="url"
-            />
-          </label>
-        </div>
+    <form className="gb-form dialog-body" onSubmit={submit}>
+      <div className="gb-row">
         <label>
-          Message
-          <textarea value={message} maxLength={LIMITS.message} onChange={(e) => setMessage(e.target.value)} rows={3} required />
+          Name
+          <input value={name} maxLength={LIMITS.name} onChange={(e) => setName(e.target.value)} required autoFocus />
         </label>
-        {/* Hidden from people, tempting for bots */}
-        <input
-          className="gb-hp"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
-          name="website"
-        />
-        <div className="gb-row gb-actions">
-          <div className="gb-stickers" role="radiogroup" aria-label="Sticker">
-            {STICKERS.map((s) => (
-              <button
-                key={s}
-                type="button"
-                role="radio"
-                aria-checked={s === sticker}
-                className={s === sticker ? 'pressed' : ''}
-                onClick={() => setSticker(s)}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-          <span className="muted gb-count">
-            {message.length}/{LIMITS.message}
+        <label>
+          <span>
+            Link <span className="muted">(optional)</span>
           </span>
-          <button className="btn" type="submit" disabled={sending}>
-            {sending ? 'Sending…' : 'Sign'}
-          </button>
+          <input
+            value={link}
+            maxLength={LIMITS.link}
+            onChange={(e) => setLink(e.target.value)}
+            placeholder="https://github.com/you"
+            inputMode="url"
+          />
+        </label>
+      </div>
+      <label>
+        <span>
+          Message{' '}
+          <span className="muted gb-count">
+            ({message.length}/{LIMITS.message})
+          </span>
+        </span>
+        <textarea value={message} maxLength={LIMITS.message} onChange={(e) => setMessage(e.target.value)} rows={4} required />
+      </label>
+      {/* Hidden from people, tempting for bots */}
+      <input
+        className="gb-hp"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        name="website"
+      />
+      <div>
+        <span className="gb-label">Pick a sticker</span>
+        <div className="gb-stickers" role="radiogroup" aria-label="Sticker">
+          {STICKERS.map((s) => (
+            <button
+              key={s}
+              type="button"
+              role="radio"
+              aria-checked={s === sticker}
+              className={s === sticker ? 'pressed' : ''}
+              onClick={() => setSticker(s)}
+            >
+              {s}
+            </button>
+          ))}
         </div>
-        {status && <p className={`gb-status ${status.kind}`}>{status.text}</p>}
-      </fieldset>
+      </div>
+      {error && <p className="gb-status error">{error}</p>}
+      <div className="dialog-actions">
+        <button className="btn" type="submit" disabled={sending}>
+          {sending ? 'Signing…' : 'Sign'}
+        </button>
+        <button className="btn" type="button" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
     </form>
   )
 }
@@ -193,9 +299,13 @@ function EntryCard({
         </header>
         <p>{entry.message}</p>
         {entry.reply && !replying && (
-          <p className="gb-reply">
-            <b>↳ {OWNER} replied:</b> {entry.reply.message}
-          </p>
+          <div className="gb-reply">
+            <header>
+              <b>↳ {OWNER} replied</b>
+              <span className="muted"> · {timeAgo(entry.reply.createdAt)}</span>
+            </header>
+            <p>{entry.reply.message}</p>
+          </div>
         )}
         {isAdmin && replying && (
           <div className="gb-reply-form">

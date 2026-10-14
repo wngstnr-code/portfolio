@@ -269,14 +269,32 @@ a { color: var(--navy); }
 }
 
 /* Guestbook */
-.guestbook { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 8px; background: var(--face); }
-.gb-form fieldset { margin: 0; padding: 6px 10px 10px; border: 2px groove var(--light); display: grid; gap: 6px; }
+.guestbook { position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 8px; background: var(--face); }
+.gb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.gb-head h1 { margin: 0; font-size: 28px; color: var(--navy); }
+.gb-head p { margin: 2px 0 0; font-size: 16px; }
+.gb-counter { flex: none; display: grid; justify-items: end; gap: 2px; font-size: 14px; }
+.gb-counter .lcd { font-size: 24px; padding: 0 6px; }
+.gb-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 3px; box-shadow: var(--raised); }
+.gb-toolbar .btn { min-width: 0; padding: 3px 10px; }
+.gb-pinned { background: #ffffe1; margin: 4px -8px 0; padding: 8px !important; border-bottom: 1px solid var(--shadow) !important; }
+.gb-reply { margin: 8px 0 0 4px; padding: 6px 10px; background: #ffffe1; border: 1px solid var(--shadow); box-shadow: 2px 2px 0 var(--shadow); font-size: 16px; }
+.gb-reply header { font-size: 15px; }
+.gb-more { text-align: center; margin: 12px 0 8px; }
+.gb-label { display: block; font-size: 16px; margin-bottom: 2px; }
+.gb-backdrop { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 8px; background: rgba(0, 0, 0, 0.25); }
+.dialog { width: min(460px, 100%); padding: 3px; background: var(--face); box-shadow: var(--raised), 4px 4px 0 rgba(0, 0, 0, 0.35); }
+.dialog-title {
+  height: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 3px 0 6px;
+  background: var(--title-active); color: #fff; font-weight: 700;
+}
+.dialog-body { display: grid; gap: 8px; padding: 10px 8px 8px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 6px; }
 .gb-form label { display: grid; gap: 2px; font-size: 16px; }
 .gb-form input, .gb-form textarea, .gb-reply-form textarea {
   font: inherit; font-size: 16px; padding: 3px 6px; border: 0; background: #fff; box-shadow: var(--sunken); resize: none;
 }
 .gb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.gb-actions { grid-template-columns: 1fr auto auto; align-items: center; }
 .gb-stickers { display: flex; flex-wrap: wrap; gap: 2px; }
 .gb-stickers button { width: 30px; height: 28px; padding: 0; border: 0; background: var(--face); box-shadow: var(--raised); font-size: 16px; }
 .gb-stickers button.pressed { box-shadow: var(--pressed); background: var(--light); }
@@ -292,15 +310,11 @@ a { color: var(--navy); }
 .gb-body { flex: 1; min-width: 0; }
 .gb-body header { font-size: 16px; }
 .gb-body p { margin: 2px 0 0; overflow-wrap: anywhere; }
-.gb-reply { margin-top: 6px !important; padding: 4px 8px; background: #ffffe1; border-left: 3px solid var(--navy); font-size: 16px; }
 .gb-reply-form { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-top: 6px; align-items: start; }
 .gb-admin { display: flex; gap: 6px; margin-top: 6px; }
 .gb-admin .btn, .gb-reply-form .btn { min-width: 0; padding: 2px 10px; font-size: 15px; }
-.gb-footer { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
-.lcd.small { font-size: 22px; padding: 0 6px; }
 @media (max-width: 700px) {
   .gb-row { grid-template-columns: 1fr; }
-  .gb-actions { grid-template-columns: 1fr auto; }
 }
 
 /* Task Manager */
