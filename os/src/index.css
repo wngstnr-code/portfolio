@@ -265,8 +265,13 @@ a { color: var(--navy); }
 .terminal-input { display: flex; }
 .terminal-input input {
   flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent;
-  color: inherit; font: inherit; caret-color: #c0c0c0;
+  color: inherit; font: inherit; caret-color: currentColor;
 }
+.term-accent { color: #55ffff; font-weight: 700; }
+.sysinfo { display: inline-grid; grid-template-columns: auto auto; gap: 0 4ch; align-items: start; }
+.term-link { padding: 0; border: 0; background: none; font: inherit; color: #ffff55; text-decoration: underline; cursor: pointer; }
+/* After "color xy", links and accents follow the chosen text colour */
+.terminal.custom a, .terminal.custom .term-accent, .terminal.custom .term-link { color: inherit; }
 
 /* Guestbook */
 .guestbook { position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 8px; background: var(--face); }
