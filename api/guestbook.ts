@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Ratelimit } from '@upstash/ratelimit';
 import { KEYS, LIMITS, STICKERS, clean, isAdmin, isOffensive, json, redis, visitorId, type Entry } from './_lib';
 
-const PAGE = 50;
+const PAGE = 20;
 
 // At most 3 messages per visitor per hour
 const ratelimit = new Ratelimit({
@@ -11,17 +11,36 @@ const ratelimit = new Ratelimit({
     prefix: 'gb:rl',
 });
 
-async function latest(): Promise<Entry[]> {
-    const ids = await redis.zrange<string[]>(KEYS.index, 0, PAGE - 1, { rev: true });
+async function load(ids: string[]): Promise<Entry[]> {
     if (!ids.length) return [];
     const entries = await redis.mget<(Entry | null)[]>(...ids.map(KEYS.entry));
     return entries.filter((e): e is Entry => Boolean(e));
 }
 
-/** List the newest messages and the visitor count. */
-export async function GET() {
-    const [entries, visitors] = await Promise.all([latest(), redis.get<number>(KEYS.visitors)]);
-    return json({ entries, visitors: visitors ?? 0 });
+/** Countries that have signed. Older entries predate the set, so it is filled once from them. */
+async function countryCount(total: number): Promise<number> {
+    const count = await redis.scard(KEYS.countries);
+    if (count > 0 || total === 0) return count;
+    const all = await load(await redis.zrange<string[]>(KEYS.index, 0, -1));
+    const codes = [...new Set(all.map((e) => e.country).filter((c): c is string => Boolean(c)))];
+    if (!codes.length) return 0;
+    await redis.sadd(KEYS.countries, codes[0], ...codes.slice(1));
+    return codes.length;
+}
+
+/** One page of messages, newest first. ?before=<createdAt> continues after the last one shown. */
+export async function GET(request: Request) {
+    const before = Number(new URL(request.url).searchParams.get('before'));
+    const max: `(${number}` | '+inf' = Number.isFinite(before) && before > 0 ? `(${before}` : '+inf';
+    const ids = await redis.zrange<string[]>(KEYS.index, max, '-inf', { byScore: true, rev: true, offset: 0, count: PAGE });
+    const entries = await load(ids);
+    const nextBefore = ids.length === PAGE ? entries[entries.length - 1]?.createdAt : undefined;
+
+    // The totals only matter for the first page
+    if (max !== '+inf') return json({ entries, nextBefore });
+    const total = await redis.zcard(KEYS.index);
+    const [visitors, countries] = await Promise.all([redis.get<number>(KEYS.visitors), countryCount(total)]);
+    return json({ entries, nextBefore, total, countries, visitors: visitors ?? 0 });
 }
 
 /** Sign the guestbook. Messages are published immediately. */
@@ -57,6 +76,7 @@ export async function POST(request: Request) {
     };
     await redis.set(KEYS.entry(entry.id), entry);
     await redis.zadd(KEYS.index, { score: entry.createdAt, member: entry.id });
+    if (entry.country) await redis.sadd(KEYS.countries, entry.country);
     return json({ entry }, 201);
 }
 

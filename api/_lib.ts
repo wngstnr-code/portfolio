@@ -11,6 +11,7 @@ export const KEYS = {
     index: 'gb:index', // sorted set of entry ids, scored by creation time
     entry: (id: string) => `gb:entry:${id}`,
     visitors: 'gb:visitors',
+    countries: 'gb:countries', // set of country codes that have signed
 };
 
 export const STICKERS = ['👋', '🔥', '🚀', '🐛', '☕', '💯', '🎉', '❤️'];

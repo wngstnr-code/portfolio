@@ -54,7 +54,15 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   return data as T
 }
 
-export const listEntries = () => call<{ entries: Entry[]; visitors: number }>('/api/guestbook')
+export type Page = { entries: Entry[]; nextBefore?: number }
+export type FirstPage = Page & { total: number; countries: number; visitors: number }
+
+/** The newest messages with the totals, or older ones when `before` is the createdAt of the last one shown. */
+export function listEntries(): Promise<FirstPage>
+export function listEntries(before: number): Promise<Page>
+export function listEntries(before?: number) {
+  return call<FirstPage | Page>(before ? `/api/guestbook?before=${before}` : '/api/guestbook')
+}
 
 export const signGuestbook = (input: { name: string; message: string; link: string; sticker: string; website: string }) =>
   call<{ entry: Entry }>('/api/guestbook', { method: 'POST', body: JSON.stringify(input) })
