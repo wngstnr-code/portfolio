@@ -184,6 +184,58 @@ export function GamesIcon(p: IconProps) {
   )
 }
 
+export function IEIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M5 27C2 22 6 12 16 7c9-4 15-3 13 3" fill="none" stroke="#ffd700" strokeWidth="2.5" />
+      <circle cx="16" cy="17" r="9" fill="#1e5aff" stroke="#000" />
+      <path d="M11 17h10.5c0-3.5-2.5-5.5-5.5-5.5S10.5 14 10.5 17.5s2.5 6 5.5 6c2.2 0 4-1 5-2.8" fill="none" stroke="#fff" strokeWidth="2.6" />
+      <path d="M27 9c3 5-1 15-11 20" fill="none" stroke="#ffd700" strokeWidth="2.5" />
+    </Svg>
+  )
+}
+
+export type BrowserButton = 'back' | 'forward' | 'stop' | 'refresh' | 'home' | 'favorites' | 'newwindow'
+
+// Toolbar icons for Internet Explorer
+export function BrowserIcon({ kind, ...p }: IconProps & { kind: BrowserButton }) {
+  return (
+    <Svg {...p}>
+      {kind === 'back' && <path d="M4 16l11-10v6h13v8H15v6z" fill="#00a000" stroke="#000" />}
+      {kind === 'forward' && <path d="M28 16L17 6v6H4v8h13v6z" fill="#00a000" stroke="#000" />}
+      {kind === 'stop' && (
+        <>
+          <path d="M10 3h12l7 7v12l-7 7H10l-7-7V10z" fill="#c00000" stroke="#000" />
+          <path d="M11 11l10 10M21 11L11 21" stroke="#fff" strokeWidth="3" />
+        </>
+      )}
+      {kind === 'refresh' && (
+        <>
+          <path d="M25 13a10 10 0 1 0 0 7" fill="none" stroke="#00a000" strokeWidth="4" />
+          <path d="M20 13h9V4z" fill="#00a000" stroke="#000" />
+        </>
+      )}
+      {kind === 'home' && (
+        <>
+          <path d="M3 16L16 4l13 12" fill="none" stroke="#000" strokeWidth="2" />
+          <path d="M7 14v14h7v-8h4v8h7V14L16 6z" fill="#ffe14a" stroke="#000" />
+          <path d="M7 14L16 6l9 8" fill="none" stroke="#c00000" strokeWidth="2" />
+        </>
+      )}
+      {kind === 'favorites' && (
+        <path d="M16 3l3.9 8.2 9 1.1-6.6 6.2 1.7 8.9L16 23l-8 4.4 1.7-8.9-6.6-6.2 9-1.1z" fill="#ffd700" stroke="#000" />
+      )}
+      {kind === 'newwindow' && (
+        <>
+          <path d="M3 8h20v20H3z" fill="#fff" stroke="#000" />
+          <path d="M3 8h20v4H3z" fill="#000080" />
+          <path d="M18 3h11v11M29 3L16 16" fill="none" stroke="#000" strokeWidth="2.5" />
+        </>
+      )}
+    </Svg>
+  )
+}
+
 export function PersonIcon(p: IconProps) {
   return (
     <Svg {...p}>

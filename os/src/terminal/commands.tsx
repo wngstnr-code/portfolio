@@ -3,7 +3,7 @@ import { profile, projects } from '../data/profile.ts'
 import { folders } from '../data/projectFolders.ts'
 import { totalPrize } from '../data/timeline.ts'
 import { setAdminToken } from '../guestbook.ts'
-import { requestProject } from '../projectLink.ts'
+import { requestProject, requestUrl } from '../projectLink.ts'
 import type { AppContext, AppId } from '../apps/registry.tsx'
 import { Action, SysInfo } from './widgets.tsx'
 import {
@@ -67,6 +67,7 @@ export const COMMANDS: [string, [string, string][]][] = [
     [
       ['mail', 'Send me a message from here'],
       ['open <app>', 'Open a window, e.g. "open snake"'],
+      ['iexplore [site]', 'Browse the web, e.g. "iexplore levra"'],
       ['sysinfo', 'System information'],
       ['color [xy]', 'Change colours, e.g. "color 0a". "color" resets'],
       ['history', 'Commands you typed'],
@@ -79,6 +80,7 @@ export const COMMANDS: [string, [string, string][]][] = [
 export const COMMAND_NAMES = COMMANDS.flatMap(([, cs]) => cs.map(([c]) => c.split(' ')[0]))
 
 const OPENABLE: Record<string, AppId> = {
+  ie: 'ie',
   games: 'games',
   about: 'about',
   projects: 'projects',
@@ -214,6 +216,12 @@ export function run(raw: string, env: Env): Output {
         return `Opening ${arg}...`
       }
       const target = resolve(env.cwd, arg)
+      // Not a file here, but an address: open it in Internet Explorer
+      if (!target && (/^https?:\/\//i.test(arg) || /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(arg))) {
+        requestUrl(arg)
+        env.ctx.launch('ie')
+        return `Opening ${arg} in Internet Explorer...`
+      }
       if (!target) return `Cannot find "${arg}". Try: ${Object.keys(OPENABLE).join(', ')}, or a file from "dir"`
       return start(env, target.node, target.chain)
     }
@@ -264,6 +272,11 @@ export function run(raw: string, env: Env): Output {
       return 'Opening guestbook...'
 
     /* Do things */
+    case 'iexplore':
+    case 'explorer':
+      if (arg) requestUrl(arg)
+      env.ctx.launch('ie')
+      return arg ? `Opening ${arg} in Internet Explorer...` : 'Starting Internet Explorer...'
     case 'mail':
       env.startMail(true)
       return MAIL_INTRO

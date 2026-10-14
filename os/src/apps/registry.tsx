@@ -10,11 +10,13 @@ import Minesweeper from './Minesweeper.tsx'
 import Snake from './Snake.tsx'
 import Guestbook from './Guestbook.tsx'
 import Games from './Games.tsx'
+import InternetExplorer from './InternetExplorer.tsx'
 import {
   BookIcon,
   BriefcaseIcon,
   FolderIcon,
   GamesIcon,
+  IEIcon,
   MailIcon,
   MineIcon,
   PersonIcon,
@@ -30,6 +32,7 @@ export type AppId =
   | 'projects'
   | 'experience'
   | 'contact'
+  | 'ie'
   | 'terminal'
   | 'taskmgr'
   | 'games'
@@ -60,9 +63,10 @@ export type AppDef = {
 
 export const apps: AppDef[] = [
   { id: 'about', title: 'About Me', Icon: PersonIcon, width: 640, height: 600, render: (ctx) => <About ctx={ctx} /> },
-  { id: 'projects', title: 'Projects', Icon: FolderIcon, width: 900, height: 620, render: () => <Projects /> },
+  { id: 'projects', title: 'Projects', Icon: FolderIcon, width: 900, height: 620, render: (ctx) => <Projects ctx={ctx} /> },
   { id: 'experience', title: 'Experience', Icon: BriefcaseIcon, width: 680, height: 600, render: (ctx) => <Experience ctx={ctx} /> },
   { id: 'contact', title: 'Contact', Icon: MailIcon, width: 640, height: 620, render: (ctx) => <Contact ctx={ctx} /> },
+  { id: 'ie', title: 'Internet Explorer', Icon: IEIcon, width: 900, height: 640, render: (ctx) => <InternetExplorer ctx={ctx} /> },
   { id: 'guestbook', title: 'Guestbook', Icon: BookIcon, width: 620, height: 640, render: () => <Guestbook /> },
   { id: 'terminal', title: 'MS-DOS Prompt', Icon: TerminalIcon, width: 760, height: 480, render: (ctx) => <Terminal ctx={ctx} /> },
   { id: 'taskmgr', title: 'Task Manager', Icon: TaskManagerIcon, width: 760, height: 560, render: (ctx) => <TaskManager ctx={ctx} /> },

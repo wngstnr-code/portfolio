@@ -320,6 +320,8 @@ a { color: var(--navy); }
 .gb-admin .btn, .gb-reply-form .btn { min-width: 0; padding: 2px 10px; font-size: 15px; }
 @media (max-width: 700px) {
   .gb-row { grid-template-columns: 1fr; }
+  .ie-body.with-favorites { grid-template-columns: 1fr; grid-template-rows: 30vh 1fr; }
+  .ie-tool { min-width: 34px; }
   .perf-top, .perf-bottom { grid-template-columns: 1fr; }
   .taskmgr-actions { flex-wrap: wrap; }
 }
@@ -548,6 +550,79 @@ a { color: var(--navy); }
 .games-icons { flex: 1; list-style: none; margin: 0; padding: 12px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
 .games .icon .label { color: #000; }
 .games .icon.selected .label { color: #fff; }
+
+/* Internet Explorer */
+.ie { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--face); }
+.ie-menubar { display: flex; padding: 1px 2px; border-bottom: 1px solid var(--shadow); box-shadow: 0 1px var(--hilite); }
+.ie-menu { position: relative; }
+.ie-menubar .ie-menu > button { padding: 2px 8px; border: 0; background: none; font-size: 16px; }
+.ie-menubar .ie-menu > button.open, .ie-menubar .ie-menu > button:hover { background: var(--navy); color: #fff; }
+.ie-menu-shield { position: absolute; inset: 0; z-index: 20; }
+.ie-dropdown {
+  position: absolute; top: 100%; left: 0; z-index: 21; min-width: 200px; max-height: 360px; overflow: auto;
+  list-style: none; margin: 0; padding: 2px; background: var(--face); box-shadow: var(--raised), 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+.ie-dropdown button { width: 100%; padding: 3px 20px; border: 0; background: none; text-align: left; font-size: 16px; white-space: nowrap; }
+.ie-dropdown button:hover:not(:disabled) { background: var(--navy); color: #fff; }
+.ie-dropdown button:disabled { color: var(--shadow); text-shadow: 1px 1px var(--hilite); }
+.ie-toolbar { display: flex; align-items: stretch; gap: 1px; padding: 2px 4px; border-bottom: 1px solid var(--shadow); box-shadow: 0 1px var(--hilite); }
+.ie-tool {
+  min-width: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  padding: 2px 6px; border: 0; background: none; box-shadow: none; font-size: 14px;
+}
+.ie-tool:hover:not(:disabled) { box-shadow: var(--raised); }
+.ie-tool:active:not(:disabled), .ie-tool.pressed { box-shadow: var(--pressed); }
+.ie-tool:disabled { color: var(--shadow); }
+.ie-tool:disabled svg { filter: grayscale(1) opacity(0.45); }
+.ie-throbber { margin-left: auto; width: 44px; display: grid; place-items: center; background: #000; box-shadow: var(--sunken); }
+.ie-throbber.busy svg { animation: ie-spin 1.2s linear infinite; }
+@keyframes ie-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ie-throbber.busy svg { animation: none; } }
+.ie-address { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-bottom: 1px solid var(--shadow); box-shadow: 0 1px var(--hilite); }
+.ie-address label { font-size: 16px; color: var(--muted); }
+.ie-address input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 2px 6px; border: 0; background: #fff; box-shadow: var(--sunken); }
+.ie-address .btn { min-width: 0; padding: 2px 12px; }
+.ie-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 4px; padding: 4px; }
+.ie-body.with-favorites { grid-template-columns: 210px 1fr; }
+.ie-favorites { display: flex; flex-direction: column; min-height: 0; background: #fff; box-shadow: var(--sunken); font-size: 16px; }
+.ie-favorites-head { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 2px 8px; background: var(--face); border-bottom: 1px solid var(--shadow); }
+.ie-favorites > ul { flex: 1; overflow: auto; list-style: none; margin: 0; padding: 4px; }
+.ie-favorites ul ul { list-style: none; margin: 0; padding: 0 0 4px 14px; }
+.ie-favorites button {
+  width: 100%; display: flex; align-items: center; gap: 6px; padding: 2px 4px; border: 0; background: none; text-align: left;
+  font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--navy); text-decoration: underline;
+}
+.ie-favorites button.active { background: var(--navy); color: #fff; text-decoration: none; }
+.ie-favorites img { flex: none; object-fit: contain; }
+.ie-fav-folder { display: flex; align-items: center; gap: 6px; padding: 4px 4px 2px; font-weight: 700; }
+.ie-page { min-height: 0; overflow: auto; background: #fff; }
+.ie-page iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.ie-status { display: flex; gap: 2px; padding: 2px; }
+.ie-status > span { padding: 1px 6px; font-size: 14px; white-space: nowrap; }
+.ie-status-text { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.ie-progress { width: 120px; position: relative; overflow: hidden; }
+.ie-progress span { position: absolute; inset: 3px; background: repeating-linear-gradient(90deg, var(--navy) 0 8px, transparent 8px 10px); animation: ie-progress 1.6s steps(8) infinite; }
+@keyframes ie-progress { from { right: 100%; } to { right: 3px; } }
+.ie-zone { width: 120px; }
+.ie-about { grid-template-columns: auto 1fr; align-items: start; }
+.ie-about p { margin: 0; font-size: 16px; }
+.ie-about .dialog-actions { grid-column: 1 / -1; }
+/* A web page from 1998 */
+.ie-home, .ie-error { padding: 16px 20px; font-family: 'Times New Roman', Times, serif; font-size: 17px; line-height: 1.4; color: #000; }
+.ie-home h1 { margin: 0 0 8px; font-size: 32px; text-align: center; color: #000080; }
+.ie-home h2 { display: flex; align-items: center; gap: 8px; margin: 18px 0 6px; font-size: 22px; border-bottom: 2px solid #000080; }
+.ie-home ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ie-home li img { vertical-align: middle; margin-right: 6px; object-fit: contain; }
+.ie-home a { color: #0000ee; font-weight: 700; }
+.ie-home small { color: #333; }
+.ie-host { font-size: 14px; color: #008000; }
+.ie-marquee { overflow: hidden; white-space: nowrap; margin: 0 0 12px; padding: 3px 0; background: #000080; color: #ffff00; font-weight: 700; }
+.ie-marquee span { display: inline-block; padding-left: 100%; animation: ie-marquee 22s linear infinite; }
+@keyframes ie-marquee { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .ie-marquee span { animation: none; padding-left: 8px; } }
+.ie-note { padding: 6px 10px; background: #ffffe1; border: 1px solid #000; }
+.ie-foot { text-align: center; font-size: 14px; color: #555; }
+.ie-error h1 { font-size: 24px; margin: 0 0 12px; }
 
 /* Taskbar */
 .taskbar {

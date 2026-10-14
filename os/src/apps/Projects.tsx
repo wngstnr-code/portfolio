@@ -3,8 +3,9 @@ import { achievements, eventCount, projects, type Project } from '../data/profil
 import { projectDetails } from '../data/projectDetails.ts'
 import { folderOf, folders, type Folder } from '../data/projectFolders.ts'
 import { when } from '../data/timeline.ts'
-import { CategoryFolderIcon, LinkIcon, type LinkKind } from '../components/icons.tsx'
-import { clearPendingProject, onProjectRequest, peekPendingProject } from '../projectLink.ts'
+import { CategoryFolderIcon, IEIcon, LinkIcon, type LinkKind } from '../components/icons.tsx'
+import { clearPendingProject, onProjectRequest, peekPendingProject, requestUrl } from '../projectLink.ts'
+import type { AppContext } from './registry.tsx'
 
 const winners = projects.filter((p) => p.awards)
 // The project behind the largest prize, suggested as a place to start
@@ -146,7 +147,7 @@ function FolderView({ folder, go }: { folder: Folder; go: (v: View) => void }) {
   )
 }
 
-function ProjectPage({ p, go }: { p: Project; go: (v: View) => void }) {
+function ProjectPage({ p, go, ctx }: { p: Project; go: (v: View) => void; ctx: AppContext }) {
   const d = projectDetails[p.name]
   const i = ordered.indexOf(p)
   const prev = ordered[i - 1]
@@ -228,6 +229,19 @@ function ProjectPage({ p, go }: { p: Project; go: (v: View) => void }) {
         <>
           <h2>Links</h2>
           <p className="link-buttons">
+            {p.url && (
+              <button
+                type="button"
+                className="btn icon-btn"
+                onClick={() => {
+                  requestUrl(p.url!)
+                  ctx.launch('ie')
+                }}
+              >
+                <IEIcon size={16} />
+                Open in Internet Explorer
+              </button>
+            )}
             {links.map((l) => (
               <a key={l.url} className="btn icon-btn" href={l.url} target="_blank" rel="noreferrer" title={host(l.url)}>
                 <LinkIcon kind={linkKind(l.label)} size={16} />
@@ -257,7 +271,7 @@ function ProjectPage({ p, go }: { p: Project; go: (v: View) => void }) {
 // A project another window asked for (see projectLink.ts), if any
 const requested = () => projects.find((p) => p.name === peekPendingProject())
 
-export default function Projects() {
+export default function Projects({ ctx }: { ctx: AppContext }) {
   const [view, setView] = useState<View>(() => {
     const p = requested()
     return p ? { kind: 'project', project: p } : { kind: 'root' }
@@ -368,7 +382,7 @@ export default function Projects() {
         <div className="pane" ref={pane}>
           {view.kind === 'root' && <Overview go={go} />}
           {view.kind === 'folder' && <FolderView folder={view.folder} go={go} />}
-          {view.kind === 'project' && <ProjectPage p={view.project} go={go} />}
+          {view.kind === 'project' && <ProjectPage p={view.project} go={go} ctx={ctx} />}
         </div>
       </div>
       <div className="statusbar">{status}</div>
