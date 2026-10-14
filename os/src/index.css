@@ -213,6 +213,17 @@ a { color: var(--navy); }
 .timeline li.won::before { background: #ffd700; }
 .timeline-date { color: var(--muted); font-size: 16px; white-space: nowrap; padding-top: 1px; }
 .timeline-award { display: inline-block; margin-top: 4px; padding: 2px 8px; background: #ffffe1; border: 1px solid var(--dark); font-weight: 700; font-size: 16px; }
+.skill-group h3 { margin: 14px 0 4px; font-size: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.skill-row {
+  display: grid; grid-template-columns: 130px 104px 1fr; align-items: center; gap: 4px 10px;
+  padding: 4px 0; border-top: 1px dotted var(--shadow);
+}
+.skill-name { font-weight: 700; }
+.skill-count { font-size: 15px; white-space: nowrap; }
+.skill-projects { display: flex; flex-wrap: wrap; gap: 4px; }
+.logo-btn { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border: 0; background: #fff; box-shadow: var(--raised); }
+.logo-btn:active { box-shadow: var(--pressed); }
+.logo-btn img { object-fit: contain; }
 .btn {
   display: inline-block; min-width: 90px; padding: 6px 16px; text-align: center; text-decoration: none;
   color: var(--dark); background: var(--face); box-shadow: var(--raised); border: 0;
@@ -505,6 +516,8 @@ a { color: var(--navy); }
   .doc h1 { font-size: 30px; }
   .hobbies.with-photo { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 0; }
+  .skill-row { grid-template-columns: 1fr auto; }
+  .skill-projects { grid-column: 1 / -1; }
   .split { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .tree { border-right: 0; border-bottom: 2px groove var(--light); max-height: 34vh; }
   .facts th { width: 80px; }

@@ -13,6 +13,7 @@ import {
 } from '../data/profile.ts'
 import ResumeButton from '../components/ResumeButton.tsx'
 import { requestProject } from '../projectLink.ts'
+import { skillUsage } from '../data/skillUsage.ts'
 import type { AppContext } from './registry.tsx'
 
 const when = (date: string) => Date.parse(`1 ${date}`)
@@ -158,23 +159,44 @@ export default function Experience({ ctx }: { ctx: AppContext }) {
       {organizations.map(jobEntry)}
 
       <h2>Skills</h2>
-      <p>The tools I keep reaching for across these projects.</p>
-      <table className="facts">
-        <tbody>
-          {profile.skills.map((s) => (
-            <tr key={s.group}>
-              <th>{s.group}</th>
-              <td>
-                <ul className="tags">
-                  {s.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <p>
+        Each skill links to the projects that use it, checked against the code in every repo. Click a logo to open that
+        project.
+      </p>
+      {profile.skills.map((g) => (
+        <section key={g.group} className="skill-group">
+          <h3>{g.group}</h3>
+          {[...g.items]
+            .sort((a, b) => (skillUsage[b]?.length ?? 0) - (skillUsage[a]?.length ?? 0))
+            .map((skill) => {
+              const used = (skillUsage[skill] ?? []).map((n) => projects.find((p) => p.name === n)!)
+              return (
+                <div key={skill} className="skill-row">
+                  <span className="skill-name">{skill}</span>
+                  <span className="muted skill-count">
+                    {used.length > 0 ? `${used.length} ${used.length === 1 ? 'project' : 'projects'}` : 'outside these projects'}
+                  </span>
+                  <span className="skill-projects">
+                    {used.map((p) => (
+                      <button
+                        key={p.name}
+                        type="button"
+                        className="logo-btn"
+                        title={p.name}
+                        onClick={() => {
+                          requestProject(p.name)
+                          ctx.launch('projects')
+                        }}
+                      >
+                        <img src={p.logo} alt={p.name} width={18} height={18} />
+                      </button>
+                    ))}
+                  </span>
+                </div>
+              )
+            })}
+        </section>
+      ))}
     </div>
   )
 }
