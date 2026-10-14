@@ -130,6 +130,7 @@ export const projects: Project[] = [
     role: 'Smart Contract Engineer',
     logo: logo('levra.svg'),
     date: 'Oct 2026',
+    event: 'Monad Metropolis (Onchain Finance & Trading track)',
     summary:
       'A margin account for tokenized stocks on Monad: go long with leverage, short, or lend for interest from one account. Each trade opens in one transaction with a Morpho flash loan and a KyberSwap route, positions stay in the user\'s own Morpho account, and risk limits tighten before the US market closes so a weekend gap does not catch anyone off guard.',
     stack: ['Solidity', 'Foundry', 'Morpho', 'Next.js', 'Privy', 'wagmi', 'Hono'],
