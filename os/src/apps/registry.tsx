@@ -48,6 +48,8 @@ export type AppContext = {
   close: () => void
   windows: OpenApp[]
   closeApp: (id: AppId) => void
+  // True while this app's window is the active one
+  focused: boolean
 }
 
 export type AppDef = {

@@ -172,6 +172,7 @@ export default function App() {
               close: () => closeApp(w.id),
               windows: windows.map((o) => ({ id: o.id, title: appById(o.id).title, minimized: o.minimized })),
               closeApp,
+              focused: focusedId === w.id,
             })}
           </Window>
         )

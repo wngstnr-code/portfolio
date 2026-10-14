@@ -73,9 +73,10 @@ export default function Terminal({ ctx }: { ctx: AppContext }) {
     endRef.current?.scrollIntoView({ block: 'end' })
   }, [lines, mail])
 
+  // Keyboard goes to the prompt whenever this window becomes the active one, not only when it first opens
   useEffect(() => {
-    if (!busy) inputRef.current?.focus()
-  }, [busy])
+    if (!busy && ctx.focused) inputRef.current?.focus()
+  }, [busy, ctx.focused])
 
   const push = (...contents: ReactNode[]) =>
     setLines((ls) => [...ls, ...contents.map((content) => ({ id: nextId.current++, content }))])
