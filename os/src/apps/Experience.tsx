@@ -1,4 +1,4 @@
-import { achievements, education, experience, organizations, projects, type Job } from '../data/profile.ts'
+import { achievements, education, eventCount, experience, organizations, profile, projects, type Job } from '../data/profile.ts'
 
 // Every project built for a hackathon, newest first
 const hackathons = projects
@@ -7,9 +7,6 @@ const hackathons = projects
 
 const totalPrize = achievements.reduce((sum, a) => sum + (a.prizeUsd ?? 0), 0)
 const wins = achievements.filter((a) => a.prizeUsd).length
-
-// A project can be submitted to several events, written as "Event A · Event B"
-const eventCount = hackathons.reduce((n, p) => n + p.event!.split(' · ').length, 0)
 
 function renderJob(job: Job) {
   return (
@@ -48,6 +45,18 @@ export default function Experience() {
           {experience.map(renderJob)}
         </>
       )}
+
+      <h2>Skills</h2>
+      {profile.skills.map((s) => (
+        <div key={s.group} className="skill-group">
+          <h3>{s.group}</h3>
+          <ul className="tags">
+            {s.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
 
       <h2>Organizations &amp; Committees</h2>
       {organizations.map(renderJob)}

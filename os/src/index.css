@@ -159,10 +159,34 @@ a { color: var(--navy); }
 .doc h2 { font-size: 20px; margin: 24px 0 8px; padding-bottom: 3px; border-bottom: 2px groove var(--light); }
 .doc p { margin: 0 0 12px; }
 .doc .lead { font-weight: 700; }
-.about-head { display: flex; gap: 20px; align-items: flex-end; margin-bottom: 18px; }
-.portrait {
-  flex: none; object-fit: cover; padding: 4px; background: var(--face); box-shadow: var(--raised);
+.about .subtitle { font-size: 22px; font-weight: 700; margin: 0 0 2px; }
+.about .muted { margin-bottom: 18px; }
+.about h2 { padding-bottom: 0; border-bottom: 0; }
+.link-btn {
+  display: inline; padding: 0; border: 0; background: none; box-shadow: none;
+  font: inherit; color: var(--navy); text-decoration: underline; cursor: pointer;
 }
+.resume-box {
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  margin: 18px 0 8px; padding: 10px 14px; background: #ffffe1; border: 1px solid var(--dark);
+}
+.resume-box p { margin: 0 !important; font-weight: 700; }
+.figure { margin: 6px auto 16px; max-width: 360px; text-align: center; }
+.figure.tall { max-width: 220px; }
+.figure img {
+  display: block; width: 100%; height: auto; padding: 4px; background: var(--face); box-shadow: var(--raised);
+}
+.figure figcaption { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.stats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats .link-btn {
+  width: 100%; padding: 8px 4px; text-align: center; text-decoration: none; color: var(--dark);
+  background: var(--face); box-shadow: var(--raised);
+}
+.stats .link-btn:active { box-shadow: var(--pressed); }
+.stats b { display: block; font-size: 26px; line-height: 1.1; color: var(--navy); }
+.hobbies.with-photo { display: grid; grid-template-columns: 1fr 200px; gap: 20px; align-items: center; }
+.hobbies .figure { margin: 0; }
+.doc code { font-family: 'VT323', 'Courier New', monospace; font-size: 1.15em; padding: 0 4px; background: #000; color: #c0c0c0; }
 .muted { color: var(--muted); font-weight: 400; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .tags { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -421,7 +445,7 @@ a { color: var(--navy); }
   .controls button { width: 30px; height: 26px; }
   .doc { padding: 16px; }
   .doc h1 { font-size: 30px; }
-  .about-head { flex-direction: column; align-items: flex-start; }
+  .hobbies.with-photo { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .list { border-right: 0; border-bottom: 2px groove var(--light); max-height: 40vh; }
   .taskbar { padding: 4px; }

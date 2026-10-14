@@ -5,11 +5,47 @@ export const profile = {
   role: 'Software Engineer',
   location: 'Indonesia',
   tagline: 'Student by day, builder by night (and during hackathons, both).',
-  about: [
-    "Hey, I'm Wangsit! I'm a software engineering student who learns best by shipping things: side projects, weekend experiments, and more hackathon builds than my sleep schedule would like.",
-    'I work across the whole stack. On the frontend I care about interfaces that feel fast and a little bit fun (like this tiny OS you are using right now). On the backend I like designing clean APIs and figuring out how data should flow. Lately I have been spending a lot of time in Web3, building dApps and smart contracts and learning what it takes to put real products on-chain.',
-    "Hackathons taught me to go from idea to working demo in a couple of days, work with people I just met, and keep calm when the deploy breaks five minutes before judging. I'm always up for a new challenge, so if you have an interesting problem or a team that needs another builder, let's talk!",
+  // Shown under the "Welcome" heading in About Me
+  intro: [
+    "I'm an Information Engineering student at Universitas Gadjah Mada in Yogyakarta, and I build full stack and Web3 products, most of them at hackathons.",
   ],
+  // The "About Me" story, in order
+  about: [
+    'I wrote my first lines of code in mid 2024, because I wanted to get into Information Engineering at Universitas Gadjah Mada. I got in, and I have been building things ever since.',
+    'Campus life started fast. In my first semester I joined the event team of Open House DTETI UGM, the open house of my department, and a year later I came back to it as a sub coordinator.',
+    'My first real competition was GEMASTIK XVIII in 2025, where I represented UGM in Software Development. I built the frontend of Laporin Aja!, a platform where citizens across Indonesia report public problems, track them, and upvote the reports that matter most.',
+    'My first hackathon came after that: Monad Blitz Jogja Vol. 1, and it was fully offline. Six hours to build on site, then straight into pitching, with the winners announced the same day. Our team took 1st place with PassChick, a skill-based Web3 arcade game.',
+    'That win is what pulled me into Web3 and into hackathons for good. We kept building PassChick and reached the Top 10 of Celo Proof of Ship, as the 1st ranked project from Indonesia. A few months later Tarkam, on-chain prize escrow for grassroots football tournaments, won Overall Winner and the WDK track at the Tether Developers Cup, and Snitch took 3rd place at ChainHack.',
+    'Lately I keep coming back to one problem: tokenized stocks. They trade on-chain around the clock, but the real market closes every night and every weekend, and that gap is where people get hurt. Nokturn, Reckonz, Halyard and Levra each take on a different side of it, and along the way I moved closer to smart contracts, which is where I spend most of my time now.',
+  ],
+  howIWork: [
+    'I learn best by shipping things: side projects, weekend experiments, and more hackathon builds than my sleep schedule would like.',
+    'I work across the whole stack. On the frontend I care about interfaces that feel fast and a little bit fun, like this tiny OS. On the backend I like designing clean APIs and figuring out how data should flow. On-chain, I write smart contracts in Solidity and test them with Foundry, often against a fork of the real network.',
+    'Hackathons taught me to go from idea to working demo in a couple of days, work with people I just met, and keep calm when the deploy breaks five minutes before judging.',
+  ],
+  hobbies: [
+    'When I am not coding, you will usually find me doing sports: jogging, badminton, volleyball, whatever is on that day.',
+    'Sport is also how I get unstuck. When a bug refuses to move, I go for a run or a game instead of staring at the screen, and I come back with a clearer head.',
+  ],
+  // "About This Site" in About Me
+  site: [
+    'This portfolio is a tiny Windows 95 style OS called wngstnr, running on a computer in a 3D room. It is always night in there, it is raining outside, and the rain gets quieter as the camera moves in to the screen.',
+    'Every window is a small app: the MS-DOS Prompt knows commands about me, the Task Manager shows live stats from my GitHub, and there are Minesweeper, Snake and a guestbook for when you need a break. Take a look around the desk too. There is a trophy, a system design sketch, and a rubber duck that has heard about most of my bugs.',
+  ],
+  // Photos in the About Me story. Each one shows right after the paragraph at index `after` in `about`,
+  // and figures are numbered in reading order. A hackathon photo would go after 3 (Monad Blitz Jogja).
+  storyPhotos: [
+    {
+      after: 0,
+      src: `${import.meta.env.BASE_URL}photo.jpg`,
+      width: 800,
+      height: 652,
+      alt: 'Wangsit seen through Photo Booth on a laptop screen',
+      caption: 'A real photo of me, as seen by my own laptop :)',
+    },
+  ],
+  // Optional photo for "Outside of Code", e.g. `${import.meta.env.BASE_URL}photo-sport.jpg`
+  hobbyPhoto: undefined as string | undefined,
   // Taken from the stacks used across github.com/wngstnr-code
   skills: [
     { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Solidity', 'Rust', 'Python', 'Go'] },
@@ -23,7 +59,6 @@ export const profile = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/wangsitnursyahada' },
     { label: 'X / Twitter', url: 'https://x.com/Dudung_gg' },
   ],
-  photo: `${import.meta.env.BASE_URL}photo.jpg`,
   resumeUrl: `${import.meta.env.BASE_URL}CV_Wangsit_Nursyahada.pdf`,
 }
 
@@ -214,6 +249,9 @@ export const projects: Project[] = [
     repo: 'https://github.com/AncungAulia/laporinaja',
   },
 ]
+
+// A project can be submitted to several events, written as "Event A · Event B"
+export const eventCount = projects.reduce((n, p) => n + (p.event ? p.event.split(' · ').length : 0), 0)
 
 export type Job = {
   company: string

@@ -61,7 +61,7 @@ function run(raw: string, ctx: AppContext): ReactNode | 'clear' {
         `${profile.name}`,
         `${profile.role} · ${profile.location}`,
         '',
-        ...profile.about.map((p) => wrap(p)),
+        ...[...profile.intro, ...profile.about].map((p) => wrap(p)),
       ].join('\n')
     case 'skills':
       return profile.skills.map((s) => `  ${pad(s.group, 12)}${s.items.join(', ')}`).join('\n')

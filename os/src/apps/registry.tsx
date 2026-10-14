@@ -38,7 +38,7 @@ export type AppDef = {
 }
 
 export const apps: AppDef[] = [
-  { id: 'about', title: 'About Me', Icon: PersonIcon, width: 640, height: 600, render: () => <About /> },
+  { id: 'about', title: 'About Me', Icon: PersonIcon, width: 640, height: 600, render: (ctx) => <About ctx={ctx} /> },
   { id: 'projects', title: 'Projects', Icon: FolderIcon, width: 720, height: 560, render: () => <Projects /> },
   { id: 'experience', title: 'Experience', Icon: BriefcaseIcon, width: 680, height: 600, render: () => <Experience /> },
   { id: 'contact', title: 'Contact', Icon: MailIcon, width: 520, height: 460, render: () => <Contact /> },
