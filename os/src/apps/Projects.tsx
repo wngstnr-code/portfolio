@@ -1,21 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { achievements, eventCount, projects, type Project } from '../data/profile.ts'
 import { projectDetails } from '../data/projectDetails.ts'
-import { projectFolders, type FolderInfo } from '../data/projectFolders.ts'
+import { folderOf, folders, type Folder } from '../data/projectFolders.ts'
+import { when } from '../data/timeline.ts'
 import { CategoryFolderIcon, LinkIcon, type LinkKind } from '../components/icons.tsx'
 import { clearPendingProject, onProjectRequest, peekPendingProject } from '../projectLink.ts'
 
-type Folder = FolderInfo & { items: Project[] }
-
-const when = (p: Project) => Date.parse(`1 ${p.date}`)
-// Inside a folder, projects go in the order I built them
-const folders: Folder[] = projectFolders.map((f) => ({
-  ...f,
-  // profile.ts lists newer projects first, so within the same month the later entry is the older one
-  items: projects
-    .filter((p) => p.topic === f.name)
-    .sort((a, b) => when(a) - when(b) || projects.indexOf(b) - projects.indexOf(a)),
-}))
 const winners = projects.filter((p) => p.awards)
 // The project behind the largest prize, suggested as a place to start
 const biggestWin = projects.find(
@@ -23,7 +13,6 @@ const biggestWin = projects.find(
 )!
 // Reading order of the tree, used for Previous / Next
 const ordered = folders.flatMap((f) => f.items)
-const folderOf = (p: Project) => folders.find((f) => f.items.includes(p))!
 
 // Picks the icon for a link button from its label
 const linkKind = (label: string): LinkKind => {
@@ -45,7 +34,7 @@ const host = (url: string) =>
     .replace(/[A-Za-z0-9]{24,}/g, (id) => `${id.slice(0, 8)}…${id.slice(-4)}`)
 
 function Overview({ go }: { go: (v: View) => void }) {
-  const newest = [...projects].sort((a, b) => when(b) - when(a))[0]
+  const newest = [...projects].sort((a, b) => when(b.date) - when(a.date))[0]
   const project = (p: Project) => (
     <button type="button" className="link-btn" onClick={() => go({ kind: 'project', project: p })}>
       {p.name}

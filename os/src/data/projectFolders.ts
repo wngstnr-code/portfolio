@@ -1,5 +1,7 @@
 // The folders of the Projects window, in this order. Each project picks its folder with `topic` in profile.ts.
 import type { FolderBadge } from '../components/icons.tsx'
+import { projects, type Project } from './profile.ts'
+import { when } from './timeline.ts'
 
 export type FolderInfo = {
   name: string
@@ -102,3 +104,15 @@ export const projectFolders: FolderInfo[] = [
     },
   },
 ]
+
+export type Folder = FolderInfo & { items: Project[] }
+
+// Inside a folder, projects go in the order I built them.
+// profile.ts lists newer projects first, so within the same month the later entry is the older one.
+export const folders: Folder[] = projectFolders.map((f) => ({
+  ...f,
+  items: projects
+    .filter((p) => p.topic === f.name)
+    .sort((a, b) => when(a.date) - when(b.date) || projects.indexOf(b) - projects.indexOf(a)),
+}))
+export const folderOf = (p: Project) => folders.find((f) => f.items.includes(p))!

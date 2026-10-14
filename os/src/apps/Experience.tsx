@@ -1,41 +1,10 @@
 import type { ReactNode } from 'react'
-import {
-  achievements,
-  education,
-  eventCount,
-  experience,
-  organizations,
-  profile,
-  projects,
-  type Achievement,
-  type Job,
-  type Project,
-} from '../data/profile.ts'
+import { education, eventCount, experience, organizations, profile, projects, type Job, type Project } from '../data/profile.ts'
+import { stops, totalPrize, wins } from '../data/timeline.ts'
 import ResumeButton from '../components/ResumeButton.tsx'
 import { requestProject } from '../projectLink.ts'
 import { skillUsage } from '../data/skillUsage.ts'
 import type { AppContext } from './registry.tsx'
-
-const when = (date: string) => Date.parse(`1 ${date}`)
-
-// One stop per event a project was entered in, oldest first.
-// A project can be entered in several events, written as "Event A · Event B".
-type Stop = { date: string; event: string; project: Project; award?: Achievement }
-const stops: Stop[] = projects
-  .filter((p) => p.event)
-  .flatMap((p) =>
-    p.event!.split(' · ').map((event) => {
-      const award = achievements.find(
-        (a) => a.project === p.name && (a.event.startsWith(event) || event.startsWith(a.event)),
-      )
-      return { date: award?.date ?? p.date, event, project: p, award }
-    }),
-  )
-  // profile.ts lists newer projects first, so within the same month the later entry is the older one
-  .sort((a, b) => when(a.date) - when(b.date) || projects.indexOf(b.project) - projects.indexOf(a.project))
-
-const totalPrize = achievements.reduce((sum, a) => sum + (a.prizeUsd ?? 0), 0)
-const wins = achievements.filter((a) => a.prizeUsd).length
 
 function Entry({ name, period, role, place, about, points }: {
   name: string
