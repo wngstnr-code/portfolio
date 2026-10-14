@@ -287,7 +287,7 @@ a { color: var(--navy); }
 .gb-reply header { font-size: 15px; }
 .gb-more { text-align: center; margin: 12px 0 8px; }
 .gb-label { display: block; font-size: 16px; margin-bottom: 2px; }
-.gb-backdrop { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 8px; background: rgba(0, 0, 0, 0.25); }
+.dialog-backdrop { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 8px; background: rgba(0, 0, 0, 0.25); }
 .dialog { width: min(460px, 100%); padding: 3px; background: var(--face); box-shadow: var(--raised), 4px 4px 0 rgba(0, 0, 0, 0.35); }
 .dialog-title {
   height: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 3px 0 6px;
@@ -320,6 +320,8 @@ a { color: var(--navy); }
 .gb-admin .btn, .gb-reply-form .btn { min-width: 0; padding: 2px 10px; font-size: 15px; }
 @media (max-width: 700px) {
   .gb-row { grid-template-columns: 1fr; }
+  .perf-top, .perf-bottom { grid-template-columns: 1fr; }
+  .taskmgr-actions { flex-wrap: wrap; }
 }
 
 /* Task Manager */
@@ -344,6 +346,24 @@ a { color: var(--navy); }
 .status-idle { color: #806000; }
 .status-sleeping { color: var(--shadow); }
 .proc-table tr.selected td[class^='status-'] { color: #fff; }
+.taskmgr { position: relative; }
+.th-sort { width: 100%; padding: 0; border: 0; background: none; box-shadow: none; text-align: left; font: inherit; }
+.tm-image { max-width: 240px; }
+.tm-task { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tm-name { overflow: hidden; text-overflow: ellipsis; }
+.tm-hint { margin: 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.taskmgr-actions.tm-buttons { justify-content: flex-end; }
+.tm-task img, .tm-task svg { flex: none; object-fit: contain; }
+.tm-exe { width: 16px; height: 16px; flex: none; background: #fff; box-shadow: inset 0 0 0 1px var(--dark), inset 0 4px var(--navy); }
+.proc-table tr.system td { color: var(--muted); }
+.proc-table tr.system.selected td { color: #fff; }
+.tm-newtask { display: flex; align-items: center; gap: 6px; }
+.tm-newtask label { flex: 1; display: flex; align-items: center; gap: 6px; }
+.tm-newtask input { flex: 1; min-width: 0; font: inherit; padding: 3px 6px; border: 0; background: #fff; box-shadow: var(--sunken); }
+.tm-dialog-msg { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+.tm-dialog-icon { font-size: 30px; line-height: 1; }
+.tm-dialog-actions { justify-content: center; }
+.tm-dialog-actions .btn { min-width: 76px; }
 .taskmgr-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .taskmgr-actions .muted { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status-bar { display: flex; gap: 4px; }
@@ -351,17 +371,25 @@ a { color: var(--navy); }
 .perf { display: flex; flex-direction: column; gap: 10px; overflow: auto; }
 .perf fieldset { margin: 0; padding: 8px 10px 10px; border: 2px groove var(--light); }
 .perf legend { padding: 0 4px; }
-.perf-row { display: flex; gap: 10px; height: 130px; }
-.meter { width: 46px; background: #000; display: flex; align-items: flex-end; padding: 4px; }
-.meter-fill { width: 100%; background: repeating-linear-gradient(to top, #00ff00 0 3px, transparent 3px 5px); }
-.graph {
-  flex: 1; display: flex; align-items: flex-end; gap: 2px; padding: 4px;
-  background-color: #000;
-  background-image: linear-gradient(#003300 1px, transparent 1px), linear-gradient(90deg, #003300 1px, transparent 1px);
-  background-size: 100% 25%, 10% 100%;
+.perf-top { display: grid; grid-template-columns: 132px 1fr; gap: 10px; }
+.perf-bottom { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+/* The classic black-and-green Task Manager screens */
+.crt-box {
+  height: 120px; position: relative; overflow: hidden; background-color: #000;
+  background-image: linear-gradient(#008040 1px, transparent 1px), linear-gradient(90deg, #008040 1px, transparent 1px);
+  background-size: 100% 12px, 12px 100%;
+  animation: crt-scroll 2s steps(12) infinite;
 }
-.graph .bar { flex: 1; min-height: 2px; background: #00ff00; }
-.perf-caption { margin: 6px 0 0; font-size: 15px; }
+@keyframes crt-scroll { to { background-position: 0 0, -12px 0; } }
+@media (prefers-reduced-motion: reduce) { .crt-box { animation: none; } }
+.crt-box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.crt-meter { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 0 4px; background-image: none; animation: none; }
+.crt-segments { display: grid; gap: 2px; width: 34px; }
+.crt-segments span { height: 4px; background: repeating-linear-gradient(90deg, #004000 0 7px, #000 7px 9px); }
+.crt-segments span.on { background: repeating-linear-gradient(90deg, #00ff00 0 7px, #000 7px 9px); }
+.crt-label { color: #00ff00; font-size: 15px; }
+.perf-totals { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; font-size: 16px; }
+.perf-totals dd { margin: 0; text-align: right; font-weight: 700; }
 .lang-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .lang-list li { display: grid; grid-template-columns: 110px 1fr 28px; gap: 8px; align-items: center; font-size: 16px; }
 .lang-bar { height: 16px; background: #fff; padding: 2px; }

@@ -139,7 +139,7 @@ export default function Guestbook() {
       </div>
 
       {signing && (
-        <div className="gb-backdrop" onKeyDown={(e) => e.key === 'Escape' && setSigning(false)}>
+        <div className="dialog-backdrop" onKeyDown={(e) => e.key === 'Escape' && setSigning(false)}>
           <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="gb-sign-title">
             <div className="dialog-title">
               <span id="gb-sign-title">Sign the Guestbook</span>

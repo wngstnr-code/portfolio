@@ -25,8 +25,14 @@ import {
 
 export type AppId = 'about' | 'projects' | 'experience' | 'contact' | 'terminal' | 'taskmgr' | 'minesweeper' | 'snake' | 'guestbook' | 'recycle'
 
-// Lets an app control windows (used by the Command Prompt for "open" and "exit")
-export type AppContext = { launch: (id: AppId) => void; close: () => void }
+// Lets an app control windows: the Command Prompt opens and exits, the Task Manager lists and ends them
+export type OpenApp = { id: AppId; title: string; minimized: boolean }
+export type AppContext = {
+  launch: (id: AppId) => void
+  close: () => void
+  windows: OpenApp[]
+  closeApp: (id: AppId) => void
+}
 
 export type AppDef = {
   id: AppId
@@ -44,7 +50,7 @@ export const apps: AppDef[] = [
   { id: 'contact', title: 'Contact', Icon: MailIcon, width: 640, height: 620, render: (ctx) => <Contact ctx={ctx} /> },
   { id: 'guestbook', title: 'Guestbook', Icon: BookIcon, width: 620, height: 640, render: () => <Guestbook /> },
   { id: 'terminal', title: 'MS-DOS Prompt', Icon: TerminalIcon, width: 760, height: 480, render: (ctx) => <Terminal ctx={ctx} /> },
-  { id: 'taskmgr', title: 'Task Manager', Icon: TaskManagerIcon, width: 640, height: 520, render: () => <TaskManager /> },
+  { id: 'taskmgr', title: 'Task Manager', Icon: TaskManagerIcon, width: 760, height: 560, render: (ctx) => <TaskManager ctx={ctx} /> },
   { id: 'minesweeper', title: 'Minesweeper', Icon: MineIcon, width: 430, height: 560, render: () => <Minesweeper /> },
   { id: 'snake', title: 'Snake', Icon: SnakeIcon, width: 430, height: 520, render: () => <Snake /> },
   { id: 'recycle', title: 'Recycle Bin', Icon: RecycleBinIcon, width: 400, height: 220, render: () => <RecycleBin /> },

@@ -85,6 +85,8 @@ export default function App() {
     })
   }
 
+  const closeApp = (id: AppId) => setWindows((ws) => ws.filter((o) => o.id !== id))
+
   const onTaskClick = (id: AppId) => {
     const w = windows.find((w) => w.id === id)!
     if (focusedId === id && !w.minimized) update(id, { minimized: true })
@@ -165,7 +167,12 @@ export default function App() {
             onToggleMaximize={() => update(w.id, { maximized: !w.maximized })}
             onClose={() => setWindows((ws) => ws.filter((o) => o.id !== w.id))}
           >
-            {app.render({ launch, close: () => setWindows((ws) => ws.filter((o) => o.id !== w.id)) })}
+            {app.render({
+              launch,
+              close: () => closeApp(w.id),
+              windows: windows.map((o) => ({ id: o.id, title: appById(o.id).title, minimized: o.minimized })),
+              closeApp,
+            })}
           </Window>
         )
       })}
