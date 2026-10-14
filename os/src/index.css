@@ -224,6 +224,27 @@ a { color: var(--navy); }
 .logo-btn { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border: 0; background: #fff; box-shadow: var(--raised); }
 .logo-btn:active { box-shadow: var(--pressed); }
 .logo-btn img { object-fit: contain; }
+.contact-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.socials { list-style: none; margin: 4px 0 0; padding: 0; display: flex; gap: 6px; }
+.social {
+  width: 64px; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: var(--face); box-shadow: var(--raised); color: var(--dark); text-decoration: none; font-size: 14px;
+}
+.social:active { box-shadow: var(--pressed); }
+.local-time { padding: 6px 10px; background: var(--face); box-shadow: var(--sunken); font-size: 16px; }
+.compose { margin: 16px 0; padding: 3px; background: var(--face); box-shadow: var(--raised); }
+.compose-title {
+  height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 6px;
+  background: var(--title-active); color: #fff; font-weight: 700;
+}
+.compose-body { display: grid; gap: 6px; padding: 8px 6px 6px; }
+.compose label { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; font-size: 16px; }
+.compose input, .compose textarea {
+  font: inherit; font-size: 16px; padding: 3px 6px; border: 0; background: #fff; box-shadow: var(--sunken); resize: vertical; min-width: 0;
+}
+.compose input[readonly] { background: var(--face); }
+.compose-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.compose-actions .muted { font-size: 14px; }
 .btn {
   display: inline-block; min-width: 90px; padding: 6px 16px; text-align: center; text-decoration: none;
   color: var(--dark); background: var(--face); box-shadow: var(--raised); border: 0;
@@ -518,6 +539,7 @@ a { color: var(--navy); }
   .timeline li { grid-template-columns: 1fr; gap: 0; }
   .skill-row { grid-template-columns: 1fr auto; }
   .skill-projects { grid-column: 1 / -1; }
+  .compose label { grid-template-columns: 1fr; gap: 2px; }
   .split { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .tree { border-right: 0; border-bottom: 2px groove var(--light); max-height: 34vh; }
   .facts th { width: 80px; }

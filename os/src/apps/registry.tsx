@@ -41,7 +41,7 @@ export const apps: AppDef[] = [
   { id: 'about', title: 'About Me', Icon: PersonIcon, width: 640, height: 600, render: (ctx) => <About ctx={ctx} /> },
   { id: 'projects', title: 'Projects', Icon: FolderIcon, width: 900, height: 620, render: () => <Projects /> },
   { id: 'experience', title: 'Experience', Icon: BriefcaseIcon, width: 680, height: 600, render: (ctx) => <Experience ctx={ctx} /> },
-  { id: 'contact', title: 'Contact', Icon: MailIcon, width: 520, height: 460, render: () => <Contact /> },
+  { id: 'contact', title: 'Contact', Icon: MailIcon, width: 640, height: 620, render: (ctx) => <Contact ctx={ctx} /> },
   { id: 'guestbook', title: 'Guestbook', Icon: BookIcon, width: 620, height: 640, render: () => <Guestbook /> },
   { id: 'terminal', title: 'MS-DOS Prompt', Icon: TerminalIcon, width: 760, height: 480, render: (ctx) => <Terminal ctx={ctx} /> },
   { id: 'taskmgr', title: 'Task Manager', Icon: TaskManagerIcon, width: 640, height: 520, render: () => <TaskManager /> },

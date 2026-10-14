@@ -54,6 +54,15 @@ export const profile = {
     { group: 'Web3', items: ['viem', 'wagmi', 'Foundry', 'Reown AppKit'] },
   ],
   email: 'wangsitsada1234@gmail.com',
+  // Shown in the Contact window, with a live clock in this time zone
+  city: 'Yogyakarta, Indonesia',
+  timeZone: 'Asia/Jakarta',
+  timeZoneLabel: 'WIB, UTC+7',
+  // What the Contact window says I am open to
+  contactIntro: [
+    "I'm open to internships, freelance projects and remote work. If you have one of those, or you just want to talk about an idea or build something together, I would love to hear from you.",
+    'Email is the fastest way to reach me. Write your message below and it opens in your own email app, or copy my address and use whatever you like.',
+  ],
   links: [
     { label: 'GitHub', url: 'https://github.com/wngstnr-code' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/wangsitnursyahada' },
