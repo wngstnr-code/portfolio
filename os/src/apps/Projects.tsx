@@ -3,6 +3,7 @@ import { achievements, eventCount, projects, type Project } from '../data/profil
 import { projectDetails } from '../data/projectDetails.ts'
 import { projectFolders, type FolderInfo } from '../data/projectFolders.ts'
 import { CategoryFolderIcon, LinkIcon, type LinkKind } from '../components/icons.tsx'
+import { clearPendingProject, onProjectRequest, peekPendingProject } from '../projectLink.ts'
 
 type Folder = FolderInfo & { items: Project[] }
 
@@ -264,9 +265,18 @@ function ProjectPage({ p, go }: { p: Project; go: (v: View) => void }) {
   )
 }
 
+// A project another window asked for (see projectLink.ts), if any
+const requested = () => projects.find((p) => p.name === peekPendingProject())
+
 export default function Projects() {
-  const [view, setView] = useState<View>({ kind: 'root' })
-  const [openFolders, setOpenFolders] = useState<Set<string>>(() => new Set<string>())
+  const [view, setView] = useState<View>(() => {
+    const p = requested()
+    return p ? { kind: 'project', project: p } : { kind: 'root' }
+  })
+  const [openFolders, setOpenFolders] = useState<Set<string>>(() => {
+    const p = requested()
+    return new Set(p ? [folderOf(p).name] : [])
+  })
   const pane = useRef<HTMLDivElement>(null)
 
   const toggle = (name: string) =>
@@ -283,6 +293,18 @@ export default function Projects() {
     if (f) setOpenFolders((s) => (s.has(f.name) ? s : new Set(s).add(f.name)))
     setView(v)
   }
+
+  // Follow requests from other windows while this one is open
+  useEffect(() => {
+    clearPendingProject()
+    return onProjectRequest((name) => {
+      const p = projects.find((x) => x.name === name)
+      if (!p) return
+      const f = folderOf(p)
+      setOpenFolders((s) => (s.has(f.name) ? s : new Set(s).add(f.name)))
+      setView({ kind: 'project', project: p })
+    })
+  }, [])
 
   // Start each page at the top, not where the previous one was scrolled to
   useEffect(() => {

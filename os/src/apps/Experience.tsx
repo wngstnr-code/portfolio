@@ -1,22 +1,63 @@
-import { achievements, education, eventCount, experience, organizations, profile, projects, type Job } from '../data/profile.ts'
+import type { ReactNode } from 'react'
+import {
+  achievements,
+  education,
+  eventCount,
+  experience,
+  organizations,
+  profile,
+  projects,
+  type Achievement,
+  type Job,
+  type Project,
+} from '../data/profile.ts'
+import ResumeButton from '../components/ResumeButton.tsx'
+import { requestProject } from '../projectLink.ts'
+import type { AppContext } from './registry.tsx'
 
-// Every project built for a hackathon, newest first
-const hackathons = projects
+const when = (date: string) => Date.parse(`1 ${date}`)
+
+// One stop per event a project was entered in, oldest first.
+// A project can be entered in several events, written as "Event A · Event B".
+type Stop = { date: string; event: string; project: Project; award?: Achievement }
+const stops: Stop[] = projects
   .filter((p) => p.event)
-  .sort((a, b) => Date.parse(`1 ${b.date}`) - Date.parse(`1 ${a.date}`))
+  .flatMap((p) =>
+    p.event!.split(' · ').map((event) => {
+      const award = achievements.find(
+        (a) => a.project === p.name && (a.event.startsWith(event) || event.startsWith(a.event)),
+      )
+      return { date: award?.date ?? p.date, event, project: p, award }
+    }),
+  )
+  // profile.ts lists newer projects first, so within the same month the later entry is the older one
+  .sort((a, b) => when(a.date) - when(b.date) || projects.indexOf(b.project) - projects.indexOf(a.project))
 
 const totalPrize = achievements.reduce((sum, a) => sum + (a.prizeUsd ?? 0), 0)
 const wins = achievements.filter((a) => a.prizeUsd).length
 
-function renderJob(job: Job) {
+function Entry({ name, period, role, place, about, points }: {
+  name: string
+  period: string
+  role: string
+  place?: string
+  about?: string
+  points?: string[]
+}) {
   return (
-    <section key={job.title + job.period} className="job">
-      <h3 className="entry-title">{job.title}</h3>
-      <p>{job.company}</p>
-      <p className="muted">{job.period}</p>
-      {job.points.length > 0 && (
+    <section className="entry">
+      <div className="entry-row">
+        <h3>{name}</h3>
+        <b>{period}</b>
+      </div>
+      <div className="entry-row">
+        <span className="entry-role">{role}</span>
+        {place && <span className="muted">{place}</span>}
+      </div>
+      {about && <p>{about}</p>}
+      {points && points.length > 0 && (
         <ul>
-          {job.points.map((pt) => (
+          {points.map((pt) => (
             <li key={pt}>{pt}</li>
           ))}
         </ul>
@@ -25,75 +66,110 @@ function renderJob(job: Job) {
   )
 }
 
-export default function Experience() {
+const jobEntry = (job: Job) => (
+  <Entry key={job.company + job.period} name={job.company} period={job.period} role={job.title} about={job.about} points={job.points} />
+)
+
+export default function Experience({ ctx }: { ctx: AppContext }) {
+  const link = (label: ReactNode, onClick: () => void) => (
+    <button type="button" className="link-btn" onClick={onClick}>
+      {label}
+    </button>
+  )
+  const openProject = (p: Project) =>
+    link(p.name, () => {
+      requestProject(p.name)
+      ctx.launch('projects')
+    })
+
   return (
-    <div className="doc">
+    <div className="doc story">
       <h1>Experience</h1>
+      <p className="subtitle">&amp; the road so far</p>
+      <p>
+        I have not had a job or an internship yet. So far my experience comes from three places: my degree at UGM, the
+        committees I joined on campus, and a lot of hackathons. The hackathons are where I learned the most, so they
+        get the biggest part of this page.
+      </p>
+      <p>
+        If you have an internship or a team that needs another builder, I would love to hear about it through the{' '}
+        {link('contact page', () => ctx.launch('contact'))}.
+      </p>
+
+      <div className="resume-box">
+        <p>Want all of this on one page?</p>
+        <ResumeButton />
+      </div>
 
       <h2>Education</h2>
-      <section className="job">
-        <h3 className="entry-title">{education.school}</h3>
-        <p>{education.degree}</p>
-        <p className="muted">
-          {education.period} · {education.location}
-        </p>
-      </section>
+      <Entry
+        name={education.school}
+        period={education.period}
+        role={education.degree}
+        place={education.location}
+        about={education.about}
+      />
 
       {experience.length > 0 && (
         <>
           <h2>Work</h2>
-          {experience.map(renderJob)}
+          {experience.map(jobEntry)}
         </>
       )}
 
-      <h2>Skills</h2>
-      {profile.skills.map((s) => (
-        <div key={s.group} className="skill-group">
-          <h3>{s.group}</h3>
-          <ul className="tags">
-            {s.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
-
-      <h2>Organizations &amp; Committees</h2>
-      {organizations.map(renderJob)}
-
-      <h2>Achievements</h2>
-      <p className="prize-total">
-        💰 <b>${totalPrize.toLocaleString('en-US')}</b> in hackathon prizes from {wins} awards
+      <h2>Hackathon journey</h2>
+      <p>
+        Every hackathon and competition I have entered, from the first one to the latest. Click a project to open its
+        full story.
       </p>
-      <ul className="achievements">
-        {achievements.map((a) => (
-          <li key={a.event + a.title}>
-            <span className="trophy" aria-hidden>
-              {a.badge ?? '🏆'}
-            </span>
+      <ul className="stats">
+        <li className="stat">
+          <b>${totalPrize.toLocaleString('en-US')}</b> in prizes
+        </li>
+        <li className="stat">
+          <b>{wins}</b> awards
+        </li>
+        <li className="stat">
+          <b>{eventCount}</b> events
+        </li>
+      </ul>
+      <ol className="timeline">
+        {stops.map((s) => (
+          <li key={s.event + s.project.name} className={s.award?.prizeUsd ? 'won' : undefined}>
+            <span className="timeline-date">{s.date}</span>
             <div>
-              <b>{a.title}</b> · {a.event}
-              <div className="muted">
-                {a.date} · with <i>{a.project}</i>
-                {a.prize && ` · Prize: ${a.prize}`}
-                {a.note && ` · ${a.note}`}
+              <b>{s.event}</b>
+              <div>
+                with {openProject(s.project)} <span className="muted">· {s.project.role}</span>
               </div>
+              {s.award && (
+                <div className="timeline-award">
+                  {s.award.badge ?? '🏆'} {s.award.title}
+                  {s.award.prize && ` · ${s.award.prize}`}
+                  {s.award.note && ` · ${s.award.note}`}
+                </div>
+              )}
             </div>
           </li>
         ))}
-      </ul>
+      </ol>
 
-      <h2>Hackathon track record</h2>
-      <p className="muted">{eventCount} hackathons and competitions since 2025.</p>
-      <table className="track">
+      <h2>Organizations &amp; committees</h2>
+      {organizations.map(jobEntry)}
+
+      <h2>Skills</h2>
+      <p>The tools I keep reaching for across these projects.</p>
+      <table className="facts">
         <tbody>
-          {hackathons.map((p) => (
-            <tr key={p.name}>
-              <td className="muted">{p.date}</td>
-              <td>{p.event}</td>
+          {profile.skills.map((s) => (
+            <tr key={s.group}>
+              <th>{s.group}</th>
               <td>
-                <i>{p.name}</i>
-                {p.awards && ' 🏆'}
+                <ul className="tags">
+                  {s.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </td>
             </tr>
           ))}

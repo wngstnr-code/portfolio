@@ -274,6 +274,8 @@ export type Job = {
   company: string
   title: string
   period: string
+  // A short paragraph under the title, like the intro of a job description
+  about?: string
   points: string[]
 }
 
@@ -285,13 +287,19 @@ export const organizations: Job[] = [
     company: 'Open House DTETI UGM 2025 (KMTETI FT UGM)',
     title: 'Sub Coordinator of Event',
     period: 'Oct – Nov 2025',
-    points: [],
+    about:
+      'Open House DTETI is the open house of my department at UGM, run by its student association KMTETI. A year after my first one, I came back to lead part of the event division.',
+    points: [
+      'Coordinated event division members through planning, preparation and the day itself.',
+      'Helped run the program for more than 100 visitors.',
+    ],
   },
   {
     company: 'Open House DTETI UGM 2024 (KMTETI FT UGM)',
     title: 'Staff of Event',
     period: 'Sep – Nov 2024',
-    points: [],
+    about: 'My first committee, joined in my first semester, as a member of the event division.',
+    points: ['Helped plan the program, prepare the rundown and run the event on the day.'],
   },
 ]
 
@@ -300,6 +308,7 @@ export const education = {
   degree: 'Bachelor of Engineering in Information Engineering',
   period: '2024 – 2028 (expected)',
   location: 'Yogyakarta, Indonesia',
+  about: 'Department of Electrical and Information Engineering (DTETI), Faculty of Engineering.',
 }
 
 export type Achievement = {
