@@ -79,6 +79,7 @@ export const COMMANDS: [string, [string, string][]][] = [
 export const COMMAND_NAMES = COMMANDS.flatMap(([, cs]) => cs.map(([c]) => c.split(' ')[0]))
 
 const OPENABLE: Record<string, AppId> = {
+  games: 'games',
   about: 'about',
   projects: 'projects',
   experience: 'experience',

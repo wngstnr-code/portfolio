@@ -166,6 +166,24 @@ export function SocialIcon({ kind, size = 32 }: IconProps & { kind: SocialKind }
   )
 }
 
+// A game controller
+export function GamesIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path
+        d="M8 9h16c3 0 4.6 2.6 5.1 6l1.2 7c.5 3-2.2 4.6-4.2 2.6L22 21H10l-4.1 3.6c-2 2-4.7.4-4.2-2.6l1.2-7C3.4 11.6 5 9 8 9z"
+        fill="#c0c0c0"
+        stroke="#000"
+      />
+      <path d="M8 10.5h16" stroke="#fff" />
+      <path d="M8 13h3v3h3v3h-3v3H8v-3H5v-3h3z" fill="#000" />
+      <circle cx="23" cy="14.5" r="2" fill="#c00000" stroke="#000" />
+      <circle cx="26.5" cy="18" r="2" fill="#0000c0" stroke="#000" />
+      <path d="M14 13h1.6v1.4H14zM16.4 13H18v1.4h-1.6z" fill="#404040" />
+    </Svg>
+  )
+}
+
 export function PersonIcon(p: IconProps) {
   return (
     <Svg {...p}>

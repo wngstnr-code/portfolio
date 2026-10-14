@@ -543,6 +543,12 @@ a { color: var(--navy); }
 .pager { margin-top: 24px !important; }
 .pager .next { margin-left: auto; }
 
+/* Games folder */
+.games { display: flex; flex-direction: column; height: 100%; background: #fff; }
+.games-icons { flex: 1; list-style: none; margin: 0; padding: 12px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+.games .icon .label { color: #000; }
+.games .icon.selected .label { color: #fff; }
+
 /* Taskbar */
 .taskbar {
   position: absolute; inset: auto 0 0 0; height: var(--taskbar-h); z-index: 100000;

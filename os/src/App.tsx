@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Window from './components/Window.tsx'
 import Taskbar from './components/Taskbar.tsx'
 import { ComputerIcon } from './components/icons.tsx'
-import { apps, appById, type AppId } from './apps/registry.tsx'
+import { appById, desktopApps, type AppId } from './apps/registry.tsx'
 import { useCompact } from './useCompact.ts'
 import { visitorNumber } from './guestbook.ts'
 import { notifyParent } from './bridge.ts'
@@ -128,7 +128,7 @@ export default function App() {
   return (
     <div className="desktop" onPointerDown={(e) => e.target === e.currentTarget && setSelectedIcon(null)}>
       <ul className="icons">
-        {apps.map((a) => (
+        {desktopApps.map((a) => (
           <li key={a.id}>
             <button
               className={`icon ${selectedIcon === a.id ? 'selected' : ''}`}
