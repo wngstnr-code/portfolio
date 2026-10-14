@@ -159,9 +159,9 @@ a { color: var(--navy); }
 .doc h2 { font-size: 20px; margin: 24px 0 8px; padding-bottom: 3px; border-bottom: 2px groove var(--light); }
 .doc p { margin: 0 0 12px; }
 .doc .lead { font-weight: 700; }
-.about .subtitle { font-size: 22px; font-weight: 700; margin: 0 0 2px; }
+.doc .subtitle { font-size: 22px; font-weight: 700; margin: 0 0 12px; }
+.about .subtitle { margin-bottom: 2px; }
 .about .muted { margin-bottom: 18px; }
-.about h2 { padding-bottom: 0; border-bottom: 0; }
 .link-btn {
   display: inline; padding: 0; border: 0; background: none; box-shadow: none;
   font: inherit; color: var(--navy); text-decoration: underline; cursor: pointer;
@@ -384,24 +384,78 @@ a { color: var(--navy); }
 /* Touch screens also fit the D-pad under the board */
 @media not ((hover: hover) and (pointer: fine)) { .snake { --snake-y: 244px; } }
 
-/* Projects: Explorer-style list + preview */
-.split { display: grid; grid-template-columns: 250px 1fr; height: 100%; }
-.list { list-style: none; margin: 0; padding: 4px; border-right: 2px groove var(--light); overflow: auto; }
-.list button {
-  width: 100%; display: flex; justify-content: space-between; gap: 8px;
-  padding: 3px 8px; border: 0; background: none; text-align: left; font-size: 17px;
+/* Projects: Explorer with a folder tree, a content pane and a status bar */
+.explorer { display: flex; flex-direction: column; height: 100%; }
+.split { display: grid; grid-template-columns: 268px 1fr; flex: 1; min-height: 0; }
+.pane { overflow: auto; min-height: 0; }
+.tree { overflow: auto; padding: 6px 4px 6px 6px; border-right: 2px groove var(--light); }
+.tree ul { list-style: none; margin: 0; padding: 0 0 0 20px; }
+.tree li { position: relative; }
+/* Dotted connector lines, like the Windows 95 tree view */
+.tree ul > li::before {
+  content: ''; position: absolute; left: -11px; top: 0; width: 10px; height: 13px;
+  border-left: 1px dotted var(--shadow); border-bottom: 1px dotted var(--shadow);
 }
-.list button.active { background: var(--navy); color: #fff; }
-.list-name { display: flex; align-items: center; gap: 8px; }
-.list button > .muted { white-space: nowrap; }
-.list-name img { object-fit: contain; flex: none; padding: 1px; background: #fff; }
-.project-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
-.project-head img {
-  object-fit: contain; padding: 4px; background: #fff; box-shadow: var(--sunken); flex: none;
+.tree ul > li:not(:last-child)::after {
+  content: ''; position: absolute; left: -11px; top: 13px; bottom: 0; border-left: 1px dotted var(--shadow);
 }
+.tree .branch { display: flex; align-items: center; margin-left: -16px; }
+.toggle {
+  position: relative; z-index: 1; flex: none; width: 11px; height: 11px; margin-right: 5px; padding: 0;
+  display: grid; place-items: center; font-size: 12px; line-height: 1;
+  background: #fff; border: 1px solid var(--shadow); box-shadow: none;
+}
+.node {
+  height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 2px;
+  border: 0; background: none; box-shadow: none; white-space: nowrap; text-align: left;
+}
+.node span { padding: 0 3px; }
+.node.selected span:first-of-type { background: var(--navy); color: #fff; outline: 1px dotted #ffe14a; }
+.node img { flex: none; object-fit: contain; }
+.statusbar {
+  flex: none; margin-top: 2px; padding: 2px 8px; background: var(--face); box-shadow: var(--sunken);
+  font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.project-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.project-list button {
+  width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; text-align: left;
+  border: 0; background: var(--face); box-shadow: var(--raised);
+}
+.project-list button:active { box-shadow: var(--pressed); }
+.project-list img { flex: none; object-fit: contain; padding: 2px; background: #fff; box-shadow: var(--sunken); }
+.project-list button > span > span { display: block; }
+.project-list-name { font-size: 20px; font-weight: 700; color: var(--navy); }
+.project-list-name .award { font-size: 16px; color: var(--dark); }
+.project-list .muted { font-size: 15px; }
+.project-list-angle { margin-top: 4px; }
+.folder-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 2px; }
+.folder-list button {
+  width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 6px 8px;
+  border: 0; background: none; box-shadow: none; text-align: left;
+}
+.folder-list button:hover, .folder-list button:focus-visible { background: #ffffe1; outline: 1px dotted var(--dark); }
+.folder-list svg { flex: none; }
+.folder-blurb { display: block; font-size: 16px; color: var(--muted); }
+.winners { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.winners li { display: flex; gap: 8px; }
+.project-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.project-head img { object-fit: contain; padding: 4px; background: #fff; box-shadow: var(--sunken); flex: none; }
 .project-head h1 { margin: 0; }
-.role { font-weight: 700; margin: 0 0 2px !important; }
-.list button.active .muted { color: var(--light); }
+.project-head .muted { margin: 2px 0 0 !important; }
+.facts { width: 100%; border-collapse: collapse; margin: 0 0 16px; background: #fff; box-shadow: var(--sunken); font-size: 16px; }
+.facts th, .facts td { padding: 5px 10px; vertical-align: top; text-align: left; }
+.facts th { width: 96px; background: var(--face); white-space: nowrap; }
+.facts tr + tr th, .facts tr + tr td { border-top: 1px solid var(--face); }
+.facts tr + tr th { border-top-color: var(--light); }
+.story h2 { font-size: 20px; margin: 22px 0 6px; padding-bottom: 0; border-bottom: 0; }
+.figure.wide { max-width: 100%; }
+.did { margin: 0 0 12px; padding-left: 22px; }
+.did li + li { margin-top: 6px; }
+.link-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.icon-btn { display: inline-flex; align-items: center; gap: 6px; }
+.icon-btn svg { flex: none; }
+.pager { margin-top: 24px !important; }
+.pager .next { margin-left: auto; }
 
 /* Taskbar */
 .taskbar {
@@ -447,7 +501,8 @@ a { color: var(--navy); }
   .doc h1 { font-size: 30px; }
   .hobbies.with-photo { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .list { border-right: 0; border-bottom: 2px groove var(--light); max-height: 40vh; }
+  .tree { border-right: 0; border-bottom: 2px groove var(--light); max-height: 34vh; }
+  .facts th { width: 80px; }
   .taskbar { padding: 4px; }
   .taskbar button { height: 40px; }
   .task { width: auto; flex: 1; max-width: 160px; }

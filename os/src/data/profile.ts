@@ -71,6 +71,8 @@ export type Project = {
   stack: string[]
   event?: string
   awards?: string[]
+  // The folder the project lives in, in the Projects window
+  topic: string
   url?: string
   repo?: string
 }
@@ -82,6 +84,7 @@ const logo = (file: string) => `${import.meta.env.BASE_URL}logos/${file}`
 export const projects: Project[] = [
   {
     name: 'Tarkam',
+    topic: 'Community apps',
     role: 'Full Stack Engineer',
     logo: logo('tarkam.png'),
     date: 'Jul 2026',
@@ -95,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     name: 'PassChick',
+    topic: 'Community apps',
     role: 'Backend Engineer',
     logo: logo('passchick.png'),
     date: 'Apr 2026',
@@ -108,6 +112,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Snitch',
+    topic: 'Proof & trust',
     role: 'Backend & Smart Contract Engineer',
     logo: logo('snitch.svg'),
     date: 'Aug 2026',
@@ -121,6 +126,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Levra',
+    topic: 'Tokenized stocks',
     role: 'Smart Contract Engineer',
     logo: logo('levra.svg'),
     date: 'Oct 2026',
@@ -132,6 +138,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Halyard',
+    topic: 'Tokenized stocks',
     role: 'Full Stack Engineer',
     logo: logo('halyard.svg'),
     date: 'Oct 2026',
@@ -144,6 +151,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Nokturn',
+    topic: 'Tokenized stocks',
     role: 'Smart Contract Engineer',
     logo: logo('nokturn.svg'),
     date: 'Sep 2026',
@@ -156,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Dayzro',
+    topic: 'Real-world assets',
     role: 'Full Stack Engineer',
     logo: logo('dayzro.svg'),
     date: 'Sep 2026',
@@ -168,6 +177,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Reckonz',
+    topic: 'Tokenized stocks',
     role: 'Backend & Smart Contract Engineer',
     logo: logo('reckonz.svg'),
     date: 'Aug 2026',
@@ -180,6 +190,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Corolary',
+    topic: 'Proof & trust',
     role: 'Backend & Smart Contract Engineer',
     logo: logo('corolary.svg'),
     date: 'Aug 2026',
@@ -192,6 +203,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Cachet',
+    topic: 'Proof & trust',
     role: 'Backend & Frontend Engineer',
     logo: logo('cachet.svg'),
     date: 'Jul 2026',
@@ -204,6 +216,7 @@ export const projects: Project[] = [
   },
   {
     name: 'SealedFi',
+    topic: 'Proof & trust',
     role: 'Backend & Frontend Engineer',
     logo: logo('sealedfi.svg'),
     date: 'Jul 2026',
@@ -216,6 +229,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Tanur',
+    topic: 'Real-world assets',
     role: 'Full Stack Engineer',
     logo: logo('tanur.svg'),
     date: 'Jul 2026',
@@ -228,6 +242,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Traffic Volume Prediction',
+    topic: 'Machine learning',
     role: 'Machine Learning Engineer',
     logo: logo('traffic-knn.svg'),
     date: 'Mar 2026',
@@ -238,6 +253,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Laporin Aja!',
+    topic: 'Community apps',
     role: 'Frontend Engineer',
     logo: logo('laporinaja.png'),
     date: 'Aug 2025',

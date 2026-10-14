@@ -21,6 +21,121 @@ export function FolderIcon(p: IconProps) {
   )
 }
 
+export type FolderBadge = 'chart' | 'shield' | 'people' | 'gold' | 'network'
+
+// A project category folder: open or closed, with an optional badge on the front
+export function CategoryFolderIcon({ open, badge, ...p }: IconProps & { open?: boolean; badge?: FolderBadge }) {
+  return (
+    <Svg {...p}>
+      {open ? (
+        <>
+          <path d="M2 7h10l2 3h13v4H2z" fill="#c8a400" stroke="#000" />
+          <path d="M2 27l5-13h24l-5 13z" fill="#ffe14a" stroke="#000" />
+          <path d="M8 15h22" stroke="#fff" />
+        </>
+      ) : (
+        <>
+          <path d="M2 7h10l2 3h15v17H2z" fill="#c8a400" stroke="#000" />
+          <path d="M2 12h27v15H2z" fill="#ffe14a" stroke="#000" />
+          <path d="M3 13h25" stroke="#fff" />
+        </>
+      )}
+      {badge === 'chart' && (
+        <>
+          <path d="M16 15h15v15H16z" fill="#fff" stroke="#000" />
+          <path d="M18 27h2v-3h-2zM22 27h2v-6h-2zM26 27h2v-9h-2z" fill="#008000" stroke="#008000" />
+          <path d="M18 22l4-4 3 2 4-4" fill="none" stroke="#c00000" strokeWidth="1.5" />
+        </>
+      )}
+      {badge === 'shield' && (
+        <>
+          <path d="M17 15h13v6c0 5-3 8-6.5 9.5C20 29 17 26 17 21z" fill="#fff" stroke="#000" />
+          <path d="M19.5 22l3 3 5-6" fill="none" stroke="#008000" strokeWidth="2" />
+        </>
+      )}
+      {badge === 'people' && (
+        <>
+          <circle cx="20" cy="19" r="2.5" fill="#ffcc99" stroke="#000" />
+          <path d="M16 29c0-3.5 1.8-5 4-5s4 1.5 4 5z" fill="#000080" stroke="#000" />
+          <circle cx="27" cy="18" r="2.5" fill="#ffcc99" stroke="#000" />
+          <path d="M23 29c0-4 1.8-6 4-6s4 2 4 6z" fill="#c00000" stroke="#000" />
+        </>
+      )}
+      {badge === 'gold' && (
+        <>
+          <path d="M16 29l2-5h11l2 5z" fill="#ffd700" stroke="#000" />
+          <path d="M19 24l1.5-4h6l1.5 4z" fill="#ffd700" stroke="#000" />
+          <path d="M18 27h3M21 22h2" stroke="#fff" />
+        </>
+      )}
+      {badge === 'network' && (
+        <>
+          <path d="M16 15h15v15H16z" fill="#fff" stroke="#000" />
+          <path d="M19 19l5 3.5-5 4.5M24 22.5h4.5M19 19v8" fill="none" stroke="#808080" />
+          <path d="M17.5 17.5h3v3h-3zM17.5 25.5h3v3h-3zM22.5 21h3v3h-3zM27 21h3v3h-3z" fill="#008080" stroke="#000" />
+        </>
+      )}
+    </Svg>
+  )
+}
+
+export type LinkKind = 'site' | 'source' | 'video' | 'contract' | 'doc' | 'other'
+
+// Small icons for the link buttons on a project page
+export function LinkIcon({ kind, ...p }: IconProps & { kind: LinkKind }) {
+  return (
+    <Svg {...p}>
+      {kind === 'site' && (
+        <>
+          <circle cx="16" cy="16" r="13" fill="#0000c0" stroke="#000" />
+          <path d="M8 8c4 1 5 4 3 7s0 5 3 6l-2 5c-5-2-8-7-7-13zM18 4c2 3 7 2 8 6s-4 3-4 7 3 3 5 2c-1 4-3 7-6 9 0-4 1-6-1-8s-5-1-4-5 3-4 1-8z" fill="#00a000" />
+          <ellipse cx="16" cy="16" rx="6" ry="13" fill="none" stroke="#fff" />
+          <path d="M3 16h26" stroke="#fff" />
+        </>
+      )}
+      {kind === 'source' && (
+        <>
+          <path d="M3 3h23l3 3v23H3z" fill="#000080" stroke="#000" />
+          <path d="M8 3h14v9H8z" fill="#c0c0c0" stroke="#000" />
+          <path d="M17 5h3v5h-3z" fill="#000080" />
+          <path d="M7 17h18v12H7z" fill="#fff" stroke="#000" />
+          <path d="M9 21h14M9 25h10" stroke="#808080" />
+        </>
+      )}
+      {kind === 'video' && (
+        <>
+          <path d="M3 6h26v20H3z" fill="#000" stroke="#000" />
+          <path d="M5 8h2v2H5zM5 15h2v2H5zM5 22h2v2H5zM25 8h2v2h-2zM25 15h2v2h-2zM25 22h2v2h-2z" fill="#fff" />
+          <path d="M9 8h14v16H9z" fill="#008080" />
+          <path d="M13 11l7 5-7 5z" fill="#fff" />
+        </>
+      )}
+      {kind === 'contract' && (
+        <>
+          <path d="M5 2h18v25H5z" fill="#fff" stroke="#000" />
+          <path d="M8 7h12M8 11h12M8 15h8" stroke="#808080" />
+          <path d="M17 26l-2 5 4-2 4 2-2-5z" fill="#c00000" stroke="#000" />
+          <circle cx="20" cy="22" r="5" fill="#c00000" stroke="#000" />
+          <circle cx="20" cy="22" r="2" fill="#ffd700" />
+        </>
+      )}
+      {kind === 'doc' && (
+        <>
+          <path d="M6 2h14l6 6v22H6z" fill="#fff" stroke="#000" />
+          <path d="M20 2v6h6" fill="#c0c0c0" stroke="#000" />
+          <path d="M9 13h14M9 17h14M9 21h14M9 25h9" stroke="#000080" />
+        </>
+      )}
+      {kind === 'other' && (
+        <>
+          <path d="M4 4h24v24H4z" fill="#fff" stroke="#000" />
+          <path d="M9 23c0-7 4-10 10-10v-4l7 6.5-7 6.5v-4c-4 0-7 1-10 5z" fill="#000" />
+        </>
+      )}
+    </Svg>
+  )
+}
+
 export function PersonIcon(p: IconProps) {
   return (
     <Svg {...p}>

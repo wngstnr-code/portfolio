@@ -17,7 +17,7 @@ export default function About({ ctx }: { ctx: AppContext }) {
   const email = <a href={`mailto:${profile.email}`}>{profile.email}</a>
 
   return (
-    <div className="doc about">
+    <div className="doc about story">
       <h1>Welcome</h1>
       <p className="subtitle">I'm {profile.name}</p>
       <p className="muted">{profile.tagline}</p>
