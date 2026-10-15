@@ -6,6 +6,7 @@ import { BrowserIcon, CategoryFolderIcon, IEIcon, type BrowserButton } from '../
 import { clearPendingUrl, onUrlRequest, peekPendingUrl } from '../projectLink.ts'
 import { visitorNumber } from '../guestbook.ts'
 import { useCompact } from '../useCompact.ts'
+import { t } from '../i18n.ts'
 
 const HOME = 'about:home'
 // Sites that ask browsers not to show them inside another page (X-Frame-Options or CSP frame-ancestors).
@@ -46,6 +47,13 @@ function toPage(input: string): string {
 }
 
 type Menu = 'file' | 'view' | 'go' | 'favorites' | 'help'
+const MENU_TITLES: Record<Menu, string> = {
+  file: t('File', 'Berkas'),
+  view: t('View', 'Tampilan'),
+  go: t('Go', 'Buka'),
+  favorites: t('Favorites', 'Favorit'),
+  help: t('Help', 'Bantuan'),
+}
 
 export default function InternetExplorer({ ctx }: { ctx: AppContext }) {
   const compact = useCompact()
@@ -117,23 +125,23 @@ export default function InternetExplorer({ ctx }: { ctx: AppContext }) {
 
   const menus: Record<Menu, [string, (() => void) | null][]> = {
     file: [
-      ['Open in New Window', isWeb(page) ? openOutside : null],
-      ['Close', ctx.close],
+      [t('Open in New Window', 'Buka di Jendela Baru'), isWeb(page) ? openOutside : null],
+      [t('Close', 'Tutup'), ctx.close],
     ],
     view: [
       [
-        `${showFavorites ? '✓ ' : ''}Favorites Bar`,
+        `${showFavorites ? '✓ ' : ''}${t('Favorites Bar', 'Bilah Favorit')}`,
         () => {
           setShowFavorites((s) => !s)
           setMenu(null)
         },
       ],
-      ['Refresh', refresh],
+      [t('Refresh', 'Segarkan'), refresh],
     ],
     go: [
-      ['Back', nav.index > 0 ? () => step(-1) : null],
-      ['Forward', nav.index < nav.stack.length - 1 ? () => step(1) : null],
-      ['Home Page', () => go(HOME)],
+      [t('Back', 'Kembali'), nav.index > 0 ? () => step(-1) : null],
+      [t('Forward', 'Maju'), nav.index < nav.stack.length - 1 ? () => step(1) : null],
+      [t('Home Page', 'Halaman Awal'), () => go(HOME)],
     ],
     favorites: [
       ['wngstnr Home', () => go(HOME)],
@@ -141,7 +149,7 @@ export default function InternetExplorer({ ctx }: { ctx: AppContext }) {
     ],
     help: [
       [
-        'About Internet Explorer',
+        t('About Internet Explorer', 'Tentang Internet Explorer'),
         () => {
           setAbout(true)
           setMenu(null)
@@ -156,7 +164,7 @@ export default function InternetExplorer({ ctx }: { ctx: AppContext }) {
         {(Object.keys(menus) as Menu[]).map((m) => (
           <div key={m} className="ie-menu">
             <button type="button" className={menu === m ? 'open' : ''} onClick={() => setMenu(menu === m ? null : m)}>
-              {m[0].toUpperCase() + m.slice(1)}
+              {MENU_TITLES[m]}
             </button>
             {menu === m && (
               <ul className="ie-dropdown" role="menu">
@@ -175,20 +183,20 @@ export default function InternetExplorer({ ctx }: { ctx: AppContext }) {
       {menu && <div className="ie-menu-shield" onClick={() => setMenu(null)} />}
 
       <div className="ie-toolbar">
-        {tool('back', 'Back', () => step(-1), nav.index === 0)}
-        {tool('forward', 'Forward', () => step(1), nav.index >= nav.stack.length - 1)}
-        {tool('stop', 'Stop', () => setLoading(false), !loading)}
-        {tool('refresh', 'Refresh', refresh)}
-        {tool('home', 'Home', () => go(HOME))}
-        {tool('favorites', 'Favorites', () => setShowFavorites((s) => !s), false, showFavorites)}
-        {tool('newwindow', 'New Window', openOutside, !isWeb(page))}
+        {tool('back', t('Back', 'Kembali'), () => step(-1), nav.index === 0)}
+        {tool('forward', t('Forward', 'Maju'), () => step(1), nav.index >= nav.stack.length - 1)}
+        {tool('stop', t('Stop', 'Berhenti'), () => setLoading(false), !loading)}
+        {tool('refresh', t('Refresh', 'Segarkan'), refresh)}
+        {tool('home', t('Home', 'Awal'), () => go(HOME))}
+        {tool('favorites', t('Favorites', 'Favorit'), () => setShowFavorites((s) => !s), false, showFavorites)}
+        {tool('newwindow', t('New Window', 'Jendela Baru'), openOutside, !isWeb(page))}
         <span className={`ie-throbber ${loading ? 'busy' : ''}`} aria-hidden>
           <IEIcon size={30} />
         </span>
       </div>
 
       <form className="ie-address" onSubmit={submit}>
-        <label htmlFor="ie-address">Address</label>
+        <label htmlFor="ie-address">{t('Address', 'Alamat')}</label>
         <input
           id="ie-address"
           value={address}
@@ -197,10 +205,10 @@ export default function InternetExplorer({ ctx }: { ctx: AppContext }) {
           spellCheck={false}
           autoCapitalize="off"
           autoComplete="off"
-          placeholder="Type a project name, like levra, or an address"
+          placeholder={t('Type a project name, like levra, or an address', 'Ketik nama proyek, misalnya levra, atau sebuah alamat')}
         />
         <button type="submit" className="btn">
-          Go
+          {t('Go', 'Buka')}
         </button>
       </form>
 
@@ -224,22 +232,26 @@ export default function InternetExplorer({ ctx }: { ctx: AppContext }) {
       </div>
 
       <div className="ie-status">
-        <span className="sunken ie-status-text">{loading ? `Opening page ${page}...` : 'Done'}</span>
+        <span className="sunken ie-status-text">{loading ? t(`Opening page ${page}...`, `Membuka halaman ${page}...`) : t('Done', 'Selesai')}</span>
         <span className="sunken ie-progress">{loading && <span />}</span>
-        <span className="sunken ie-zone">{isWeb(page) ? '🌐 Internet' : '💻 My Computer'}</span>
+        <span className="sunken ie-zone">{isWeb(page) ? '🌐 Internet' : t('💻 My Computer', '💻 Komputer Saya')}</span>
       </div>
 
       {about && (
         <div className="dialog-backdrop">
-          <div className="dialog" role="dialog" aria-modal="true" aria-label="About Internet Explorer">
+          <div className="dialog" role="dialog" aria-modal="true" aria-label={t('About Internet Explorer', 'Tentang Internet Explorer')}>
             <div className="dialog-title">
-              <span>About Internet Explorer</span>
+              <span>{t('About Internet Explorer', 'Tentang Internet Explorer')}</span>
             </div>
             <div className="dialog-body ie-about">
               <IEIcon size={48} />
               <p>
-                <b>Internet Explorer 4.0 for wngstnr</b>
-                <br />A tiny browser built into this portfolio to show my projects live. Not affiliated with Microsoft.
+                <b>{t('Internet Explorer 4.0 for wngstnr', 'Internet Explorer 4.0 untuk wngstnr')}</b>
+                <br />
+                {t(
+                  'A tiny browser built into this portfolio to show my projects live. Not affiliated with Microsoft.',
+                  'Browser mungil yang tertanam di portofolio ini untuk menampilkan proyek saya secara langsung. Tidak berafiliasi dengan Microsoft.',
+                )}
               </p>
               <div className="dialog-actions">
                 <button className="btn" onClick={() => setAbout(false)} autoFocus>
@@ -263,11 +275,11 @@ function Favorites({ current, go, close }: { current: string; go: (page: string)
     </li>
   )
   return (
-    <nav className="ie-favorites" aria-label="Favorites">
+    <nav className="ie-favorites" aria-label={t('Favorites', 'Favorit')}>
       <div className="ie-favorites-head">
-        <span>Favorites</span>
+        <span>{t('Favorites', 'Favorit')}</span>
         <span className="controls">
-          <button type="button" className="ctl-close" aria-label="Close Favorites" onClick={close} />
+          <button type="button" className="ctl-close" aria-label={t('Close Favorites', 'Tutup Favorit')} onClick={close} />
         </span>
       </div>
       <ul>
@@ -288,7 +300,7 @@ function Favorites({ current, go, close }: { current: string; go: (page: string)
           ))}
         <li>
           <span className="ie-fav-folder">
-            <CategoryFolderIcon open size={16} /> Links
+            <CategoryFolderIcon open size={16} /> {t('Links', 'Tautan')}
           </span>
           <ul>{profile.links.map((l) => link(l.url, <>🔗 {l.label}</>, l.url))}</ul>
         </li>
@@ -310,20 +322,32 @@ function HomePage({ go }: { go: (page: string) => void }) {
 
   return (
     <div className="ie-home">
-      <h1>Welcome to wngstnr Home</h1>
+      <h1>{t('Welcome to wngstnr Home', 'Selamat Datang di wngstnr Home')}</h1>
       <div className="ie-marquee" aria-hidden>
         <span>
-          ★ {live} live projects from {eventCount} hackathons and competitions ★ Click any link to open it right here ★ Sign
-          my guestbook before you leave ★
+          {t(
+            `★ ${live} live projects from ${eventCount} hackathons and competitions ★ Click any link to open it right here ★ Sign my guestbook before you leave ★`,
+            `★ ${live} proyek live dari ${eventCount} hackathon dan kompetisi ★ Klik tautan mana saja untuk membukanya langsung di sini ★ Isi buku tamu saya sebelum pergi ★`,
+          )}
         </span>
       </div>
       <p>
-        Hi! This is a tiny web browser inside my portfolio. Every link below opens the real, live project in this window,
-        so you can click around without leaving.
+        {t(
+          'Hi! This is a tiny web browser inside my portfolio. Every link below opens the real, live project in this window, so you can click around without leaving.',
+          'Hai! Ini browser mungil di dalam portofolio saya. Setiap tautan di bawah membuka proyek asli yang sedang live di jendela ini, jadi kamu bisa menjelajah tanpa harus pergi.',
+        )}
       </p>
       <p className="ie-note">
-        💡 Wallets usually can't connect inside a frame. To try a dApp with your wallet, press <b>New Window</b> on the
-        toolbar.
+        {t(
+          <>
+            💡 Wallets usually can't connect inside a frame. To try a dApp with your wallet, press <b>New Window</b> on
+            the toolbar.
+          </>,
+          <>
+            💡 Wallet biasanya tidak bisa terhubung di dalam frame. Untuk mencoba dApp dengan wallet kamu, tekan{' '}
+            <b>Jendela Baru</b> di toolbar.
+          </>,
+        )}
       </p>
       {folders.map((f) => {
         const items = f.items.filter((p) => p.url)
@@ -341,7 +365,7 @@ function HomePage({ go }: { go: (page: string) => void }) {
                     {p.name}
                   </a>{' '}
                   <span className="ie-host">{hostOf(p.url!)}</span>
-                  {blocksFrames(p.url!) && <span className="ie-host"> (opens in a new window)</span>}
+                  {blocksFrames(p.url!) && <span className="ie-host"> {t('(opens in a new window)', '(terbuka di jendela baru)')}</span>}
                   <br />
                   <small>{p.summary.split('. ')[0].replace(/\.$/, '')}.</small>
                 </li>
@@ -352,8 +376,9 @@ function HomePage({ go }: { go: (page: string) => void }) {
       })}
       <hr />
       <p className="ie-foot">
-        Best viewed with Internet Explorer 4.0 at 800 × 600
-        {visitor !== null && ` · You are visitor #${String(visitor).padStart(6, '0')}`}
+        {t('Best viewed with Internet Explorer 4.0 at 800 × 600', 'Paling nyaman dilihat dengan Internet Explorer 4.0 pada 800 × 600')}
+        {visitor !== null &&
+          t(` · You are visitor #${String(visitor).padStart(6, '0')}`, ` · Kamu pengunjung #${String(visitor).padStart(6, '0')}`)}
       </p>
     </div>
   )
@@ -362,13 +387,21 @@ function HomePage({ go }: { go: (page: string) => void }) {
 function Blocked({ url }: { url: string }) {
   return (
     <div className="ie-error">
-      <h1>This page cannot be displayed inside a frame</h1>
+      <h1>{t('This page cannot be displayed inside a frame', 'Halaman ini tidak dapat ditampilkan di dalam frame')}</h1>
       <p>
-        <b>{hostOf(url)}</b> asks browsers not to show it inside another website, so it only opens in its own window.
+        {t(
+          <>
+            <b>{hostOf(url)}</b> asks browsers not to show it inside another website, so it only opens in its own window.
+          </>,
+          <>
+            <b>{hostOf(url)}</b> meminta browser untuk tidak menampilkannya di dalam situs lain, jadi hanya bisa dibuka di
+            jendelanya sendiri.
+          </>,
+        )}
       </p>
       <p>
         <button type="button" className="btn icon-btn" onClick={() => window.open(url, '_blank', 'noopener')}>
-          <BrowserIcon kind="newwindow" size={16} /> Open in New Window
+          <BrowserIcon kind="newwindow" size={16} /> {t('Open in New Window', 'Buka di Jendela Baru')}
         </button>
       </p>
       <hr />
@@ -380,13 +413,18 @@ function Blocked({ url }: { url: string }) {
 function NotFound({ text }: { text: string }) {
   return (
     <div className="ie-error">
-      <h1>The page cannot be displayed</h1>
+      <h1>{t('The page cannot be displayed', 'Halaman tidak dapat ditampilkan')}</h1>
       <p>
-        Internet Explorer cannot find <b>{text}</b>.
+        {t(<>Internet Explorer cannot find <b>{text}</b>.</>, <>Internet Explorer tidak dapat menemukan <b>{text}</b>.</>)}
       </p>
-      <p>Try a project name, like levra or tarkam, or a full address, like levra-mon.vercel.app.</p>
+      <p>
+        {t(
+          'Try a project name, like levra or tarkam, or a full address, like levra-mon.vercel.app.',
+          'Coba nama proyek, misalnya levra atau tarkam, atau alamat lengkap, misalnya levra-mon.vercel.app.',
+        )}
+      </p>
       <hr />
-      <p className="muted">Cannot find server or DNS Error · Internet Explorer</p>
+      <p className="muted">{t('Cannot find server or DNS Error · Internet Explorer', 'Server tidak ditemukan atau Kesalahan DNS · Internet Explorer')}</p>
     </div>
   )
 }

@@ -5,6 +5,7 @@ import { folderOf, folders, type Folder } from '../data/projectFolders.ts'
 import { when } from '../data/timeline.ts'
 import { CategoryFolderIcon, IEIcon, LinkIcon, type LinkKind } from '../components/icons.tsx'
 import { clearPendingProject, onProjectRequest, peekPendingProject, requestUrl } from '../projectLink.ts'
+import { localDate, t } from '../i18n.ts'
 import type { AppContext } from './registry.tsx'
 
 const winners = projects.filter((p) => p.awards)
@@ -15,13 +16,16 @@ const biggestWin = projects.find(
 // Reading order of the tree, used for Previous / Next
 const ordered = folders.flatMap((f) => f.items)
 
+const LIVE_SITE = t('Live site', 'Situs live')
+const SOURCE_CODE = t('Source code', 'Kode sumber')
+
 // Picks the icon for a link button from its label
 const linkKind = (label: string): LinkKind => {
-  if (label === 'Live site') return 'site'
-  if (label === 'Source code') return 'source'
-  if (label.startsWith('Demo video')) return 'video'
-  if (label.startsWith('Contract')) return 'contract'
-  if (/docs|report|deck/i.test(label)) return 'doc'
+  if (label === LIVE_SITE) return 'site'
+  if (label === SOURCE_CODE) return 'source'
+  if (/^(demo video|video demo)/i.test(label)) return 'video'
+  if (/^(contract|kontrak)/i.test(label)) return 'contract'
+  if (/docs|dokumen|report|laporan|deck/i.test(label)) return 'doc'
   return 'other'
 }
 
@@ -44,19 +48,28 @@ function Overview({ go }: { go: (v: View) => void }) {
 
   return (
     <div className="doc story">
-      <h1>Projects</h1>
-      <p className="subtitle">&amp; hackathon builds</p>
+      <h1>{t('Projects', 'Proyek')}</h1>
+      <p className="subtitle">{t('& hackathon builds', '& karya hackathon')}</p>
       <p>
-        This folder holds everything I have built so far: {projects.length} projects, most of them made in a few days
-        for one of {eventCount} hackathons and competitions. I sorted them by the problem they take on rather than by
-        date, so related ideas sit next to each other.
+        {t(
+          `This folder holds everything I have built so far: ${projects.length} projects, most of them made in a few days for one of ${eventCount} hackathons and competitions. I sorted them by the problem they take on rather than by date, so related ideas sit next to each other.`,
+          `Folder ini berisi semua yang pernah saya bangun sejauh ini: ${projects.length} proyek, kebanyakan dikerjakan dalam beberapa hari untuk salah satu dari ${eventCount} hackathon dan kompetisi. Saya mengurutkannya berdasarkan masalah yang diselesaikan, bukan tanggal, jadi ide yang berkaitan berada berdekatan.`,
+        )}
       </p>
       <p>
-        Open a folder from the tree on the left or from the list below. If you only have a minute, start with{' '}
-        {project(biggestWin)}, my biggest win so far, or {project(newest)}, the newest one.
+        {t(
+          <>
+            Open a folder from the tree on the left or from the list below. If you only have a minute, start with{' '}
+            {project(biggestWin)}, my biggest win so far, or {project(newest)}, the newest one.
+          </>,
+          <>
+            Buka folder dari pohon di sebelah kiri atau dari daftar di bawah. Kalau cuma punya semenit, mulai dari{' '}
+            {project(biggestWin)}, kemenangan terbesar saya sejauh ini, atau {project(newest)}, yang terbaru.
+          </>,
+        )}
       </p>
 
-      <h2>What's inside</h2>
+      <h2>{t("What's inside", 'Isinya apa saja')}</h2>
       <ul className="folder-list">
         {folders.map((f) => (
           <li key={f.name}>
@@ -71,7 +84,7 @@ function Overview({ go }: { go: (v: View) => void }) {
         ))}
       </ul>
 
-      <h2>Award winners</h2>
+      <h2>{t('Award winners', 'Pemenang penghargaan')}</h2>
       <ul className="winners">
         {winners.map((p) => (
           <li key={p.name}>
@@ -84,16 +97,18 @@ function Overview({ go }: { go: (v: View) => void }) {
         ))}
       </ul>
 
-      <h2>Inside a project page</h2>
+      <h2>{t('Inside a project page', 'Isi halaman proyek')}</h2>
       <p>
-        Every project opens like a short article. It starts with a fact sheet of the event, the awards and the stack,
-        then a screenshot of the live site. After that comes the story: the problem, how it works, and the part I built
-        myself, taken from my own commits. It ends with links to the live site, the code and, where there is one, a demo
-        video.
+        {t(
+          'Every project opens like a short article. It starts with a fact sheet of the event, the awards and the stack, then a screenshot of the live site. After that comes the story: the problem, how it works, and the part I built myself, taken from my own commits. It ends with links to the live site, the code and, where there is one, a demo video.',
+          'Setiap proyek terbuka seperti artikel singkat. Dimulai dengan lembar fakta tentang acara, penghargaan, dan stack, lalu tangkapan layar situs live. Setelah itu ceritanya: masalahnya, cara kerjanya, dan bagian yang saya bangun sendiri, diambil dari commit saya. Diakhiri dengan tautan ke situs live, kodenya, dan video demo jika ada.',
+        )}
       </p>
       <p>
-        Use the buttons at the bottom of a page to read through every project in order, like flipping through a
-        binder.
+        {t(
+          'Use the buttons at the bottom of a page to read through every project in order, like flipping through a binder.',
+          'Pakai tombol di bagian bawah halaman untuk membaca semua proyek secara berurutan, seperti membolak-balik binder.',
+        )}
       </p>
     </div>
   )
@@ -111,15 +126,18 @@ function FolderView({ folder, go }: { folder: Folder; go: (v: View) => void }) {
         <div>
           <h1>{folder.name}</h1>
           <p className="muted">
-            {n} {n === 1 ? 'project' : 'projects'} · {first.date === last.date ? first.date : `${first.date} to ${last.date}`}
+            {t(`${n} ${n === 1 ? 'project' : 'projects'}`, `${n} proyek`)} ·{' '}
+            {first.date === last.date
+              ? localDate(first.date)
+              : t(`${localDate(first.date)} to ${localDate(last.date)}`, `${localDate(first.date)} sampai ${localDate(last.date)}`)}
           </p>
         </div>
       </div>
-      {folder.story.map((t) => (
-        <p key={t}>{t}</p>
+      {folder.story.map((para) => (
+        <p key={para}>{para}</p>
       ))}
 
-      <h2>{n === 1 ? 'The project' : 'In the order I built them'}</h2>
+      <h2>{n === 1 ? t('The project', 'Proyeknya') : t('In the order I built them', 'Berdasarkan urutan pembuatan')}</h2>
       <ol className="project-list">
         {folder.items.map((p) => (
           <li key={p.name}>
@@ -131,7 +149,7 @@ function FolderView({ folder, go }: { folder: Folder; go: (v: View) => void }) {
                   {p.awards && <span className="award"> 🏆 {p.awards[0]}</span>}
                 </span>
                 <span className="muted">
-                  {p.date}
+                  {localDate(p.date)}
                   {p.event && ` · ${p.event}`}
                 </span>
                 <span className="project-list-angle">{folder.angles[p.name] ?? p.summary}</span>
@@ -142,7 +160,7 @@ function FolderView({ folder, go }: { folder: Folder; go: (v: View) => void }) {
       </ol>
 
       {folder.closing && <p>{folder.closing}</p>}
-      <p className="muted">Pick a project above to read its full story.</p>
+      <p className="muted">{t('Pick a project above to read its full story.', 'Pilih proyek di atas untuk membaca cerita lengkapnya.')}</p>
     </div>
   )
 }
@@ -153,19 +171,19 @@ function ProjectPage({ p, go, ctx }: { p: Project; go: (v: View) => void; ctx: A
   const prev = ordered[i - 1]
   const next = ordered[i + 1]
   const links = [
-    ...(p.url ? [{ label: 'Live site', url: p.url }] : []),
-    ...(p.repo ? [{ label: 'Source code', url: p.repo }] : []),
+    ...(p.url ? [{ label: LIVE_SITE, url: p.url }] : []),
+    ...(p.repo ? [{ label: SOURCE_CODE, url: p.repo }] : []),
     ...(d?.links ?? []),
   ]
 
   return (
     <article className="doc story">
       <div className="project-head">
-        <img src={p.logo} alt={`${p.name} logo`} width={56} height={56} />
+        <img src={p.logo} alt={t(`${p.name} logo`, `Logo ${p.name}`)} width={56} height={56} />
         <div>
           <h1>{p.name}</h1>
           <p className="muted">
-            {p.role} · {p.date}
+            {p.role} · {localDate(p.date)}
           </p>
         </div>
       </div>
@@ -174,13 +192,13 @@ function ProjectPage({ p, go, ctx }: { p: Project; go: (v: View) => void; ctx: A
         <tbody>
           {p.event && (
             <tr>
-              <th>Event</th>
+              <th>{t('Event', 'Acara')}</th>
               <td>{p.event}</td>
             </tr>
           )}
           {p.awards && (
             <tr>
-              <th>Awards</th>
+              <th>{t('Awards', 'Penghargaan')}</th>
               <td>
                 {p.awards.map((a) => (
                   <div key={a}>🏆 {a}</div>
@@ -189,7 +207,7 @@ function ProjectPage({ p, go, ctx }: { p: Project; go: (v: View) => void; ctx: A
             </tr>
           )}
           <tr>
-            <th>Built with</th>
+            <th>{t('Built with', 'Dibangun dengan')}</th>
             <td>{p.stack.join(', ')}</td>
           </tr>
         </tbody>
@@ -199,27 +217,27 @@ function ProjectPage({ p, go, ctx }: { p: Project; go: (v: View) => void; ctx: A
 
       {d?.screenshot && (
         <figure className="figure wide">
-          <img src={d.screenshot} alt={`The ${p.name} website`} width={1200} height={750} loading="lazy" />
+          <img src={d.screenshot} alt={t(`The ${p.name} website`, `Situs ${p.name}`)} width={1200} height={750} loading="lazy" />
           <figcaption>
-            <b>Figure 1:</b> The live site at {host(p.url!)}.
+            <b>{t('Figure 1:', 'Gambar 1:')}</b> {t('The live site at', 'Situs live di')} {host(p.url!)}.
           </figcaption>
         </figure>
       )}
 
       {d && (
         <>
-          <h2>The problem</h2>
-          {d.problem.map((t) => (
-            <p key={t}>{t}</p>
+          <h2>{t('The problem', 'Masalahnya')}</h2>
+          {d.problem.map((para) => (
+            <p key={para}>{para}</p>
           ))}
-          <h2>How it works</h2>
-          {d.howItWorks.map((t) => (
-            <p key={t}>{t}</p>
+          <h2>{t('How it works', 'Cara kerjanya')}</h2>
+          {d.howItWorks.map((para) => (
+            <p key={para}>{para}</p>
           ))}
-          <h2>My part</h2>
+          <h2>{t('My part', 'Bagian saya')}</h2>
           <ul className="did">
-            {d.whatIDid.map((t) => (
-              <li key={t}>{t}</li>
+            {d.whatIDid.map((item) => (
+              <li key={item}>{item}</li>
             ))}
           </ul>
         </>
@@ -227,7 +245,7 @@ function ProjectPage({ p, go, ctx }: { p: Project; go: (v: View) => void; ctx: A
 
       {links.length > 0 && (
         <>
-          <h2>Links</h2>
+          <h2>{t('Links', 'Tautan')}</h2>
           <p className="link-buttons">
             {p.url && (
               <button
@@ -239,7 +257,7 @@ function ProjectPage({ p, go, ctx }: { p: Project; go: (v: View) => void; ctx: A
                 }}
               >
                 <IEIcon size={16} />
-                Open in Internet Explorer
+                {t('Open in Internet Explorer', 'Buka di Internet Explorer')}
               </button>
             )}
             {links.map((l) => (
@@ -316,22 +334,22 @@ export default function Projects({ ctx }: { ctx: AppContext }) {
 
   const status =
     view.kind === 'root'
-      ? `${folders.length} folder(s), ${projects.length} project(s)`
+      ? t(`${folders.length} folder(s), ${projects.length} project(s)`, `${folders.length} folder, ${projects.length} proyek`)
       : view.kind === 'folder'
-        ? `${view.folder.items.length} object(s)`
+        ? t(`${view.folder.items.length} object(s)`, `${view.folder.items.length} objek`)
         : `${folderOf(view.project).name} \\ ${view.project.name}`
 
   return (
     <div className="explorer">
       <div className="split">
-        <nav className="tree" aria-label="Project folders">
+        <nav className="tree" aria-label={t('Project folders', 'Folder proyek')}>
           <button
             type="button"
             className={view.kind === 'root' ? 'node selected' : 'node'}
             onClick={() => go({ kind: 'root' })}
           >
             <CategoryFolderIcon open size={18} />
-            <span>Projects</span>
+            <span>{t('Projects', 'Proyek')}</span>
           </button>
           <ul>
             {folders.map((f) => {
@@ -343,7 +361,7 @@ export default function Projects({ ctx }: { ctx: AppContext }) {
                       type="button"
                       className="toggle"
                       aria-expanded={isOpen}
-                      aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${f.name}`}
+                      aria-label={`${isOpen ? t('Collapse', 'Ciutkan') : t('Expand', 'Bentangkan')} ${f.name}`}
                       onClick={() => toggle(f.name)}
                     >
                       {isOpen ? '−' : '+'}
@@ -368,7 +386,7 @@ export default function Projects({ ctx }: { ctx: AppContext }) {
                           >
                             <img src={p.logo} alt="" width={16} height={16} />
                             <span>{p.name}</span>
-                            {p.awards && <span aria-label="Award winner">🏆</span>}
+                            {p.awards && <span aria-label={t('Award winner', 'Pemenang penghargaan')}>🏆</span>}
                           </button>
                         </li>
                       ))}

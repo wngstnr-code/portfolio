@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { apps, type AppContext, type AppId } from './registry.tsx'
+import { t } from '../i18n.ts'
 import { useCompact } from '../useCompact.ts'
 
 // The Games folder: one place for every game, like Programs > Accessories > Games in Windows 95
@@ -11,7 +12,7 @@ export default function Games({ ctx }: { ctx: AppContext }) {
 
   return (
     <div className="games">
-      <ul className="games-icons" role="listbox" aria-label="Games">
+      <ul className="games-icons" role="listbox" aria-label={t('Games', 'Permainan')}>
         {games.map((g) => (
           <li key={g.id} role="none">
             <button
@@ -31,7 +32,7 @@ export default function Games({ ctx }: { ctx: AppContext }) {
           </li>
         ))}
       </ul>
-      <div className="statusbar">{current ? `${current.title} · double-click to play` : `${games.length} object(s)`}</div>
+      <div className="statusbar">{current ? t(`${current.title} · double-click to play`, `${current.title} · klik dua kali untuk bermain`) : t(`${games.length} object(s)`, `${games.length} objek`)}</div>
     </div>
   )
 }

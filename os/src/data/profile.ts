@@ -1,37 +1,73 @@
 // All portfolio content lives here. Edit this file to make the OS yours.
+// Prose is written twice with t(English, Indonesian); the language is fixed for the page load.
+import { t } from '../i18n.ts'
 
 export const profile = {
   name: 'Wangsit Nursyahada',
   role: 'Software Engineer',
   location: 'Indonesia',
-  tagline: 'Student by day, builder by night (and during hackathons, both).',
+  tagline: t('Student by day, builder by night (and during hackathons, both).', 'Mahasiswa di siang hari, builder di malam hari (dan saat hackathon, dua-duanya).'),
   // Shown under the "Welcome" heading in About Me
-  intro: [
+  intro: t(
+    [
     "I'm an Information Engineering student at Universitas Gadjah Mada in Yogyakarta, and I build full stack and Web3 products, most of them at hackathons.",
-  ],
+    ],
+    [
+      'Saya mahasiswa Teknologi Informasi di Universitas Gadjah Mada, Yogyakarta, dan saya membuat produk full stack dan Web3, kebanyakan di hackathon.',
+    ],
+  ),
   // The "About Me" story, in order
-  about: [
+  about: t(
+    [
     'I wrote my first lines of code in mid 2024, because I wanted to get into Information Engineering at Universitas Gadjah Mada. I got in, and I have been building things ever since.',
     'Campus life started fast. In my first semester I joined the event team of Open House DTETI UGM, the open house of my department, and a year later I came back to it as a sub coordinator.',
     'My first real competition was GEMASTIK XVIII in 2025, where I represented UGM in Software Development. I built the frontend of Laporin Aja!, a platform where citizens across Indonesia report public problems, track them, and upvote the reports that matter most.',
     'My first hackathon came after that: Monad Blitz Jogja Vol. 1, and it was fully offline. Six hours to build on site, then straight into pitching, with the winners announced the same day. Our team took 1st place with PassChick, a skill-based Web3 arcade game.',
     'That win is what pulled me into Web3 and into hackathons for good. We kept building PassChick and reached the Top 10 of Celo Proof of Ship, as the 1st ranked project from Indonesia. A few months later Tarkam, on-chain prize escrow for grassroots football tournaments, won Overall Winner and the WDK track at the Tether Developers Cup, and Snitch took 3rd place at ChainHack.',
     'Lately I keep coming back to one problem: tokenized stocks. They trade on-chain around the clock, but the real market closes every night and every weekend, and that gap is where people get hurt. Nokturn, Reckonz, Halyard and Levra each take on a different side of it, and along the way I moved closer to smart contracts, which is where I spend most of my time now.',
-  ],
-  howIWork: [
+    ],
+    [
+      'Saya menulis baris kode pertama saya pertengahan 2024, karena saya ingin masuk Teknologi Informasi di Universitas Gadjah Mada. Saya diterima, dan sejak itu saya terus membangun berbagai hal.',
+      'Kehidupan kampus langsung berjalan cepat. Di semester pertama saya bergabung dengan tim acara Open House DTETI UGM, open house departemen saya, dan setahun kemudian saya kembali sebagai sub koordinator.',
+      'Kompetisi sungguhan pertama saya adalah GEMASTIK XVIII tahun 2025, saat saya mewakili UGM di bidang Pengembangan Perangkat Lunak. Saya membuat frontend Laporin Aja!, platform tempat warga di seluruh Indonesia melaporkan masalah publik, memantaunya, dan memberi upvote pada laporan yang paling penting.',
+      'Hackathon pertama saya menyusul setelah itu: Monad Blitz Jogja Vol. 1, dan sepenuhnya offline. Enam jam untuk membangun di lokasi, lalu langsung pitching, dengan pemenang diumumkan di hari yang sama. Tim kami meraih juara 1 dengan PassChick, game arcade Web3 berbasis skill.',
+      'Kemenangan itulah yang menarik saya ke Web3 dan ke dunia hackathon untuk seterusnya. Kami terus mengembangkan PassChick dan masuk Top 10 Celo Proof of Ship, sebagai proyek peringkat 1 dari Indonesia. Beberapa bulan kemudian Tarkam, escrow hadiah on-chain untuk turnamen sepak bola akar rumput, menjadi Overall Winner dan pemenang track WDK di Tether Developers Cup, dan Snitch meraih juara 3 di ChainHack.',
+      'Belakangan saya terus kembali ke satu masalah: saham tokenisasi. Sahamnya diperdagangkan on-chain nonstop, tapi pasar aslinya tutup setiap malam dan setiap akhir pekan, dan celah itulah yang merugikan orang. Nokturn, Reckonz, Halyard, dan Levra masing-masing menangani sisi yang berbeda, dan sepanjang jalan saya makin dekat dengan smart contract, yang sekarang jadi tempat saya menghabiskan sebagian besar waktu.',
+    ],
+  ),
+  howIWork: t(
+    [
     'I learn best by shipping things: side projects, weekend experiments, and more hackathon builds than my sleep schedule would like.',
     'I work across the whole stack. On the frontend I care about interfaces that feel fast and a little bit fun, like this tiny OS. On the backend I like designing clean APIs and figuring out how data should flow. On-chain, I write smart contracts in Solidity and test them with Foundry, often against a fork of the real network.',
     'Hackathons taught me to go from idea to working demo in a couple of days, work with people I just met, and keep calm when the deploy breaks five minutes before judging.',
-  ],
-  hobbies: [
+    ],
+    [
+      'Saya belajar paling baik dengan merilis sesuatu: side project, eksperimen akhir pekan, dan lebih banyak proyek hackathon daripada yang diinginkan jam tidur saya.',
+      'Saya mengerjakan seluruh stack. Di frontend saya peduli pada antarmuka yang terasa cepat dan sedikit menyenangkan, seperti OS mungil ini. Di backend saya suka merancang API yang rapi dan memikirkan bagaimana data seharusnya mengalir. On-chain, saya menulis smart contract dengan Solidity dan mengujinya dengan Foundry, sering kali pada fork dari jaringan aslinya.',
+      'Hackathon mengajari saya membawa ide jadi demo yang jalan dalam beberapa hari, bekerja dengan orang yang baru saya kenal, dan tetap tenang saat deploy rusak lima menit sebelum penjurian.',
+    ],
+  ),
+  hobbies: t(
+    [
     'When I am not coding, you will usually find me doing sports: jogging, badminton, volleyball, whatever is on that day.',
     'Sport is also how I get unstuck. When a bug refuses to move, I go for a run or a game instead of staring at the screen, and I come back with a clearer head.',
-  ],
+    ],
+    [
+      'Kalau tidak sedang ngoding, biasanya saya sedang olahraga: jogging, bulu tangkis, voli, apa pun yang ada hari itu.',
+      'Olahraga juga cara saya keluar dari kebuntuan. Saat sebuah bug tidak mau beres, saya pergi lari atau main alih-alih menatap layar, dan kembali dengan kepala yang lebih jernih.',
+    ],
+  ),
   // "About This Site" in About Me
-  site: [
+  site: t(
+    [
     'This portfolio is a tiny Windows 95 style OS called wngstnr, running on a computer in a 3D room. It is always night in there, it is raining outside, and the rain gets quieter as the camera moves in to the screen.',
     'Every window is a small app: the MS-DOS Prompt knows commands about me, the Task Manager shows live stats from my GitHub, and there are Minesweeper, Snake and a guestbook for when you need a break. Take a look around the desk too. There is a trophy, a system design sketch, and a rubber duck that has heard about most of my bugs.',
-  ],
+    ],
+    [
+      'Portofolio ini adalah OS mungil bergaya Windows 95 bernama wngstnr, yang berjalan di sebuah komputer di ruangan 3D. Di sana selalu malam, di luar sedang hujan, dan suara hujannya makin pelan saat kamera mendekat ke layar.',
+      'Setiap jendela adalah aplikasi kecil: MS-DOS Prompt tahu perintah-perintah tentang saya, Task Manager menampilkan statistik langsung dari GitHub saya, dan ada Minesweeper, Snake, dan buku tamu kalau kamu butuh istirahat. Lihat-lihat juga meja kerjanya. Ada piala, sketsa system design, dan bebek karet yang sudah mendengar hampir semua bug saya.',
+    ],
+  ),
   // Photos in the About Me story. Each one shows right after the paragraph at index `after` in `about`,
   // and figures are numbered in reading order. A hackathon photo would go after 3 (Monad Blitz Jogja).
   storyPhotos: [
@@ -40,32 +76,40 @@ export const profile = {
       src: `${import.meta.env.BASE_URL}photo.jpg`,
       width: 800,
       height: 652,
-      alt: 'Wangsit seen through Photo Booth on a laptop screen',
-      caption: 'A real photo of me, as seen by my own laptop :)',
+      alt: t('Wangsit seen through Photo Booth on a laptop screen', 'Wangsit terlihat lewat Photo Booth di layar laptop'),
+      caption: t('A real photo of me, as seen by my own laptop :)', 'Foto asli saya, sebagaimana dilihat laptop saya sendiri :)'),
     },
   ],
   // Optional photo for "Outside of Code", e.g. `${import.meta.env.BASE_URL}photo-sport.jpg`
   hobbyPhoto: undefined as string | undefined,
   // Taken from the stacks used across github.com/wngstnr-code
   skills: [
-    { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Solidity', 'Rust', 'Python', 'Go'] },
+    { group: t('Languages', 'Bahasa'), items: ['TypeScript', 'JavaScript', 'Solidity', 'Rust', 'Python', 'Go'] },
     { group: 'Frontend', items: ['Next.js', 'React', 'Tailwind CSS', 'Three.js', 'GSAP'] },
     { group: 'Backend', items: ['Node.js', 'Express', 'Fastify', 'Socket.IO', 'Supabase', 'PostgreSQL', 'Drizzle', 'MongoDB'] },
     { group: 'Web3', items: ['viem', 'wagmi', 'Foundry', 'Reown AppKit'] },
   ],
   email: 'wangsitsada1234@gmail.com',
   // Pinned at the top of the Guestbook
-  guestbookWelcome:
+  guestbookWelcome: t(
     "Hi, I'm Wangsit! Thanks for stopping by. Leave a note, a link to your own work, or just say hi. I read every message and reply when I can.",
+    'Hai, saya Wangsit! Terima kasih sudah mampir. Tinggalkan pesan, link ke karyamu sendiri, atau sekadar sapa. Saya baca semua pesan dan membalas kalau sempat.',
+  ),
   // Shown in the Contact window, with a live clock in this time zone
   city: 'Yogyakarta, Indonesia',
   timeZone: 'Asia/Jakarta',
   timeZoneLabel: 'WIB, UTC+7',
   // What the Contact window says I am open to
-  contactIntro: [
+  contactIntro: t(
+    [
     "I'm open to internships, freelance projects and remote work. If you have one of those, or you just want to talk about an idea or build something together, I would love to hear from you.",
     'Email is the fastest way to reach me. Send a message below and it lands straight in my inbox, or copy my address and use whatever you like.',
-  ],
+    ],
+    [
+      'Saya terbuka untuk magang, proyek freelance, dan kerja remote. Kalau kamu punya salah satunya, atau sekadar ingin ngobrol soal ide atau membangun sesuatu bersama, saya senang sekali mendengarnya.',
+      'Email adalah cara tercepat untuk menghubungi saya. Kirim pesan di bawah dan langsung masuk ke inbox saya, atau salin alamat saya dan pakai cara apa pun yang kamu suka.',
+    ],
+  ),
   links: [
     { label: 'GitHub', url: 'https://github.com/wngstnr-code' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/wangsitnursyahada' },
@@ -101,9 +145,11 @@ export const projects: Project[] = [
     logo: logo('tarkam.png'),
     date: 'Jul 2026',
     event: 'Tether Developers Cup 2026',
-    awards: ['Overall Winner', 'WDK Track Winner'],
-    summary:
+    awards: [t('Overall Winner', 'Juara Umum'), t('WDK Track Winner', 'Pemenang Track WDK')],
+    summary: t(
       'On-chain prize escrow for grassroots football tournaments in Indonesia. Entry fees and prizes move in USDT through self-custodial Tether WDK wallets, and an escrow contract makes sure organizers can never run off with the prize pot. Anyone can verify the pot on a public page, no account needed.',
+      'Escrow hadiah on-chain untuk turnamen sepak bola akar rumput di Indonesia. Biaya pendaftaran dan hadiah berpindah dalam USDT lewat wallet Tether WDK yang self-custodial, dan contract escrow memastikan panitia tidak bisa kabur membawa uang hadiah. Siapa pun bisa memverifikasi total hadiah di halaman publik, tanpa perlu akun.',
+    ),
     stack: ['Next.js', 'Tether WDK', 'Solidity', 'ethers', 'Zustand'],
     url: 'https://tarkam.vercel.app',
     repo: gh('tarkam'),
@@ -115,9 +161,14 @@ export const projects: Project[] = [
     logo: logo('passchick.png'),
     date: 'Apr 2026',
     event: 'Monad Blitz Jogja · Celo Proof of Ship',
-    awards: ['1st Place, Monad Blitz Jogja', 'Top 10, Celo Proof of Ship (May), 1st ranked project from Indonesia'],
-    summary:
+    awards: [
+      t('1st Place, Monad Blitz Jogja', 'Juara 1, Monad Blitz Jogja'),
+      t('Top 10, Celo Proof of Ship (May), 1st ranked project from Indonesia', 'Top 10, Celo Proof of Ship (Mei), proyek peringkat 1 dari Indonesia'),
+    ],
+    summary: t(
       'A skill-based Web3 arcade game: log in with your wallet, play in real time, climb the leaderboard, and get rewards settled on-chain.',
+      'Game arcade Web3 berbasis skill: login dengan wallet, main secara real time, naik di leaderboard, dan hadiahnya diselesaikan on-chain.',
+    ),
     stack: ['Next.js', 'Three.js', 'Socket.IO', 'Express', 'Supabase', 'Solidity', 'wagmi'],
     url: 'https://passchick.xyz',
     repo: gh('PassChick'),
@@ -129,9 +180,11 @@ export const projects: Project[] = [
     logo: logo('snitch.svg'),
     date: 'Aug 2026',
     event: 'ChainHack 2026 by CCACC',
-    awards: ['3rd Place'],
-    summary:
+    awards: [t('3rd Place', 'Juara 3')],
+    summary: t(
       'Living compliance attestations for the EU deforestation regulation (EUDR). An AI agent checks exporter claims against satellite deforestation alerts, a human signs off, and the resulting attestation on Base revokes itself when new evidence contradicts it.',
+      'Atestasi kepatuhan yang hidup untuk regulasi deforestasi Uni Eropa (EUDR). Agen AI memeriksa klaim eksportir terhadap peringatan deforestasi satelit, manusia menyetujuinya, dan atestasi di Base yang dihasilkan akan mencabut dirinya sendiri begitu ada bukti baru yang bertentangan.',
+    ),
     stack: ['Next.js', 'Vercel AI SDK', 'EAS', 'Base', 'Drizzle', 'viem'],
     url: 'https://snitch-lyart.vercel.app',
     repo: gh('snitch'),
@@ -143,8 +196,10 @@ export const projects: Project[] = [
     logo: logo('levra.svg'),
     date: 'Oct 2026',
     event: 'Monad Metropolis (Onchain Finance & Trading track)',
-    summary:
+    summary: t(
       'A margin account for tokenized stocks on Monad: go long with leverage, short, or lend for interest from one account. Each trade opens in one transaction with a Morpho flash loan and a KyberSwap route, positions stay in the user\'s own Morpho account, and risk limits tighten before the US market closes so a weekend gap does not catch anyone off guard.',
+      'Margin account untuk saham tokenisasi di Monad: ambil posisi long dengan leverage, short, atau pinjamkan untuk mendapat bunga dari satu akun. Setiap trade dibuka dalam satu transaksi dengan flash loan Morpho dan rute KyberSwap, posisi tetap berada di akun Morpho milik pengguna sendiri, dan batas risiko diperketat sebelum pasar AS tutup agar gap akhir pekan tidak membuat siapa pun kaget.',
+    ),
     stack: ['Solidity', 'Foundry', 'Morpho', 'Next.js', 'Privy', 'wagmi', 'Hono'],
     url: 'https://levra-mon.vercel.app',
     repo: gh('levra'),
@@ -156,8 +211,10 @@ export const projects: Project[] = [
     logo: logo('halyard.svg'),
     date: 'Oct 2026',
     event: 'BNB Hack: Tokenized Stocks Edition',
-    summary:
+    summary: t(
       'Borrow more against tokenized stocks on BNB Chain, safely. Halyard de-risks bStock loans on Venus before the US market closes for the weekend or when health gets low, using a flash loan, a PancakeSwap sale and a repay in one atomic transaction, so a weekend gap costs a few dollars instead of a 10% liquidation.',
+      'Pinjam lebih banyak dengan jaminan saham tokenisasi di BNB Chain, dengan aman. Halyard menurunkan risiko pinjaman bStock di Venus sebelum pasar AS tutup untuk akhir pekan atau saat health factor menipis, memakai flash loan, penjualan lewat PancakeSwap, dan pelunasan dalam satu transaksi atomik, sehingga gap akhir pekan hanya memakan beberapa dolar, bukan likuidasi 10%.',
+    ),
     stack: ['Solidity', 'Foundry', 'Next.js', 'wagmi', 'viem', 'Chakra UI'],
     url: 'https://halyard-bnb.vercel.app',
     repo: gh('halyard'),
@@ -169,8 +226,10 @@ export const projects: Project[] = [
     logo: logo('nokturn.svg'),
     date: 'Sep 2026',
     event: 'Arbitrum Open House Singapore Buildathon',
-    summary:
+    summary: t(
       'Intent-based settlement for tokenized equities on Robinhood Chain. Orders clear in batch auctions at session boundaries, and every execution is published next to a venue baseline so users can see the price they actually got.',
+      'Settlement berbasis intent untuk ekuitas tokenisasi di Robinhood Chain. Order diselesaikan dalam batch auction di pergantian sesi, dan setiap eksekusi dipublikasikan di samping baseline venue sehingga pengguna bisa melihat harga yang benar-benar mereka dapat.',
+    ),
     stack: ['Next.js', 'Fastify', 'Solidity', 'Rust (Stylus)', 'wagmi', 'Three.js'],
     url: 'https://nokturn-cyan.vercel.app',
     repo: gh('nokturn'),
@@ -182,8 +241,10 @@ export const projects: Project[] = [
     logo: logo('dayzro.svg'),
     date: 'Sep 2026',
     event: 'Arc Microgrants',
-    summary:
+    summary: t(
       'Get paid on day zero. Buyer-accepted invoices become transferable on-chain receivables on Arc, so businesses can sell them instead of waiting weeks for payment.',
+      'Dibayar di hari pertama. Invoice yang sudah diterima pembeli menjadi piutang on-chain yang bisa dipindahtangankan di Arc, sehingga bisnis bisa menjualnya alih-alih menunggu berminggu-minggu untuk dibayar.',
+    ),
     stack: ['Next.js', 'Solidity', 'Foundry', 'wagmi', 'GSAP', 'Three.js'],
     url: 'https://dayzro.vercel.app',
     repo: gh('dayzro'),
@@ -195,8 +256,10 @@ export const projects: Project[] = [
     logo: logo('reckonz.svg'),
     date: 'Aug 2026',
     event: 'X Layer AI Season Hackathon (AI-RWA track)',
-    summary:
+    summary: t(
       'Non-custodial execution and risk tooling for tokenized equities on X Layer: a fair-value oracle that withholds a price rather than guessing, capacity-aware execution planning, and fills bounded on-chain by Permit2 and a policy guard.',
+      'Tooling eksekusi dan risiko non-custodial untuk ekuitas tokenisasi di X Layer: oracle fair-value yang menahan harga daripada menebak, perencanaan eksekusi yang sadar kapasitas, dan fill yang dibatasi on-chain oleh Permit2 dan policy guard.',
+    ),
     stack: ['Next.js', 'Solidity', 'Foundry', 'viem', 'Uniswap v3', 'Gemini API'],
     url: 'https://reckonz.xyz',
     repo: gh('reckonz'),
@@ -208,8 +271,10 @@ export const projects: Project[] = [
     logo: logo('corolary.svg'),
     date: 'Aug 2026',
     event: 'BUIDL CTC 2026 Fall',
-    summary:
+    summary: t(
       'Portable on-chain credit history. Corolary proves real Aave repayments on Ethereum mainnet through the Attestcoin Protocol, turns them into a credit score on Creditcoin, and lets borrowers with a proven track record lock less collateral (150% down to 110%).',
+      'Riwayat kredit on-chain yang portabel. Corolary membuktikan pelunasan Aave yang nyata di Ethereum mainnet lewat Attestcoin Protocol, mengubahnya menjadi skor kredit di Creditcoin, dan membuat peminjam dengan rekam jejak terbukti mengunci lebih sedikit jaminan (150% turun ke 110%).',
+    ),
     stack: ['Next.js', 'Solidity', 'Foundry', 'Hono', 'PostgreSQL', 'wagmi', 'GSAP'],
     url: 'https://corolary.vercel.app',
     repo: 'https://github.com/Nabil-Aufa/Corolary',
@@ -221,8 +286,10 @@ export const projects: Project[] = [
     logo: logo('cachet.svg'),
     date: 'Jul 2026',
     event: 'OKX.AI Genesis Hackathon',
-    summary:
+    summary: t(
       'Collateralized "first-seen" certificates for digital work. Creators mint a certificate backed by real collateral; if the work turns out to be a copy, the current holder gets paid. AI agents use it through a pay-per-call x402 API, live on X Layer mainnet.',
+      "Sertifikat \"first-seen\" berjaminan untuk karya digital. Kreator mencetak sertifikat yang didukung jaminan nyata; kalau karyanya ternyata tiruan, pemegang saat ini yang dibayar. Agen AI memakainya lewat API x402 bayar-per-panggilan, live di X Layer mainnet.",
+    ),
     stack: ['Solidity', 'Fastify', 'x402', 'MCP', 'viem', 'Python'],
     url: 'https://cachetprotocol.vercel.app',
     repo: gh('cachet'),
@@ -234,8 +301,10 @@ export const projects: Project[] = [
     logo: logo('sealedfi.svg'),
     date: 'Jul 2026',
     event: 'Flare Summer Signal',
-    summary:
+    summary: t(
       'Proof of Alpha: on-chain asset management on Flare. Trading strategies stay sealed inside a trusted execution environment, NAV comes from the FTSO oracle, and risk guardrails are enforced on-chain.',
+      'Proof of Alpha: manajemen aset on-chain di Flare. Strategi trading tetap tersegel di dalam trusted execution environment, NAV berasal dari oracle FTSO, dan batasan risiko ditegakkan on-chain.',
+    ),
     stack: ['Solidity', 'Go', 'Next.js', 'wagmi', 'Flare TEE'],
     url: 'https://sealedfi.xyz',
     repo: gh('SealedFi'),
@@ -247,8 +316,10 @@ export const projects: Project[] = [
     logo: logo('tanur.svg'),
     date: 'Jul 2026',
     event: 'APAC Stellar Hackathon 2026',
-    summary:
+    summary: t(
       "Tokenized Indonesian nickel revenue on Stellar. Investors buy a fractional, yield-bearing claim on real nickel production and earn USDC, with an AI oracle that rejects bad data before it reaches the chain.",
+      'Pendapatan nikel Indonesia yang ditokenisasi di Stellar. Investor membeli klaim pecahan yang menghasilkan yield atas produksi nikel nyata dan mendapat USDC, dengan oracle AI yang menolak data buruk sebelum sampai ke chain.',
+    ),
     stack: ['Rust (Soroban)', 'Stellar', 'TypeScript', 'Python'],
     url: 'https://tanur.app',
     repo: gh('Tanur'),
@@ -259,8 +330,10 @@ export const projects: Project[] = [
     role: 'Machine Learning Engineer',
     logo: logo('traffic-knn.svg'),
     date: 'Mar 2026',
-    summary:
+    summary: t(
       'Predicting hourly traffic on Interstate 94 (Minneapolis-St Paul) with a Weighted K-Nearest Neighbors regressor implemented from scratch. Covers data cleaning, exploratory analysis of time and weather effects, and model tuning on 48k rows of real traffic data.',
+      'Memprediksi lalu lintas per jam di Interstate 94 (Minneapolis-St Paul) dengan regressor Weighted K-Nearest Neighbors yang diimplementasikan dari nol. Mencakup pembersihan data, analisis eksploratori pengaruh waktu dan cuaca, dan tuning model pada 48 ribu baris data lalu lintas nyata.',
+    ),
     stack: ['Python', 'Jupyter', 'NumPy', 'pandas', 'Matplotlib', 'Seaborn'],
     repo: gh('Traffic_Volume_Prediction_WeightedKNN'),
   },
@@ -271,8 +344,10 @@ export const projects: Project[] = [
     logo: logo('laporinaja.png'),
     date: 'Aug 2025',
     event: 'GEMASTIK XVIII 2025 (Software Development)',
-    summary:
+    summary: t(
       'A public complaint platform for citizens across Indonesia. People can report problems like broken street lights, polluted rivers or crime through the website or WhatsApp, track the status of each report, and upvote reports from others so the most urgent issues rise to the top.',
+      'Platform pengaduan publik untuk warga di seluruh Indonesia. Orang bisa melaporkan masalah seperti lampu jalan rusak, sungai tercemar, atau kejahatan lewat website atau WhatsApp, memantau status tiap laporan, dan memberi upvote pada laporan orang lain agar isu paling mendesak naik ke atas.',
+    ),
     stack: ['React', 'Vite', 'React Router', 'Tailwind CSS'],
     url: 'https://laporinaja-woad.vercel.app',
     repo: 'https://github.com/AncungAulia/laporinaja',
@@ -297,30 +372,47 @@ export const experience: Job[] = []
 export const organizations: Job[] = [
   {
     company: 'Open House DTETI UGM 2025 (KMTETI FT UGM)',
-    title: 'Sub Coordinator of Event',
+    title: t('Sub Coordinator of Event', 'Sub Koordinator Acara'),
     period: 'Oct – Nov 2025',
-    about:
+    about: t(
       'Open House DTETI is the open house of my department at UGM, run by its student association KMTETI. A year after my first one, I came back to lead part of the event division.',
-    points: [
-      'Coordinated event division members through planning, preparation and the day itself.',
-      'Helped run the program for more than 100 visitors.',
-    ],
+      'Open House DTETI adalah open house departemen saya di UGM, yang diselenggarakan oleh himpunan mahasiswanya, KMTETI. Setahun setelah yang pertama, saya kembali untuk memimpin sebagian divisi acara.',
+    ),
+    points: t(
+      [
+        'Coordinated event division members through planning, preparation and the day itself.',
+        'Helped run the program for more than 100 visitors.',
+      ],
+      [
+        'Mengoordinasi anggota divisi acara dari perencanaan, persiapan, hingga hari pelaksanaan.',
+        'Membantu menjalankan program untuk lebih dari 100 pengunjung.',
+      ],
+    ),
   },
   {
     company: 'Open House DTETI UGM 2024 (KMTETI FT UGM)',
-    title: 'Staff of Event',
+    title: t('Staff of Event', 'Staf Acara'),
     period: 'Sep – Nov 2024',
-    about: 'My first committee, joined in my first semester, as a member of the event division.',
-    points: ['Helped plan the program, prepare the rundown and run the event on the day.'],
+    about: t(
+      'My first committee, joined in my first semester, as a member of the event division.',
+      'Kepanitiaan pertama saya, diikuti di semester pertama, sebagai anggota divisi acara.',
+    ),
+    points: t(
+      ['Helped plan the program, prepare the rundown and run the event on the day.'],
+      ['Membantu merencanakan program, menyiapkan rundown, dan menjalankan acara di hari pelaksanaan.'],
+    ),
   },
 ]
 
 export const education = {
   school: 'Universitas Gadjah Mada (UGM)',
-  degree: 'Bachelor of Engineering in Information Engineering',
-  period: '2024 – 2028 (expected)',
+  degree: t('Bachelor of Engineering in Information Engineering', 'Sarjana Teknik (S.T.) Teknologi Informasi'),
+  period: t('2024 – 2028 (expected)', '2024 – 2028 (perkiraan)'),
   location: 'Yogyakarta, Indonesia',
-  about: 'Department of Electrical and Information Engineering (DTETI), Faculty of Engineering.',
+  about: t(
+    'Department of Electrical and Information Engineering (DTETI), Faculty of Engineering.',
+    'Departemen Teknik Elektro dan Teknologi Informasi (DTETI), Fakultas Teknik.',
+  ),
 }
 
 export type Achievement = {
@@ -336,15 +428,15 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
-    title: 'Overall Winner & WDK Track Winner',
+    title: t('Overall Winner & WDK Track Winner', 'Juara Umum & Pemenang Track WDK'),
     event: 'Tether Developers Cup 2026',
     date: 'Jul 2026',
     project: 'Tarkam',
-    prize: '$6,000 ($5,000 overall + $1,000 track)',
+    prize: t('$6,000 ($5,000 overall + $1,000 track)', '$6.000 ($5.000 juara umum + $1.000 track)'),
     prizeUsd: 6000,
   },
   {
-    title: '1st Place',
+    title: t('1st Place', 'Juara 1'),
     event: 'Monad Blitz Jogja',
     date: 'Apr 2026',
     project: 'PassChick',
@@ -352,7 +444,7 @@ export const achievements: Achievement[] = [
     prizeUsd: 600,
   },
   {
-    title: '3rd Place',
+    title: t('3rd Place', 'Juara 3'),
     event: 'ChainHack 2026 by CCACC',
     date: 'Aug 2026',
     project: 'Snitch',
@@ -364,12 +456,12 @@ export const achievements: Achievement[] = [
     event: 'Celo Proof of Ship (May)',
     date: 'May 2026',
     project: 'PassChick',
-    note: '1st ranked project from Indonesia',
+    note: t('1st ranked project from Indonesia', 'Proyek peringkat 1 dari Indonesia'),
     prize: '$250',
     prizeUsd: 250,
   },
   {
-    title: 'UGM Representative',
+    title: t('UGM Representative', 'Perwakilan UGM'),
     event: 'GEMASTIK XVIII 2025 (Software Development)',
     date: 'Aug 2025',
     project: 'Laporin Aja!',

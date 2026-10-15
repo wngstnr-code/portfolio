@@ -13,9 +13,11 @@ import {
   type Entry,
 } from '../guestbook.ts'
 import { profile } from '../data/profile.ts'
+import { t } from '../i18n.ts'
 
 const OWNER = 'Wangsit'
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+const messages = (n: number) => t(plural(n, 'message'), `${n} pesan`)
 
 export default function Guestbook() {
   const [entries, setEntries] = useState<Entry[] | null>(null)
@@ -70,18 +72,20 @@ export default function Guestbook() {
         <div>
           <h1>Guestbook</h1>
           <p>
-            Every personal homepage in the 90s had a guestbook, so this one does too. Leave a note, a link to your own
-            work, or just say hi.
+            {t(
+              'Every personal homepage in the 90s had a guestbook, so this one does too. Leave a note, a link to your own work, or just say hi.',
+              'Setiap homepage pribadi di tahun 90-an punya buku tamu, jadi situs ini juga. Tinggalkan catatan, tautan ke karyamu, atau sekadar menyapa.',
+            )}
           </p>
           {totals && (
             <p className="muted">
-              {plural(totals.total, 'message')} · from {plural(totals.countries, 'country', 'countries')}
+              {messages(totals.total)} · {t(`from ${plural(totals.countries, 'country', 'countries')}`, `dari ${totals.countries} negara`)}
             </p>
           )}
         </div>
         {visitor !== null && (
           <div className="gb-counter">
-            <span>You are visitor</span>
+            <span>{t('You are visitor', 'Kamu pengunjung')}</span>
             <span className="lcd">#{String(visitor).padStart(6, '0')}</span>
           </div>
         )}
@@ -89,10 +93,10 @@ export default function Guestbook() {
 
       <div className="gb-toolbar">
         <button type="button" className="btn" onClick={() => setSigning(true)}>
-          ✍️ Sign the guestbook
+          ✍️ {t('Sign the guestbook', 'Isi buku tamu')}
         </button>
         <button type="button" className="btn" onClick={refresh}>
-          🔄 Refresh
+          🔄 {t('Refresh', 'Segarkan')}
         </button>
         {notice && <span className="gb-status ok">{notice}</span>}
       </div>
@@ -104,15 +108,15 @@ export default function Guestbook() {
           </div>
           <div className="gb-body">
             <header>
-              <b>{OWNER}</b> <span className="muted">· pinned</span>
+              <b>{OWNER}</b> <span className="muted">· {t('pinned', 'disematkan')}</span>
             </header>
             <p>{profile.guestbookWelcome}</p>
           </div>
         </article>
 
-        {!entries && !loadError && <p className="gb-empty">Loading messages…</p>}
-        {loadError && <p className="gb-empty">Could not load the guestbook: {loadError}</p>}
-        {entries?.length === 0 && <p className="gb-empty">No messages yet. Be the first to sign! ✍️</p>}
+        {!entries && !loadError && <p className="gb-empty">{t('Loading messages…', 'Memuat pesan…')}</p>}
+        {loadError && <p className="gb-empty">{t('Could not load the guestbook:', 'Gagal memuat buku tamu:')} {loadError}</p>}
+        {entries?.length === 0 && <p className="gb-empty">{t('No messages yet. Be the first to sign! ✍️', 'Belum ada pesan. Jadilah yang pertama! ✍️')}</p>}
         {entries?.map((e) => (
           <EntryCard
             key={e.id}
@@ -128,23 +132,23 @@ export default function Guestbook() {
         {nextBefore && (
           <p className="gb-more">
             <button type="button" className="btn" disabled={loadingMore} onClick={loadMore}>
-              {loadingMore ? 'Loading…' : 'Load older messages'}
+              {loadingMore ? t('Loading…', 'Memuat…') : t('Load older messages', 'Muat pesan lama')}
             </button>
           </p>
         )}
       </div>
 
       <div className="statusbar">
-        {entries && totals ? `Showing ${entries.length} of ${plural(totals.total, 'message')}` : 'Loading…'}
+        {entries && totals ? t(`Showing ${entries.length} of ${plural(totals.total, 'message')}`, `Menampilkan ${entries.length} dari ${totals.total} pesan`) : t('Loading…', 'Memuat…')}
       </div>
 
       {signing && (
         <div className="dialog-backdrop" onKeyDown={(e) => e.key === 'Escape' && setSigning(false)}>
           <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="gb-sign-title">
             <div className="dialog-title">
-              <span id="gb-sign-title">Sign the Guestbook</span>
+              <span id="gb-sign-title">{t('Sign the Guestbook', 'Isi Buku Tamu')}</span>
               <span className="controls">
-                <button type="button" className="ctl-close" aria-label="Close" onClick={() => setSigning(false)} />
+                <button type="button" className="ctl-close" aria-label={t('Close', 'Tutup')} onClick={() => setSigning(false)} />
               </span>
             </div>
             <SignForm
@@ -153,7 +157,7 @@ export default function Guestbook() {
                 setEntries((es) => [entry, ...(es ?? [])])
                 setTotals((t) => t && { ...t, total: t.total + 1 })
                 setSigning(false)
-                setNotice('Thanks for signing! 🎉')
+                setNotice(t('Thanks for signing! 🎉', 'Terima kasih sudah mengisi! 🎉'))
               }}
             />
           </div>
@@ -191,12 +195,12 @@ function SignForm({ onSigned, onCancel }: { onSigned: (e: Entry) => void; onCanc
     <form className="gb-form dialog-body" onSubmit={submit}>
       <div className="gb-row">
         <label>
-          Name
+          {t('Name', 'Nama')}
           <input value={name} maxLength={LIMITS.name} onChange={(e) => setName(e.target.value)} required autoFocus />
         </label>
         <label>
           <span>
-            Link <span className="muted">(optional)</span>
+            Link <span className="muted">({t('optional', 'opsional')})</span>
           </span>
           <input
             value={link}
@@ -209,7 +213,7 @@ function SignForm({ onSigned, onCancel }: { onSigned: (e: Entry) => void; onCanc
       </div>
       <label>
         <span>
-          Message{' '}
+          {t('Message', 'Pesan')}{' '}
           <span className="muted gb-count">
             ({message.length}/{LIMITS.message})
           </span>
@@ -227,8 +231,8 @@ function SignForm({ onSigned, onCancel }: { onSigned: (e: Entry) => void; onCanc
         name="website"
       />
       <div>
-        <span className="gb-label">Pick a sticker</span>
-        <div className="gb-stickers" role="radiogroup" aria-label="Sticker">
+        <span className="gb-label">{t('Pick a sticker', 'Pilih stiker')}</span>
+        <div className="gb-stickers" role="radiogroup" aria-label={t('Sticker', 'Stiker')}>
           {STICKERS.map((s) => (
             <button
               key={s}
@@ -246,10 +250,10 @@ function SignForm({ onSigned, onCancel }: { onSigned: (e: Entry) => void; onCanc
       {error && <p className="gb-status error">{error}</p>}
       <div className="dialog-actions">
         <button className="btn" type="submit" disabled={sending}>
-          {sending ? 'Signing…' : 'Sign'}
+          {sending ? t('Signing…', 'Mengirim…') : t('Sign', 'Kirim')}
         </button>
         <button className="btn" type="button" onClick={onCancel}>
-          Cancel
+          {t('Cancel', 'Batal')}
         </button>
       </div>
     </form>
@@ -301,7 +305,7 @@ function EntryCard({
         {entry.reply && !replying && (
           <div className="gb-reply">
             <header>
-              <b>↳ {OWNER} replied</b>
+              <b>↳ {OWNER} {t('replied', 'membalas')}</b>
               <span className="muted"> · {timeAgo(entry.reply.createdAt)}</span>
             </header>
             <p>{entry.reply.message}</p>
@@ -320,17 +324,17 @@ function EntryCard({
                 })
               }
             >
-              Save reply
+              {t('Save reply', 'Simpan balasan')}
             </button>
             <button className="btn" onClick={() => setReplying(false)}>
-              Cancel
+              {t('Cancel', 'Batal')}
             </button>
           </div>
         )}
         {isAdmin && !replying && (
           <div className="gb-admin">
             <button className="btn" onClick={() => setReplying(true)}>
-              {entry.reply ? 'Edit reply' : 'Reply'}
+              {entry.reply ? t('Edit reply', 'Ubah balasan') : t('Reply', 'Balas')}
             </button>
             <button
               className="btn"
@@ -341,7 +345,7 @@ function EntryCard({
                 })
               }
             >
-              Delete
+              {t('Delete', 'Hapus')}
             </button>
           </div>
         )}

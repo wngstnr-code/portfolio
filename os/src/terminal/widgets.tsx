@@ -4,6 +4,7 @@ import { eventCount, profile, projects } from '../data/profile.ts'
 import { folders } from '../data/projectFolders.ts'
 import { skillUsage } from '../data/skillUsage.ts'
 import { totalPrize, wins } from '../data/timeline.ts'
+import { locale, t } from '../i18n.ts'
 import { visitorNumber } from '../guestbook.ts'
 import { DOS_COLORS } from './fs.ts'
 
@@ -33,15 +34,15 @@ export function SysInfo() {
   ].join('\n')
   const info: [string, string][] = [
     ['OS', 'wngstnr 4.00.2026'],
-    ['Host', 'Universitas Gadjah Mada'],
-    ['Uptime', 'coding since mid 2024'],
+    [t('Host', 'Inang'), 'Universitas Gadjah Mada'],
+    [t('Uptime', 'Aktif'), t('coding since mid 2024', 'ngoding sejak pertengahan 2024')],
     ['Shell', 'COMMAND.COM'],
-    ['Projects', `${projects.length} in ${folders.length} folders`],
-    ['Hackathons', `${eventCount} events, ${wins} awards`],
-    ['Prizes', `$${totalPrize.toLocaleString('en-US')}`],
-    ['Top skills', top.join(', ')],
-    ['Location', `${profile.city} (${profile.timeZoneLabel})`],
-    ['Visitor', visitor === null ? '...' : `#${String(visitor).padStart(6, '0')}`],
+    [t('Projects', 'Proyek'), t(`${projects.length} in ${folders.length} folders`, `${projects.length} dalam ${folders.length} folder`)],
+    [t('Hackathons', 'Hackathon'), t(`${eventCount} events, ${wins} awards`, `${eventCount} acara, ${wins} penghargaan`)],
+    [t('Prizes', 'Hadiah'), `$${totalPrize.toLocaleString(locale)}`],
+    [t('Top skills', 'Keahlian utama'), top.join(', ')],
+    [t('Location', 'Lokasi'), `${profile.city} (${profile.timeZoneLabel})`],
+    [t('Visitor', 'Pengunjung'), visitor === null ? '...' : `#${String(visitor).padStart(6, '0')}`],
   ]
   return (
     <span className="sysinfo">

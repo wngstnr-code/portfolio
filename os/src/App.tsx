@@ -6,6 +6,7 @@ import { appById, desktopApps, type AppId } from './apps/registry.tsx'
 import { useCompact } from './useCompact.ts'
 import { visitorNumber } from './guestbook.ts'
 import { notifyParent } from './bridge.ts'
+import { lang, saveLang, type Lang } from './i18n.ts'
 import { Bios, BIOS_MS, PoweredOff, ShutDownDialog, ShuttingDown, type ShutDownChoice } from './components/Power.tsx'
 
 type OpenWindow = { id: AppId; x: number; y: number; z: number; minimized: boolean; maximized: boolean }
@@ -40,10 +41,17 @@ export default function App() {
   const [dialogOpen, setDialogOpen] = useState(false)
   // What to do once the "Please wait…" screen is done
   const afterClosing = useRef<ShutDownChoice>('shutdown')
+  // Set when a language change should reload the OS instead of rebooting it
+  const relaunch = useRef(false)
   const compact = useCompact()
 
   // Each timed phase moves on to the next one
   useEffect(() => {
+    // A language switch restarts by reloading, so every module picks up the new strings
+    if (phase === 'closing' && relaunch.current) {
+      const t = setTimeout(() => window.location.reload(), CLOSING_MS)
+      return () => clearTimeout(t)
+    }
     const next: Partial<Record<Phase, [Phase, number]>> = {
       bios: ['booting', BIOS_MS],
       booting: ['desktop', BOOT_MS],
@@ -100,6 +108,13 @@ export default function App() {
     setSelectedIcon(null)
     setPhase('closing')
     notifyParent(choice === 'shutdown' ? 'shutdown' : 'restart')
+  }
+
+  const switchLanguage = (l: Lang) => {
+    if (l === lang) return
+    saveLang(l)
+    relaunch.current = true
+    shutDown('restart')
   }
 
   const powerOn = () => {
@@ -181,9 +196,9 @@ export default function App() {
       <Taskbar
         open={windows}
         focusedId={focusedId}
-        onLaunch={launch}
         onTaskClick={onTaskClick}
         onShutDown={() => setDialogOpen(true)}
+        onLanguage={switchLanguage}
       />
 
       {dialogOpen && <ShutDownDialog onConfirm={shutDown} onCancel={() => setDialogOpen(false)} />}

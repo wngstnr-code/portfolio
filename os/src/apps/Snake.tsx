@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
+import { t } from '../i18n.ts'
 
 const SIZE = 18 // cells per side
 const START_SPEED = 220 // ms per step
@@ -81,7 +82,7 @@ export default function Snake() {
 
   useEffect(() => {
     if (state !== 'playing') return
-    const t = window.setInterval(() => {
+    const timer = window.setInterval(() => {
       setGame((g) => {
         const dir = queue.current.shift() ?? g.dir
         const next = step(g, dir)
@@ -90,7 +91,7 @@ export default function Snake() {
         return g
       })
     }, speed)
-    return () => window.clearInterval(t)
+    return () => window.clearInterval(timer)
   }, [state, speed])
 
   useEffect(() => {
@@ -136,16 +137,16 @@ export default function Snake() {
 
   // Swipe on touch screens
   const onTouchStart = (e: TouchEvent) => {
-    const t = e.touches[0]
-    touchStart.current = { x: t.clientX, y: t.clientY }
+    const touch = e.touches[0]
+    touchStart.current = { x: touch.clientX, y: touch.clientY }
   }
   const onTouchEnd = (e: TouchEvent) => {
     const from = touchStart.current
     touchStart.current = null
     if (!from) return
-    const t = e.changedTouches[0]
-    const dx = t.clientX - from.x
-    const dy = t.clientY - from.y
+    const touch = e.changedTouches[0]
+    const dx = touch.clientX - from.x
+    const dy = touch.clientY - from.y
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return togglePause()
     turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up')
   }
@@ -154,13 +155,13 @@ export default function Snake() {
     <div className="snake">
       <div className="mines-frame raised">
         <div className="mines-head sunken">
-          <span className="lcd" aria-label="Score">
+          <span className="lcd" aria-label={t('Score', 'Skor')}>
             {pad3(game.score)}
           </span>
-          <button className="face raised" onClick={start} aria-label="New game">
+          <button className="face raised" onClick={start} aria-label={t('New game', 'Permainan baru')}>
             {state === 'over' ? '😵' : state === 'paused' ? '😴' : '🐍'}
           </button>
-          <span className="lcd" aria-label="Best score" title="Your best">
+          <span className="lcd" aria-label={t('Best score', 'Skor terbaik')} title={t('Your best', 'Terbaikmu')}>
             {pad3(best)}
           </span>
         </div>
@@ -175,7 +176,7 @@ export default function Snake() {
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
           style={{ gridTemplateColumns: `repeat(${SIZE}, 1fr)` }}
-          aria-label="Snake board. Use the arrow keys or WASD to move, space to pause."
+          aria-label={t('Snake board. Use the arrow keys or WASD to move, space to pause.', 'Papan Snake. Gunakan tombol panah atau WASD untuk bergerak, spasi untuk jeda.')}
         >
           {game.snake.map((s, i) => (
             <span
@@ -191,42 +192,42 @@ export default function Snake() {
               {state === 'ready' && (
                 <>
                   <b>SNAKE.EXE</b>
-                  <span>Eat the bugs before they ship.</span>
-                  <span className="muted">Arrows / WASD to move · Space to pause</span>
+                  <span>{t('Eat the bugs before they ship.', 'Makan bug sebelum dirilis.')}</span>
+                  <span className="muted">{t('Arrows / WASD to move · Space to pause', 'Panah / WASD untuk bergerak · Spasi untuk jeda')}</span>
                 </>
               )}
-              {state === 'paused' && <b>PAUSED</b>}
+              {state === 'paused' && <b>{t('PAUSED', 'JEDA')}</b>}
               {state === 'over' && (
                 <>
-                  <b>GAME OVER</b>
+                  <b>{t('GAME OVER', 'PERMAINAN SELESAI')}</b>
                   <span>
-                    {game.score} bug{game.score === 1 ? '' : 's'} squashed
-                    {game.score > 0 && game.score >= best ? ' · new best! 🏆' : ''}
+                    {t(`${game.score} bug${game.score === 1 ? '' : 's'} squashed`, `${game.score} bug terlindas`)}
+                    {game.score > 0 && game.score >= best ? t(' · new best! 🏆', ' · rekor baru! 🏆') : ''}
                   </span>
                 </>
               )}
               <button className="btn" onClick={state === 'paused' ? togglePause : start}>
-                {state === 'paused' ? 'Resume' : state === 'over' ? 'Play again' : 'Start'}
+                {state === 'paused' ? t('Resume', 'Lanjut') : state === 'over' ? t('Play again', 'Main lagi') : t('Start', 'Mulai')}
               </button>
             </div>
           )}
         </div>
       </div>
 
-      <div className="snake-pad" aria-label="Direction buttons">
-        <button className="btn up" onClick={() => turn('up')} aria-label="Up">
+      <div className="snake-pad" aria-label={t('Direction buttons', 'Tombol arah')}>
+        <button className="btn up" onClick={() => turn('up')} aria-label={t('Up', 'Atas')}>
           ▲
         </button>
-        <button className="btn left" onClick={() => turn('left')} aria-label="Left">
+        <button className="btn left" onClick={() => turn('left')} aria-label={t('Left', 'Kiri')}>
           ◀
         </button>
-        <button className="btn mid" onClick={togglePause} aria-label="Pause">
+        <button className="btn mid" onClick={togglePause} aria-label={t('Pause', 'Jeda')}>
           ❚❚
         </button>
-        <button className="btn right" onClick={() => turn('right')} aria-label="Right">
+        <button className="btn right" onClick={() => turn('right')} aria-label={t('Right', 'Kanan')}>
           ▶
         </button>
-        <button className="btn down" onClick={() => turn('down')} aria-label="Down">
+        <button className="btn down" onClick={() => turn('down')} aria-label={t('Down', 'Bawah')}>
           ▼
         </button>
       </div>

@@ -1,4 +1,5 @@
 // Client for the guestbook API (/api/guestbook and /api/visit on the same site)
+import { locale, t } from './i18n.ts'
 
 export const STICKERS = ['👋', '🔥', '🚀', '🐛', '☕', '💯', '🎉', '❤️']
 export const LIMITS = { name: 40, message: 280, link: 200 }
@@ -50,7 +51,7 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
     },
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status})`)
+  if (!res.ok) throw new Error(data.error ?? t(`Request failed (${res.status})`, `Permintaan gagal (${res.status})`))
   return data as T
 }
 
@@ -93,12 +94,12 @@ export const flag = (country?: string) =>
 
 export function timeAgo(ms: number) {
   const s = Math.floor((Date.now() - ms) / 1000)
-  if (s < 60) return 'just now'
+  if (s < 60) return t('just now', 'baru saja')
   const m = Math.floor(s / 60)
-  if (m < 60) return `${m}m ago`
+  if (m < 60) return t(`${m}m ago`, `${m} mnt lalu`)
   const h = Math.floor(m / 60)
-  if (h < 24) return `${h}h ago`
+  if (h < 24) return t(`${h}h ago`, `${h} jam lalu`)
   const d = Math.floor(h / 24)
-  if (d < 30) return `${d}d ago`
-  return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  if (d < 30) return t(`${d}d ago`, `${d} hari lalu`)
+  return new Date(ms).toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' })
 }

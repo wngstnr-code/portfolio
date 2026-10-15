@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { t } from '../i18n.ts'
 
 type Level = { name: string; rows: number; cols: number; mines: number; cell: number }
 const LEVELS: Level[] = [
-  { name: 'Beginner', rows: 9, cols: 9, mines: 10, cell: 34 },
-  { name: 'Intermediate', rows: 16, cols: 16, mines: 40, cell: 22 },
+  { name: t('Beginner', 'Pemula'), rows: 9, cols: 9, mines: 10, cell: 34 },
+  { name: t('Intermediate', 'Menengah'), rows: 16, cols: 16, mines: 40, cell: 22 },
 ]
 
 type Cell = { mine: boolean; open: boolean; flag: boolean; count: number }
@@ -124,21 +125,21 @@ export default function Minesweeper() {
         <button
           className={`btn ${flagMode ? 'pressed' : ''}`}
           onClick={() => setFlagMode((f) => !f)}
-          title="Tap mode for touch screens: place flags instead of digging"
+          title={t('Tap mode for touch screens: place flags instead of digging', 'Mode ketuk untuk layar sentuh: pasang bendera, bukan menggali')}
         >
-          🚩 Flag mode
+          🚩 {t('Flag mode', 'Mode bendera')}
         </button>
       </div>
 
       <div className="mines-frame raised">
         <div className="mines-head sunken">
-          <span className="lcd" aria-label="Bugs left">
+          <span className="lcd" aria-label={t('Bugs left', 'Sisa bug')}>
             {pad3(level.mines - flags)}
           </span>
-          <button className="face raised" onClick={() => reset()} aria-label="New game">
+          <button className="face raised" onClick={() => reset()} aria-label={t('New game', 'Permainan baru')}>
             {face}
           </button>
-          <span className="lcd" aria-label="Seconds">
+          <span className="lcd" aria-label={t('Seconds', 'Detik')}>
             {pad3(seconds)}
           </span>
         </div>
@@ -156,7 +157,7 @@ export default function Minesweeper() {
               className={`cell ${cell.open ? 'open' : 'raised'} ${i === exploded ? 'exploded' : ''} n${cell.count}`}
               onClick={() => onCellClick(i)}
               onContextMenu={(e) => onContextMenu(e, i)}
-              aria-label={cell.open ? (cell.mine ? 'bug' : String(cell.count)) : cell.flag ? 'flagged' : 'hidden'}
+              aria-label={cell.open ? (cell.mine ? 'bug' : String(cell.count)) : cell.flag ? t('flagged', 'diberi bendera') : t('hidden', 'tertutup')}
             >
               {cell.open ? (cell.mine ? '🐛' : cell.count || '') : cell.flag ? '🚩' : ''}
             </button>
@@ -165,9 +166,9 @@ export default function Minesweeper() {
       </div>
 
       <p className="mines-status">
-        {state === 'won' && 'All bugs found. Ship it! 🚀'}
-        {state === 'lost' && 'You stepped on a bug. Click the face to try again.'}
-        {(state === 'ready' || state === 'playing') && 'Find every bug. Right-click (or Flag mode) to mark one.'}
+        {state === 'won' && t('All bugs found. Ship it! 🚀', 'Semua bug ketemu. Rilis sekarang! 🚀')}
+        {state === 'lost' && t('You stepped on a bug. Click the face to try again.', 'Kamu menginjak bug. Klik wajahnya untuk mencoba lagi.')}
+        {(state === 'ready' || state === 'playing') && t('Find every bug. Right-click (or Flag mode) to mark one.', 'Temukan semua bug. Klik kanan (atau Mode bendera) untuk menandai.')}
       </p>
     </div>
   )

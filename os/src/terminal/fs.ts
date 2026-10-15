@@ -1,5 +1,6 @@
 // A read-only DOS file system over the portfolio, for dir, cd, type, tree and start in the MS-DOS Prompt.
 // Every file is built from the same data as the windows, so the two never drift apart.
+import { locale, localDate, t } from '../i18n.ts'
 import { education, eventCount, organizations, profile, type Project } from '../data/profile.ts'
 import { projectDetails } from '../data/projectDetails.ts'
 import { folders } from '../data/projectFolders.ts'
@@ -64,11 +65,11 @@ export function aboutText() {
     '',
     ...profile.intro.map((p) => wrap(p)),
     '',
-    heading('About me'),
+    heading(t('About me', 'Tentang saya')),
     ...profile.about.map((p) => wrap(p) + '\n'),
-    heading('How I work'),
+    heading(t('How I work', 'Cara saya bekerja')),
     ...profile.howIWork.map((p) => wrap(p) + '\n'),
-    heading('Outside of code'),
+    heading(t('Outside of code', 'Di luar kode')),
     ...profile.hobbies.map((p) => wrap(p) + '\n'),
   ].join('\n')
 }
@@ -80,65 +81,66 @@ export function skillsText() {
       .sort((a, b) => (skillUsage[b]?.length ?? 0) - (skillUsage[a]?.length ?? 0))
       .map((s) => {
         const n = skillUsage[s]?.length ?? 0
-        return `  ${pad(s, 14)}${String(n).padStart(2)}  ${'█'.repeat(n)}${n ? '' : '(outside these projects)'}`
+        return `  ${pad(s, 14)}${String(n).padStart(2)}  ${'█'.repeat(n)}${n ? '' : t('(outside these projects)', '(di luar proyek ini)')}`
       }),
     '',
   ])
-  return [heading('Skills'), 'How many of my projects use each one, checked against every repo.', '', ...rows].join('\n')
+  return [heading(t('Skills', 'Keahlian')), t('How many of my projects use each one, checked against every repo.', 'Berapa banyak proyek saya yang memakai masing-masing, dicek ke setiap repo.'), '', ...rows].join('\n')
 }
 
 export function hackathonsText() {
   return [
-    heading('Hackathon journey'),
-    `$${totalPrize.toLocaleString('en-US')} in prizes · ${wins} awards · ${eventCount} events`,
+    heading(t('Hackathon journey', 'Perjalanan hackathon')),
+    t(`$${totalPrize.toLocaleString('en-US')} in prizes · ${wins} awards · ${eventCount} events`, `$${totalPrize.toLocaleString(locale)} hadiah · ${wins} penghargaan · ${eventCount} acara`),
     '',
     ...stops.map((s) => {
-      const award = s.award ? `\n${' '.repeat(12)}${s.award.prizeUsd ? '[WINNER]' : '[AWARD] '} ${s.award.title}${s.award.prize ? ` · ${s.award.prize}` : ''}` : ''
-      return `  ${pad(s.date, 10)}${s.event}\n${' '.repeat(12)}with ${s.project.name} · ${s.project.role}${award}`
+      const award = s.award ? `\n${' '.repeat(12)}${s.award.prizeUsd ? t('[WINNER]', '[MENANG]') : t('[AWARD] ', '[PIALA] ')} ${s.award.title}${s.award.prize ? ` · ${s.award.prize}` : ''}` : ''
+      return `  ${pad(localDate(s.date), 10)}${s.event}\n${' '.repeat(12)}${t('with', 'bersama')} ${s.project.name} · ${s.project.role}${award}`
     }),
   ].join('\n')
 }
 
 export function experienceText() {
   return [
-    heading('Education'),
+    heading(t('Education', 'Pendidikan')),
     `${education.school}`,
     `${education.degree}`,
-    `${education.period} · ${education.location}`,
+    `${localDate(education.period)} · ${education.location}`,
     '',
-    heading('Organizations & committees'),
+    heading(t('Organizations & committees', 'Organisasi & kepanitiaan')),
     ...organizations.map((o) =>
-      [`${o.company}`, `${o.title} · ${o.period}`, o.about ? wrap(o.about) : '', bullets(o.points), ''].filter(Boolean).join('\n'),
+      [`${o.company}`, `${o.title} · ${localDate(o.period)}`, o.about ? wrap(o.about) : '', bullets(o.points), ''].filter(Boolean).join('\n'),
     ),
-    'Hackathons are in HACKAT~1.TXT, type "type hackathons.txt" to read it.',
+    t('Hackathons are in HACKAT~1.TXT, type "type hackathons.txt" to read it.', 'Hackathon ada di HACKAT~1.TXT, ketik "type hackathons.txt" untuk membacanya.'),
   ].join('\n')
 }
 
 export function contactText() {
   return [
-    heading('Contact'),
+    heading(t('Contact', 'Kontak')),
     ...profile.contactIntro.map((p) => wrap(p)),
     '',
     `  ${pad('Email:', 11)}${profile.email}`,
     ...profile.links.map((l) => `  ${pad(l.label.split(' ')[0] + ':', 11)}${l.url}`),
-    `  ${pad('Location:', 11)}${profile.city} (${profile.timeZoneLabel})`,
+    `  ${pad(t('Location:', 'Lokasi:'), 11)}${profile.city} (${profile.timeZoneLabel})`,
     '',
-    'Type "mail" to send me a message from right here.',
+    t('Type "mail" to send me a message from right here.', 'Ketik "mail" untuk mengirim pesan ke saya dari sini.'),
   ].join('\n')
 }
 
 export function projectText(p: Project) {
   const d = projectDetails[p.name]
+  const w = t(9, 14)
   const facts = [
-    `  ${pad('Role:', 9)}${p.role}`,
-    `  ${pad('Date:', 9)}${p.date}`,
-    p.event && `  ${pad('Event:', 9)}${p.event}`,
-    p.awards && `  ${pad('Awards:', 9)}${p.awards.join('; ')}`,
-    `  ${pad('Stack:', 9)}${p.stack.join(', ')}`,
+    `  ${pad(t('Role:', 'Peran:'), w)}${p.role}`,
+    `  ${pad(t('Date:', 'Tanggal:'), w)}${localDate(p.date)}`,
+    p.event && `  ${pad(t('Event:', 'Acara:'), w)}${p.event}`,
+    p.awards && `  ${pad(t('Awards:', 'Penghargaan:'), w)}${p.awards.join('; ')}`,
+    `  ${pad(t('Stack:', 'Teknologi:'), w)}${p.stack.join(', ')}`,
   ].filter(Boolean)
   const links = [
-    p.url && `  ${pad('Live site:', 12)}${p.url}`,
-    p.repo && `  ${pad('Source:', 12)}${p.repo}`,
+    p.url && `  ${pad(t('Live site:', 'Situs live:'), 12)}${p.url}`,
+    p.repo && `  ${pad(t('Source:', 'Sumber:'), 12)}${p.repo}`,
     ...(d?.links ?? []).map((l) => `  ${pad(l.label.split(' (')[0] + ':', 12)}${l.url}`),
   ].filter(Boolean)
   return [
@@ -149,16 +151,16 @@ export function projectText(p: Project) {
     ...(d
       ? [
           '',
-          heading('The problem'),
+          heading(t('The problem', 'Masalahnya')),
           ...d.problem.map((t) => wrap(t) + '\n'),
-          heading('How it works'),
+          heading(t('How it works', 'Cara kerjanya')),
           ...d.howItWorks.map((t) => wrap(t) + '\n'),
-          heading('My part'),
+          heading(t('My part', 'Bagian saya')),
           bullets(d.whatIDid),
         ]
       : []),
     '',
-    heading('Links'),
+    heading(t('Links', 'Tautan')),
     ...links,
   ].join('\n')
 }
@@ -200,7 +202,7 @@ function build(): DirNode {
     long: 'WNGSTNR',
     date: today(),
     children: [
-      { kind: 'dir', name: 'PROJECTS', long: 'Projects', date: today(), children: projectDirs },
+      { kind: 'dir', name: 'PROJECTS', long: t('Projects', 'Proyek'), date: today(), children: projectDirs },
       {
         kind: 'dir',
         name: 'GAMES',

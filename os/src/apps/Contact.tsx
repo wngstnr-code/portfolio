@@ -2,20 +2,21 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { profile } from '../data/profile.ts'
 import ResumeButton from '../components/ResumeButton.tsx'
 import { MailIcon, SocialIcon, type SocialKind } from '../components/icons.tsx'
+import { locale, t } from '../i18n.ts'
 import type { AppContext } from './registry.tsx'
 
 const socialKind = (label: string): SocialKind =>
   label === 'GitHub' ? 'github' : label === 'LinkedIn' ? 'linkedin' : 'x'
 
 const localTime = () =>
-  new Date().toLocaleTimeString('en-US', { timeZone: profile.timeZone, hour: 'numeric', minute: '2-digit' })
+  new Date().toLocaleTimeString(locale, { timeZone: profile.timeZone, hour: 'numeric', minute: '2-digit' })
 
 export default function Contact({ ctx }: { ctx: AppContext }) {
   const [copied, setCopied] = useState(false)
   const [time, setTime] = useState(localTime)
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
-  const [subject, setSubject] = useState('Hello from your portfolio')
+  const [subject, setSubject] = useState(t('Hello from your portfolio', 'Halo dari portofolio kamu'))
   const [message, setMessage] = useState('')
   const [website, setWebsite] = useState('') // honeypot, stays empty for people
   // compose → the code is on its way → sent
@@ -48,7 +49,7 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
       body: JSON.stringify(payload),
     })
     const data = await res.json().catch(() => ({}))
-    if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status})`)
+    if (!res.ok) throw new Error(data.error ?? t(`Request failed (${res.status})`, `Permintaan gagal (${res.status})`))
     return data
   }
 
@@ -58,7 +59,7 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
     try {
       await fn()
     } catch (err) {
-      setStatus({ kind: 'error', text: err instanceof Error ? err.message : 'Something went wrong.' })
+      setStatus({ kind: 'error', text: err instanceof Error ? err.message : t('Something went wrong.', 'Terjadi kesalahan.') })
     } finally {
       setBusy(false)
     }
@@ -72,7 +73,7 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
       setPendingId(id)
       setCode('')
       setStep('code')
-      setStatus({ kind: 'ok', text: `We sent a 6-digit code to ${email}. It expires in 10 minutes.` })
+      setStatus({ kind: 'ok', text: t(`We sent a 6-digit code to ${email}. It expires in 10 minutes.`, `Kami mengirim kode 6 digit ke ${email}. Kode berlaku selama 10 menit.`) })
     })
   }
 
@@ -91,8 +92,8 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
     <div className="doc story">
       <div className="contact-head">
         <div>
-          <h1>Contact</h1>
-          <p className="subtitle">&amp; say hello</p>
+          <h1>{t('Contact', 'Kontak')}</h1>
+          <p className="subtitle">{t('& say hello', '& sapa saya')}</p>
         </div>
         <ul className="socials">
           {profile.links.map((l) => (
@@ -106,46 +107,54 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
         </ul>
       </div>
 
-      {profile.contactIntro.map((t) => (
-        <p key={t}>{t}</p>
+      {profile.contactIntro.map((para) => (
+        <p key={para}>{para}</p>
       ))}
       <p className="local-time">
-        📍 {profile.city} · {profile.timeZoneLabel} · it's <b>{time}</b> for me right now.
+        📍 {profile.city} · {profile.timeZoneLabel} · {t(<>it's <b>{time}</b> for me right now.</>, <>sekarang jam <b>{time}</b> di tempat saya.</>)}
       </p>
 
       <p className="row">
         <b>Email:</b>
         <a href={`mailto:${profile.email}`}>{profile.email}</a>
         <button type="button" className="btn" onClick={copy}>
-          {copied ? 'Copied!' : 'Copy'}
+          {copied ? t('Copied!', 'Tersalin!') : t('Copy', 'Salin')}
         </button>
       </p>
 
       <form className="compose" onSubmit={step === 'code' ? verify : sendCode}>
         <div className="compose-title">
           <MailIcon size={16} />
-          New Message
+          {t('New Message', 'Pesan Baru')}
         </div>
         {step === 'sent' ? (
           <div className="compose-body compose-sent">
             <p>
-              <b>✔ Message sent.</b> Thanks{name.trim() ? `, ${name.trim()}` : ''}! It is in my inbox now, and I will reply to{' '}
-              {email}.
+              {t(
+                <>
+                  <b>✔ Message sent.</b> Thanks{name.trim() ? `, ${name.trim()}` : ''}! It is in my inbox now, and I will
+                  reply to {email}.
+                </>,
+                <>
+                  <b>✔ Pesan terkirim.</b> Terima kasih{name.trim() ? `, ${name.trim()}` : ''}! Pesanmu sudah masuk ke
+                  inbox saya, dan saya akan membalas ke {email}.
+                </>,
+              )}
             </p>
             <p className="row">
               <button type="button" className="btn" onClick={() => setStep('compose')}>
-                Write another
+                {t('Write another', 'Tulis lagi')}
               </button>
             </p>
           </div>
         ) : (
           <div className="compose-body">
             <label>
-              <span>To:</span>
+              <span>{t('To:', 'Kepada:')}</span>
               <input value={profile.email} readOnly tabIndex={-1} />
             </label>
             <label>
-              <span>Your email:</span>
+              <span>{t('Your email:', 'Email kamu:')}</span>
               <input
                 type="email"
                 value={email}
@@ -157,11 +166,11 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
               />
             </label>
             <label>
-              <span>Your name:</span>
-              <input value={name} maxLength={80} autoComplete="name" onChange={(e) => setName(e.target.value)} readOnly={step === 'code'} placeholder="Optional" />
+              <span>{t('Your name:', 'Nama kamu:')}</span>
+              <input value={name} maxLength={80} autoComplete="name" onChange={(e) => setName(e.target.value)} readOnly={step === 'code'} placeholder={t('Optional', 'Opsional')} />
             </label>
             <label>
-              <span>Subject:</span>
+              <span>{t('Subject:', 'Subjek:')}</span>
               <input value={subject} maxLength={120} onChange={(e) => setSubject(e.target.value)} readOnly={step === 'code'} required />
             </label>
             <textarea
@@ -170,8 +179,8 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
               rows={7}
               onChange={(e) => setMessage(e.target.value)}
               readOnly={step === 'code'}
-              placeholder="Write your message here…"
-              aria-label="Message"
+              placeholder={t('Write your message here…', 'Tulis pesanmu di sini…')}
+              aria-label={t('Message', 'Pesan')}
               required
             />
             <input
@@ -185,13 +194,13 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
 
             {step === 'code' && (
               <label className="compose-code">
-                <span>Code:</span>
+                <span>{t('Code:', 'Kode:')}</span>
                 <input
                   value={code}
                   onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   inputMode="numeric"
                   autoComplete="one-time-code"
-                  placeholder="6 digits"
+                  placeholder={t('6 digits', '6 digit')}
                   autoFocus
                   required
                 />
@@ -202,25 +211,25 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
             <div className="compose-actions">
               {step === 'compose' ? (
                 <>
-                  <span className="muted">We will email you a code first, to check the address is yours.</span>
+                  <span className="muted">{t('We will email you a code first, to check the address is yours.', 'Kami akan mengirim kode ke emailmu dulu, untuk memastikan alamat itu milikmu.')}</span>
                   <button type="submit" className="btn icon-btn" disabled={busy || !email.trim() || !message.trim() || !subject.trim()}>
                     <MailIcon size={16} />
-                    {busy ? 'Sending…' : 'Send code'}
+                    {busy ? t('Sending…', 'Mengirim…') : t('Send code', 'Kirim kode')}
                   </button>
                 </>
               ) : (
                 <>
                   <span className="row">
                     <button type="button" className="btn" disabled={busy} onClick={() => sendCode()}>
-                      Resend code
+                      {t('Resend code', 'Kirim ulang kode')}
                     </button>
                     <button type="button" className="btn" disabled={busy} onClick={() => { setStep('compose'); setStatus(null) }}>
-                      Edit message
+                      {t('Edit message', 'Ubah pesan')}
                     </button>
                   </span>
                   <button type="submit" className="btn icon-btn" disabled={busy || code.length !== 6}>
                     <MailIcon size={16} />
-                    {busy ? 'Checking…' : 'Verify & send'}
+                    {busy ? t('Checking…', 'Memeriksa…') : t('Verify & send', 'Verifikasi & kirim')}
                   </button>
                 </>
               )}
@@ -230,11 +239,11 @@ export default function Contact({ ctx }: { ctx: AppContext }) {
       </form>
 
       <div className="resume-box">
-        <p>Want the short version of me?</p>
+        <p>{t('Want the short version of me?', 'Mau versi singkat tentang saya?')}</p>
         <ResumeButton />
       </div>
       <p>
-        Just want to say hi? Sign the{' '}
+        {t('Just want to say hi? Sign the', 'Cuma mau menyapa? Tanda tangani')}{' '}
         <button type="button" className="link-btn" onClick={() => ctx.launch('guestbook')}>
           Guestbook
         </button>

@@ -366,6 +366,17 @@ export function RoomIcon(p: IconProps) {
   )
 }
 
+export function GlobeIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="16" cy="16" r="12" fill="#0000ff" stroke="#000" />
+      <path d="M9 9h5v3h-2v4H8v-3zM17 6h4l3 3v3h-3l-2 3h-3v-4l2-2zM14 18h5l2 3-2 4h-3l-1-3h-1zM23 16h3v3l-2 2z" fill="#008000" />
+      <ellipse cx="16" cy="16" rx="5" ry="12" fill="none" stroke="#fff" strokeOpacity=".5" />
+      <path d="M4 16h24M6 10h20M6 22h20" stroke="#fff" strokeOpacity=".5" />
+    </Svg>
+  )
+}
+
 // Personal logo for the Start button (stands in for a vendor logo)
 export function Logo({ size = 20 }: IconProps) {
   return (

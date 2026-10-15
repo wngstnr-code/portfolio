@@ -1,5 +1,6 @@
 import { useRef, type ComponentType, type PointerEvent, type ReactNode } from 'react'
 import type { IconProps } from './icons.tsx'
+import { t } from '../i18n.ts'
 
 type Props = {
   title: string
@@ -61,15 +62,15 @@ export default function Window(props: Props) {
           <props.Icon size={16} /> {props.title}
         </span>
         <span className="controls">
-          <button aria-label="Minimize" className="ctl-min" onClick={props.onMinimize} />
+          <button aria-label={t('Minimize', 'Perkecil')} className="ctl-min" onClick={props.onMinimize} />
           {props.canMaximize && (
             <button
-              aria-label={props.maximized ? 'Restore' : 'Maximize'}
+              aria-label={props.maximized ? t('Restore', 'Pulihkan') : t('Maximize', 'Perbesar')}
               className={props.maximized ? 'ctl-restore' : 'ctl-max'}
               onClick={props.onToggleMaximize}
             />
           )}
-          <button aria-label="Close" className="ctl-close" onClick={props.onClose} />
+          <button aria-label={t('Close', 'Tutup')} className="ctl-close" onClick={props.onClose} />
         </span>
       </div>
       <div className="window-body">{props.children}</div>

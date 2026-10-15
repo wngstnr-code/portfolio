@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { apps, appById, type AppContext, type AppId } from './registry.tsx'
 import { projects, type Project } from '../data/profile.ts'
 import { folderOf } from '../data/projectFolders.ts'
+import { t } from '../i18n.ts'
 import { requestProject } from '../projectLink.ts'
 
 const USER = 'wngstnr-code'
@@ -41,7 +42,7 @@ async function loadStats(force: boolean): Promise<Stats> {
   }
   const get = async <T,>(path: string): Promise<T> => {
     const res = await fetch(`${API}${path}`)
-    if (!res.ok) throw new Error(res.status === 403 ? 'GitHub rate limit reached, try again later.' : `GitHub returned ${res.status}`)
+    if (!res.ok) throw new Error(res.status === 403 ? t('GitHub rate limit reached, try again later.', 'Batas permintaan GitHub tercapai, coba lagi nanti.') : t(`GitHub returned ${res.status}`, `GitHub mengembalikan ${res.status}`))
     return res.json()
   }
   const [user, repos, page1, page2] = await Promise.all([
@@ -62,15 +63,21 @@ async function loadStats(force: boolean): Promise<Stats> {
 const DAY_MS = 24 * 60 * 60 * 1000
 const ago = (iso: string) => {
   const days = Math.floor((Date.now() - Date.parse(iso)) / DAY_MS)
-  if (days <= 0) return 'today'
-  if (days === 1) return 'yesterday'
-  if (days < 30) return `${days} days ago`
+  if (days <= 0) return t('today', 'hari ini')
+  if (days === 1) return t('yesterday', 'kemarin')
+  if (days < 30) return t(`${days} days ago`, `${days} hari lalu`)
   const months = Math.floor(days / 30)
-  return months === 1 ? '1 month ago' : `${months} months ago`
+  return months === 1 ? t('1 month ago', '1 bulan lalu') : t(`${months} months ago`, `${months} bulan lalu`)
 }
 const status = (iso: string) => {
   const days = (Date.now() - Date.parse(iso)) / DAY_MS
   return days < 7 ? 'Running' : days < 30 ? 'Idle' : 'Sleeping'
+}
+
+const STATUS_LABEL: Record<string, string> = {
+  Running: t('Running', 'Berjalan'),
+  Idle: t('Idle', 'Menganggur'),
+  Sleeping: t('Sleeping', 'Tidur'),
 }
 
 /** Push and pull request events per day for the last DAYS days, oldest first. */
@@ -111,9 +118,9 @@ type Proc = {
 
 // Always running, whatever GitHub says
 const SYSTEM: Proc[] = [
-  { key: 'system', image: 'system', status: 'Running', language: '—', endMessage: 'Cannot end System. It is holding this whole portfolio together.' },
-  { key: 'wngstnr', image: 'wngstnr.exe', status: 'Running', language: 'TypeScript', endMessage: 'Ending wngstnr.exe would turn this computer off. Use Start > Shut Down for that.' },
-  { key: 'coffee', image: 'coffee.exe', status: 'Running', language: '☕', endMessage: 'Unable to terminate coffee.exe. Wangsit would stop responding.' },
+  { key: 'system', image: 'system', status: 'Running', language: '—', endMessage: t('Cannot end System. It is holding this whole portfolio together.', 'Tidak bisa mengakhiri System. Dialah yang menyatukan seluruh portofolio ini.') },
+  { key: 'wngstnr', image: 'wngstnr.exe', status: 'Running', language: 'TypeScript', endMessage: t('Ending wngstnr.exe would turn this computer off. Use Start > Shut Down for that.', 'Mengakhiri wngstnr.exe akan mematikan komputer ini. Gunakan Start > Shut Down untuk itu.') },
+  { key: 'coffee', image: 'coffee.exe', status: 'Running', language: '☕', endMessage: t('Unable to terminate coffee.exe. Wangsit would stop responding.', 'Tidak dapat menghentikan coffee.exe. Wangsit akan berhenti merespons.') },
 ]
 
 const toProc = (r: Repo): Proc => {
@@ -127,8 +134,8 @@ const toProc = (r: Repo): Proc => {
     repo: r,
     project,
     endMessage: project
-      ? `Access is denied. Wangsit is still shipping ${project.name}.`
-      : `${r.name.toLowerCase()}.exe has been ended. Just kidding, it lives on GitHub.`,
+      ? t(`Access is denied. Wangsit is still shipping ${project.name}.`, `Akses ditolak. Wangsit masih merilis ${project.name}.`)
+      : t(`${r.name.toLowerCase()}.exe has been ended. Just kidding, it lives on GitHub.`, `${r.name.toLowerCase()}.exe telah diakhiri. Bercanda, dia tetap hidup di GitHub.`),
   }
 }
 
@@ -176,9 +183,9 @@ function DialogBox({ dialog }: { dialog: Dialog }) {
 
 type Tab = 'applications' | 'processes' | 'performance'
 const TABS: [Tab, string][] = [
-  ['applications', 'Applications'],
-  ['processes', 'Processes'],
-  ['performance', 'Performance'],
+  ['applications', t('Applications', 'Aplikasi')],
+  ['processes', t('Processes', 'Proses')],
+  ['performance', t('Performance', 'Kinerja')],
 ]
 
 export default function TaskManager({ ctx }: { ctx: AppContext }) {
@@ -206,8 +213,8 @@ export default function TaskManager({ ctx }: { ctx: AppContext }) {
   return (
     <div className="taskmgr">
       <div className="tabs" role="tablist">
-        {TABS.map(([t, label]) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
+        {TABS.map(([id, label]) => (
+          <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
             {label}
           </button>
         ))}
@@ -216,12 +223,12 @@ export default function TaskManager({ ctx }: { ctx: AppContext }) {
       <div className="tab-panel">
         {tab === 'applications' && <Applications ctx={ctx} setDialog={setDialog} close={close} />}
 
-        {tab !== 'applications' && !stats && !error && <p className="taskmgr-msg">Loading live data from GitHub…</p>}
+        {tab !== 'applications' && !stats && !error && <p className="taskmgr-msg">{t('Loading live data from GitHub…', 'Memuat data langsung dari GitHub…')}</p>}
         {tab !== 'applications' && error && (
           <div className="taskmgr-msg">
             <p>{error}</p>
             <button className="btn" onClick={retry}>
-              Retry
+              {t('Retry', 'Coba lagi')}
             </button>
           </div>
         )}
@@ -230,10 +237,10 @@ export default function TaskManager({ ctx }: { ctx: AppContext }) {
       </div>
 
       <div className="status-bar">
-        <span className="sunken">Processes: {stats ? stats.repos.length + SYSTEM.length : '…'}</span>
-        <span className="sunken">Running: {stats ? running + SYSTEM.length : '…'}</span>
-        <span className="sunken">Windows: {ctx.windows.length}</span>
-        <span className="sunken">Followers: {stats?.user.followers ?? '…'}</span>
+        <span className="sunken">{t('Processes', 'Proses')}: {stats ? stats.repos.length + SYSTEM.length : '…'}</span>
+        <span className="sunken">{t('Running', 'Berjalan')}: {stats ? running + SYSTEM.length : '…'}</span>
+        <span className="sunken">{t('Windows', 'Jendela')}: {ctx.windows.length}</span>
+        <span className="sunken">{t('Followers', 'Pengikut')}: {stats?.user.followers ?? '…'}</span>
       </div>
 
       {dialog && <DialogBox dialog={dialog} />}
@@ -257,11 +264,12 @@ function Applications({ ctx, setDialog, close }: { ctx: AppContext } & DialogPro
     setNewTask('')
     if (q && app) return ctx.launch(app.id)
     setDialog({
-      title: 'Create New Task',
+      title: t('Create New Task', 'Buat Tugas Baru'),
       icon: '⛔',
-      body: `Windows cannot find '${newTask.trim()}'. Make sure you typed the name correctly, then try again. Try: ${apps
-        .map((a) => a.id)
-        .join(', ')}.`,
+      body: t(
+        `Windows cannot find '${newTask.trim()}'. Make sure you typed the name correctly, then try again. Try: ${apps.map((a) => a.id).join(', ')}.`,
+        `Windows tidak dapat menemukan '${newTask.trim()}'. Pastikan nama diketik dengan benar, lalu coba lagi. Coba: ${apps.map((a) => a.id).join(', ')}.`,
+      ),
       buttons: [{ label: 'OK', onClick: close }],
     })
   }
@@ -272,7 +280,7 @@ function Applications({ ctx, setDialog, close }: { ctx: AppContext } & DialogPro
         <table className="proc-table">
           <thead>
             <tr>
-              <th>Task</th>
+              <th>{t('Task', 'Tugas')}</th>
               <th>Status</th>
             </tr>
           </thead>
@@ -292,7 +300,7 @@ function Applications({ ctx, setDialog, close }: { ctx: AppContext } & DialogPro
                       {w.title}
                     </span>
                   </td>
-                  <td className="status-running">{w.minimized ? 'Minimized' : 'Running'}</td>
+                  <td className="status-running">{w.minimized ? t('Minimized', 'Diminimalkan') : t('Running', 'Berjalan')}</td>
                 </tr>
               )
             })}
@@ -302,28 +310,28 @@ function Applications({ ctx, setDialog, close }: { ctx: AppContext } & DialogPro
       {askingNew ? (
         <form className="tm-newtask" onSubmit={runNew}>
           <label>
-            Open:
-            <input value={newTask} onChange={(e) => setNewTask(e.target.value)} placeholder="snake, projects, guestbook…" autoFocus />
+            {t('Open:', 'Buka:')}
+            <input value={newTask} onChange={(e) => setNewTask(e.target.value)} placeholder={t('snake, projects, guestbook…', 'snake, projects, guestbook…')} autoFocus />
           </label>
           <button className="btn" type="submit">
             OK
           </button>
           <button className="btn" type="button" onClick={() => setAskingNew(false)}>
-            Cancel
+            {t('Cancel', 'Batal')}
           </button>
         </form>
       ) : (
         <div className="taskmgr-actions">
-          <span className="muted">Every window open on this computer, live.</span>
+          <span className="muted">{t('Every window open on this computer, live.', 'Semua jendela yang terbuka di komputer ini, langsung.')}</span>
           <span className="row">
             <button className="btn" disabled={!current} onClick={() => current && ctx.closeApp(current.id)}>
-              End Task
+              {t('End Task', 'Akhiri Tugas')}
             </button>
             <button className="btn" disabled={!current} onClick={() => current && ctx.launch(current.id)}>
-              Switch To
+              {t('Switch To', 'Beralih Ke')}
             </button>
             <button className="btn" onClick={() => setAskingNew(true)}>
-              New Task…
+              {t('New Task…', 'Tugas Baru…')}
             </button>
           </span>
         </div>
@@ -355,23 +363,27 @@ function Processes({ stats, ctx, setDialog, close }: { stats: Stats; ctx: AppCon
 
   const endProcess = (p: Proc) =>
     setDialog({
-      title: 'Task Manager Warning',
+      title: t('Task Manager Warning', 'Peringatan Task Manager'),
       icon: '⚠️',
       body: (
         <>
-          WARNING: Ending a process can cause undesired results, including loss of data and system instability.
+          {t(
+            'WARNING: Ending a process can cause undesired results, including loss of data and system instability.',
+            'PERINGATAN: Mengakhiri proses dapat menimbulkan hasil yang tidak diinginkan, termasuk hilangnya data dan sistem yang tidak stabil.',
+          )}
           <br />
           <br />
-          Are you sure you want to end <b>{p.image}</b>?
+          {t('Are you sure you want to end ', 'Yakin ingin mengakhiri ')}
+          <b>{p.image}</b>?
         </>
       ),
       buttons: [
         {
-          label: 'Yes',
+          label: t('Yes', 'Ya'),
           onClick: () =>
-            setDialog({ title: 'Unable to Terminate Process', icon: '⛔', body: p.endMessage, buttons: [{ label: 'OK', onClick: close }] }),
+            setDialog({ title: t('Unable to Terminate Process', 'Tidak Dapat Menghentikan Proses'), icon: '⛔', body: p.endMessage, buttons: [{ label: 'OK', onClick: close }] }),
         },
-        { label: 'No', onClick: close },
+        { label: t('No', 'Tidak'), onClick: close },
       ],
     })
 
@@ -394,11 +406,11 @@ function Processes({ stats, ctx, setDialog, close }: { stats: Stats; ctx: AppCon
         <table className="proc-table">
           <thead>
             <tr>
-              {header('image', 'Image Name')}
+              {header('image', t('Image Name', 'Nama Image'))}
               {header('status', 'Status')}
-              {header('language', 'Language')}
-              {header('pushedAt', 'Last Push')}
-              {header('portfolio', 'Portfolio')}
+              {header('language', t('Language', 'Bahasa'))}
+              {header('pushedAt', t('Last Push', 'Push Terakhir'))}
+              {header('portfolio', t('Portfolio', 'Portofolio'))}
             </tr>
           </thead>
           <tbody>
@@ -415,7 +427,7 @@ function Processes({ stats, ctx, setDialog, close }: { stats: Stats; ctx: AppCon
                     <span className="tm-name">{p.image}</span>
                   </span>
                 </td>
-                <td className={`status-${p.status.toLowerCase()}`}>{p.status}</td>
+                <td className={`status-${p.status.toLowerCase()}`}>{STATUS_LABEL[p.status]}</td>
                 <td>{p.language}</td>
                 <td>{p.pushedAt ? ago(p.pushedAt) : '—'}</td>
                 <td>{p.project ? folderOf(p.project).name : '—'}</td>
@@ -426,19 +438,19 @@ function Processes({ stats, ctx, setDialog, close }: { stats: Stats; ctx: AppCon
       </div>
       <p className="muted tm-hint">
         {current?.project
-          ? `${current.project.name}: double-click to read its story.`
-          : (current?.repo?.description ?? 'Double-click a process to open it. Click a column to sort.')}
+          ? t(`${current.project.name}: double-click to read its story.`, `${current.project.name}: klik dua kali untuk membaca ceritanya.`)
+          : (current?.repo?.description ?? t('Double-click a process to open it. Click a column to sort.', 'Klik dua kali proses untuk membukanya. Klik kolom untuk mengurutkan.'))}
       </p>
       <div className="taskmgr-actions tm-buttons">
         <span className="row">
           <button className="btn" disabled={!current} onClick={() => current && endProcess(current)}>
-            End Process
+            {t('End Process', 'Akhiri Proses')}
           </button>
           <button className="btn" disabled={!current?.project} onClick={() => current?.project && openProject(current.project)}>
-            View Project
+            {t('View Project', 'Lihat Proyek')}
           </button>
           <button className="btn" disabled={!current?.repo} onClick={() => current?.repo && window.open(current.repo.html_url, '_blank', 'noopener')}>
-            Open Repo
+            {t('Open Repo', 'Buka Repo')}
           </button>
         </span>
       </div>
@@ -464,8 +476,8 @@ function Performance({ stats }: { stats: Stats }) {
     <div className="perf">
       <div className="perf-top">
         <fieldset>
-          <legend>Commit Usage</legend>
-          <div className="crt-box crt-meter" aria-label={`Active on ${usage}% of the last ${DAYS} days`}>
+          <legend>{t('Commit Usage', 'Penggunaan Commit')}</legend>
+          <div className="crt-box crt-meter" aria-label={t(`Active on ${usage}% of the last ${DAYS} days`, `Aktif pada ${usage}% dari ${DAYS} hari terakhir`)}>
             <div className="crt-segments">
               {Array.from({ length: SEGMENTS }, (_, i) => (
                 <span key={i} className={SEGMENTS - i <= lit ? 'on' : ''} />
@@ -475,8 +487,8 @@ function Performance({ stats }: { stats: Stats }) {
           </div>
         </fieldset>
         <fieldset className="perf-history">
-          <legend>Commit Usage History</legend>
-          <div className="crt-box" role="img" aria-label={`${total} pushes and pull requests in the last ${DAYS} days`}>
+          <legend>{t('Commit Usage History', 'Riwayat Penggunaan Commit')}</legend>
+          <div className="crt-box" role="img" aria-label={t(`${total} pushes and pull requests in the last ${DAYS} days`, `${total} push dan pull request dalam ${DAYS} hari terakhir`)}>
             <svg viewBox="0 0 300 100" preserveAspectRatio="none">
               <polyline points={points} fill="none" stroke="#00ff00" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
             </svg>
@@ -486,22 +498,22 @@ function Performance({ stats }: { stats: Stats }) {
 
       <div className="perf-bottom">
         <fieldset>
-          <legend>Totals (last {DAYS} days)</legend>
+          <legend>{t(`Totals (last ${DAYS} days)`, `Total (${DAYS} hari terakhir)`)}</legend>
           <dl className="perf-totals">
-            <dt>Pushes &amp; PRs</dt>
+            <dt>{t('Pushes & PRs', 'Push & PR')}</dt>
             <dd>{total}</dd>
-            <dt>Active days</dt>
+            <dt>{t('Active days', 'Hari aktif')}</dt>
             <dd>
               {activeDays} / {DAYS}
             </dd>
-            <dt>Busiest day</dt>
+            <dt>{t('Busiest day', 'Hari tersibuk')}</dt>
             <dd>{max === 1 && total === 0 ? 0 : max}</dd>
-            <dt>Stars</dt>
+            <dt>{t('Stars', 'Bintang')}</dt>
             <dd>{stars}</dd>
           </dl>
         </fieldset>
         <fieldset>
-          <legend>Languages (by repository)</legend>
+          <legend>{t('Languages (by repository)', 'Bahasa (per repositori)')}</legend>
           <ul className="lang-list">
             {langs.map(([name, n]) => (
               <li key={name}>
@@ -516,7 +528,7 @@ function Performance({ stats }: { stats: Stats }) {
         </fieldset>
       </div>
 
-      <p className="muted perf-foot">Live from github.com/{USER} · updated {ago(new Date(stats.fetchedAt).toISOString())}</p>
+      <p className="muted perf-foot">{t('Live from', 'Langsung dari')} github.com/{USER} · {t('updated', 'diperbarui')} {ago(new Date(stats.fetchedAt).toISOString())}</p>
     </div>
   )
 }
