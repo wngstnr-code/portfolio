@@ -115,7 +115,7 @@ export const profile = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/wangsitnursyahada' },
     { label: 'X / Twitter', url: 'https://x.com/Dudung_gg' },
   ],
-  resumeUrl: `${import.meta.env.BASE_URL}CV_Wangsit_Nursyahada.pdf`,
+  resumeUrl: `${import.meta.env.BASE_URL}${t('CV_Wangsit_Nursyahada_EN.pdf', 'CV_Wangsit_Nursyahada_ID.pdf')}`,
 }
 
 export type Project = {
