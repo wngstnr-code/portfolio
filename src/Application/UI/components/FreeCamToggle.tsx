@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import UIEventBus from '../EventBus';
 import { Easing } from '../Animation';
+import { isCompactScreen } from '../../Utils/screen';
 // @ts-ignore
 import camera from '../../../../static/textures/UI/camera.svg';
 // @ts-ignore
@@ -25,10 +26,10 @@ const MuteToggle: React.FC<MuteToggleProps> = ({}) => {
     );
 
     const iconSize = freeCamActive
-        ? window.innerWidth < 768
+        ? isCompactScreen()
             ? 8
             : 10
-        : window.innerWidth < 768
+        : isCompactScreen()
         ? 4
         : 6;
 
@@ -84,7 +85,7 @@ const MuteToggle: React.FC<MuteToggleProps> = ({}) => {
             >
                 <p
                     style={
-                        window.innerWidth < 768
+                        isCompactScreen()
                             ? { fontSize: 8 }
                             : { fontSize: 10 }
                     }

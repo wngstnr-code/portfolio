@@ -3,7 +3,7 @@ import Window from './components/Window.tsx'
 import Taskbar from './components/Taskbar.tsx'
 import { ComputerIcon } from './components/icons.tsx'
 import { appById, desktopApps, type AppId } from './apps/registry.tsx'
-import { useCompact } from './useCompact.ts'
+import { isTouch, useCompact, useViewport } from './useCompact.ts'
 import { visitorNumber } from './guestbook.ts'
 import { notifyParent } from './bridge.ts'
 import { lang, saveLang, type Lang } from './i18n.ts'
@@ -16,6 +16,17 @@ const BOOT_MS = 2400
 // "Please wait…" screen, then the CRT collapse animation
 const CLOSING_MS = 2200
 const CRT_OFF_MS = 700
+// Floating windows keep this far from the screen edges and above the taskbar
+const TASKBAR_H = 40
+const EDGE = 8
+
+const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
+
+// An app's window size, shrunk to fit screens smaller than the window it was designed for
+const fitWindow = (app: { width: number; height: number }, vw: number, vh: number) => ({
+  width: Math.min(app.width, vw - EDGE * 2),
+  height: Math.min(app.height, vh - TASKBAR_H - EDGE * 2),
+})
 
 function Boot() {
   return (
@@ -44,6 +55,7 @@ export default function App() {
   // Set when a language change should reload the OS instead of rebooting it
   const relaunch = useRef(false)
   const compact = useCompact()
+  const viewport = useViewport()
 
   // Each timed phase moves on to the next one
   useEffect(() => {
@@ -87,8 +99,10 @@ export default function App() {
     setWindows((ws) => {
       if (ws.some((w) => w.id === id)) return ws.map((w) => (w.id === id ? { ...w, minimized: false, z } : w))
       const offset = ws.length * 28
-      const x = Math.max(16, (window.innerWidth - app.width) / 2 + offset)
-      const y = Math.max(16, (window.innerHeight - 40 - app.height) / 2 - 20 + offset)
+      const { innerWidth: vw, innerHeight: vh } = window
+      const { width, height } = fitWindow(app, vw, vh)
+      const x = clamp((vw - width) / 2 + offset, EDGE, vw - width - EDGE)
+      const y = clamp((vh - TASKBAR_H - height) / 2 - 20 + offset, EDGE, vh - TASKBAR_H - height - EDGE)
       return [...ws, { id, x, y, z, minimized: false, maximized }]
     })
   }
@@ -147,7 +161,7 @@ export default function App() {
           <li key={a.id}>
             <button
               className={`icon ${selectedIcon === a.id ? 'selected' : ''}`}
-              onClick={() => (compact ? launch(a.id) : setSelectedIcon(a.id))}
+              onClick={() => (compact || isTouch ? launch(a.id) : setSelectedIcon(a.id))}
               onDoubleClick={() => launch(a.id)}
               onKeyDown={(e) => e.key === 'Enter' && launch(a.id)}
             >
@@ -163,15 +177,17 @@ export default function App() {
       {windows.map((w) => {
         if (w.minimized) return null
         const app = appById(w.id)
+        const { width, height } = fitWindow(app, viewport.width, viewport.height)
         return (
           <Window
             key={w.id}
             title={app.title}
             Icon={app.Icon}
-            x={w.x}
-            y={w.y}
-            width={app.width}
-            height={app.height}
+            // After a resize or rotation, keep the title bar on screen so the window can still be dragged
+            x={clamp(w.x, 80 - width, viewport.width - 80)}
+            y={clamp(w.y, 0, viewport.height - 80)}
+            width={width}
+            height={height}
             z={w.z}
             focused={focusedId === w.id}
             maximized={compact || w.maximized}

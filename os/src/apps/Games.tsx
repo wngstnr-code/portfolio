@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { apps, type AppContext, type AppId } from './registry.tsx'
 import { t } from '../i18n.ts'
-import { useCompact } from '../useCompact.ts'
+import { isTouch, useCompact } from '../useCompact.ts'
 
 // The Games folder: one place for every game, like Programs > Accessories > Games in Windows 95
 export default function Games({ ctx }: { ctx: AppContext }) {
@@ -20,7 +20,7 @@ export default function Games({ ctx }: { ctx: AppContext }) {
               role="option"
               aria-selected={selected === g.id}
               className={`icon ${selected === g.id ? 'selected' : ''}`}
-              onClick={() => (compact ? ctx.launch(g.id) : setSelected(g.id))}
+              onClick={() => (compact || isTouch ? ctx.launch(g.id) : setSelected(g.id))}
               onDoubleClick={() => ctx.launch(g.id)}
               onKeyDown={(e) => e.key === 'Enter' && ctx.launch(g.id)}
             >

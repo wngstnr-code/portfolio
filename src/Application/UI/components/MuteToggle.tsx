@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import UIEventBus from '../EventBus';
 import { Easing } from '../Animation';
+import { isCompactScreen } from '../../Utils/screen';
 // @ts-ignore
 import volumeOn from '../../../../static/textures/UI/volume_on.svg';
 // @ts-ignore
@@ -45,7 +46,7 @@ const MuteToggle: React.FC<MuteToggleProps> = ({}) => {
                 id="prevent-click"
                 src={muted ? volumeOff : volumeOn}
                 style={{ opacity: isActive ? 0.2 : isHovering ? 0.8 : 1 }}
-                width={window.innerWidth < 768 ? 8 : 10}
+                width={isCompactScreen() ? 8 : 10}
                 animate={
                     isActive ? 'active' : isHovering ? 'hovering' : 'default'
                 }

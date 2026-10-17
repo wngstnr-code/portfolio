@@ -115,7 +115,8 @@ export default function Minesweeper() {
   const face = state === 'lost' ? '😵' : state === 'won' ? '😎' : pressing ? '😮' : '🙂'
 
   return (
-    <div className="mines" style={{ '--cell': `${level.cell}px` } as CSSProperties}>
+    // Cells shrink on narrow windows so the whole board fits (48px: the padding around it)
+    <div className="mines" style={{ '--cell': `min(${level.cell}px, (100cqw - 48px) / ${level.cols})` } as CSSProperties}>
       <div className="mines-menu">
         {LEVELS.map((l) => (
           <button key={l.name} className={`btn ${l.name === level.name ? 'pressed' : ''}`} onClick={() => reset(l)}>

@@ -14,7 +14,7 @@ p {
 }
 
 /* if on mobile */
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 768px), only screen and (max-height: 500px) {
     h1,
     h2,
     h3,
@@ -127,7 +127,7 @@ br {
 }
 
 /* if on mobile make all loading screen elements have a padding of 16 */
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 768px), only screen and (max-height: 500px) {
 
     .info-wrapper {
         top: 16px;
@@ -220,6 +220,14 @@ br {
 @keyframes deploy-blink {
     50% { opacity: 0; }
 }
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-height: 500px) {
     .deploy { padding: 20px; font-size: 12px; letter-spacing: 0; }
+}
+
+/* "Click anywhere to begin" */
+.help-prompt {
+    bottom: 64px;
+}
+@media (max-width: 768px), (max-height: 500px) {
+    .help-prompt { bottom: 24px; }
 }

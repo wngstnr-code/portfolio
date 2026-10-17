@@ -2,8 +2,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 // import eventBus from '../EventBus';
 import { motion } from 'framer-motion';
 import UIEventBus from '../EventBus';
+import { isTouchScreen } from '../../Utils/screen';
 
-const HELP_TEXT = 'Click anywhere to begin';
+const HELP_TEXT = isTouchScreen() ? 'Tap anywhere to begin' : 'Click anywhere to begin';
 
 type HelpPromptProps = {};
 
@@ -52,6 +53,7 @@ const HelpPrompt: React.FC<HelpPromptProps> = () => {
             variants={vars}
             animate={visible ? 'visible' : 'hide'}
             style={styles.container}
+            className="help-prompt"
         >
             <p>{helpText}</p>
             <div style={styles.blinkingContainer}>
@@ -80,7 +82,6 @@ const vars = {
 const styles: StyleSheetCSS = {
     container: {
         position: 'absolute',
-        bottom: 64,
         background: 'black',
         padding: 4,
         paddingLeft: 16,

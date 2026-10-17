@@ -4,6 +4,12 @@ import Time from '../Utils/Time';
 import Application from '../Application';
 import Mouse from '../Utils/Mouse';
 import Sizes from '../Utils/Sizes';
+import { isTouchScreen } from '../Utils/screen';
+
+// Vertical field of view of the camera (Camera.ts)
+const FOV = 35;
+// The monitor's screen: CSS size in world units and its depth (MonitorScreen.ts)
+const SCREEN = { w: 1280, h: 1024, z: 255 };
 
 export class CameraKeyframeInstance {
     position: THREE.Vector3;
@@ -56,9 +62,13 @@ export class MonitorKeyframe extends CameraKeyframeInstance {
     }
 
     update() {
-        const aspect = this.sizes.height / this.sizes.width;
-        const additionalZoom = this.sizes.width < 768 ? 0 : 600;
-        this.targetPos.z = this.origin.z + aspect * 1200 - additionalZoom;
+        // Close enough that the screen (plus a sliver of bezel) fills the view: its height
+        // on wide screens, its width on tall ones such as phones and portrait tablets
+        const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+        const aspect = this.sizes.width / this.sizes.height;
+        const fitHeight = (SCREEN.h * 1.12) / 2 / tanHalfFov;
+        const fitWidth = (SCREEN.w * 1.06) / 2 / (tanHalfFov * aspect);
+        this.targetPos.z = SCREEN.z + Math.max(fitHeight, fitWidth);
         this.position.copy(this.targetPos);
     }
 }
@@ -79,6 +89,7 @@ export class DeskKeyframe extends CameraKeyframeInstance {
     sizes: Sizes;
     targetFoc: THREE.Vector3;
     targetPos: THREE.Vector3;
+    touch: boolean;
 
     constructor() {
         const keyframe = keys.desk;
@@ -89,22 +100,28 @@ export class DeskKeyframe extends CameraKeyframeInstance {
         this.origin = new THREE.Vector3().copy(keyframe.position);
         this.targetFoc = new THREE.Vector3().copy(keyframe.focalPoint);
         this.targetPos = new THREE.Vector3().copy(keyframe.position);
+        this.touch = isTouchScreen();
     }
 
     update() {
+        // Touch screens have no hover, so the last tap would leave the view turned to
+        // one side: look straight ahead instead
+        const mouseX = this.touch ? this.sizes.width / 2 : this.mouse.x;
+        const mouseY = this.touch ? this.sizes.height / 2 : this.mouse.y;
+
         // How far the view turns towards the mouse: the focal point swings much
         // further than the camera moves, so it feels like turning your head
         const LOOK_X = 2.5;
         const LOOK_Y = 1.6;
         this.targetFoc.x +=
-            ((this.mouse.x - this.sizes.width / 2) * LOOK_X - this.targetFoc.x) * 0.05;
+            ((mouseX - this.sizes.width / 2) * LOOK_X - this.targetFoc.x) * 0.05;
         this.targetFoc.y +=
-            (-(this.mouse.y - this.sizes.height) * LOOK_Y - this.targetFoc.y) * 0.05;
+            (-(mouseY - this.sizes.height) * LOOK_Y - this.targetFoc.y) * 0.05;
 
         this.targetPos.x +=
-            (this.mouse.x - this.sizes.width / 2 - this.targetPos.x) * 0.025;
+            (mouseX - this.sizes.width / 2 - this.targetPos.x) * 0.025;
         this.targetPos.y +=
-            (-(this.mouse.y - this.sizes.height * 2) - this.targetPos.y) *
+            (-(mouseY - this.sizes.height * 2) - this.targetPos.y) *
             0.025;
 
         const aspect = this.sizes.height / this.sizes.width;
@@ -118,12 +135,14 @@ export class DeskKeyframe extends CameraKeyframeInstance {
 export class IdleKeyframe extends CameraKeyframeInstance {
     time: Time;
     origin: THREE.Vector3;
+    sizes: Sizes;
 
     constructor() {
         const keyframe = keys.idle;
         super(keyframe);
         this.origin = new THREE.Vector3().copy(keyframe.position);
         this.time = new Time();
+        this.sizes = new Application().sizes;
     }
 
     update() {
@@ -133,7 +152,15 @@ export class IdleKeyframe extends CameraKeyframeInstance {
             Math.sin((this.time.elapsed + 1000) * 0.000004) * 2600 +
             this.origin.y -
             2000;
-        this.position.z = this.position.z;
+        this.position.z = this.origin.z;
+
+        // Tall screens see less of the room from side to side, so step back until it fits
+        const aspect = this.sizes.width / this.sizes.height;
+        const stepBack = Math.max(1, 0.85 / aspect);
+        this.position
+            .sub(this.focalPoint)
+            .multiplyScalar(stepBack)
+            .add(this.focalPoint);
     }
 }
 

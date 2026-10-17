@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import eventBus from '../EventBus';
+import { isCompactScreen } from '../../Utils/screen';
 
 /**
  * Loading screen styled as a deploy log: every 3D asset that finishes loading
@@ -17,8 +18,27 @@ const STATS: [string, string][] = [
 ];
 
 const SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
-const VISIBLE_LINES = window.innerWidth < 768 ? 7 : 40;
-const BAR_WIDTH = window.innerWidth < 768 ? 24 : 40;
+// Lines of the log that are not build lines (command, title, bar, stats, ready, prompt, warning)
+const OTHER_ROWS = 16;
+// Characters around the bar: "  [" + "] 100%  22/22"
+const BAR_EXTRA = 17;
+
+// Fits the log to the screen: as many build lines as there is height for, and a progress
+// bar as wide as the line allows. Font sizes and padding match .deploy in style.css.
+const measure = () => {
+    const compact = isCompactScreen();
+    const fontSize = compact ? 12 : 16;
+    const padding = compact ? 20 : 48;
+    // Monospace glyphs are ~0.6em wide, plus the letter spacing
+    const charWidth = fontSize * 0.6 + (compact ? 0 : 0.8);
+    const cols = Math.floor((window.innerWidth - padding * 2) / charWidth);
+    const rows = Math.floor((window.innerHeight - padding * 2) / (fontSize * 1.6));
+    return {
+        compact,
+        visibleLines: Math.max(3, Math.min(40, rows - OTHER_ROWS)),
+        barWidth: Math.max(8, Math.min(40, cols - BAR_EXTRA)),
+    };
+};
 // Delay between build lines, so they appear one by one even when assets load instantly
 const LINE_INTERVAL = 55;
 
@@ -53,7 +73,7 @@ const LoadingScreen: React.FC = () => {
     const [ready, setReady] = useState(false);
     const [frame, setFrame] = useState(0);
     const [webGLError] = useState(() => !detectWebGL());
-    const [mobile, setMobile] = useState(window.innerWidth < 768);
+    const [{ compact, visibleLines, barWidth }, setLayout] = useState(measure);
     const [hidden, setHidden] = useState(false);
     const [elapsed, setElapsed] = useState('');
 
@@ -66,7 +86,7 @@ const LoadingScreen: React.FC = () => {
 
     useEffect(() => {
         if (new URLSearchParams(window.location.search).has('debug')) start();
-        const onResize = () => setMobile(window.innerWidth < 768);
+        const onResize = () => setLayout(measure());
         window.addEventListener('resize', onResize);
         return () => window.removeEventListener('resize', onResize);
     }, [start]);
@@ -127,9 +147,9 @@ const LoadingScreen: React.FC = () => {
 
     const loaded = lines.length;
     const progress = toLoad ? loaded / toLoad : 0;
-    const filled = Math.round(progress * BAR_WIDTH);
-    const bar = '█'.repeat(filled) + '░'.repeat(BAR_WIDTH - filled);
-    const visible = lines.slice(-VISIBLE_LINES);
+    const filled = Math.round(progress * barWidth);
+    const bar = '█'.repeat(filled) + '░'.repeat(barWidth - filled);
+    const visible = lines.slice(-visibleLines);
 
     return (
         <div className={`deploy ${hidden ? 'deploy-hidden' : ''}`}>
@@ -155,9 +175,9 @@ const LoadingScreen: React.FC = () => {
                             <span className="deploy-mark">◆</span> Building wngstnr@2026.10
                         </p>
                         <div className="deploy-files">
-                            {lines.length > VISIBLE_LINES && (
+                            {lines.length > visibleLines && (
                                 <p className="deploy-muted">
-                                    {'  '}… {lines.length - VISIBLE_LINES} more
+                                    {'  '}… {lines.length - visibleLines} more
                                 </p>
                             )}
                             {visible.map((l, i) => (
@@ -206,7 +226,7 @@ const LoadingScreen: React.FC = () => {
                                     <span className="deploy-enter-label">enter the room ↵</span>
                                     <span className="deploy-cursor" aria-hidden />
                                 </button>
-                                {mobile && (
+                                {compact && (
                                     <p className="deploy-warning">
                                         ⚠ Best viewed on a desktop or laptop. Or open the lite version:{' '}
                                         <a className="deploy-link" href="/os/">

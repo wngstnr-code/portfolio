@@ -87,7 +87,7 @@ a { color: var(--navy); }
 
 /* Shutting down, then the CRT switching off */
 .screen-off { width: 100%; height: 100%; background: #000; }
-.shutting .boot-logo p { font-size: 30px; }
+.shutting .boot-logo p { font-size: 30px; padding: 0 16px; text-align: center; }
 .crt-off { animation: crt-off 0.7s ease-in forwards; }
 @keyframes crt-off {
   0% { transform: scale(1, 1); filter: brightness(1); }
@@ -102,7 +102,8 @@ a { color: var(--navy); }
 /* Power-on self test */
 .bios {
   position: relative; height: 100%; padding: 28px 32px; background: #000; color: #aaa;
-  font-family: 'VT323', monospace; font-size: 26px; line-height: 1.15; white-space: pre;
+  /* The longest line (~48 characters) still fits on narrow phones */
+  font-family: 'VT323', monospace; font-size: min(26px, calc((100vw - 32px) / 24)); line-height: 1.15; white-space: pre;
 }
 .bios p { margin: 0; }
 .bios-logo { position: absolute; top: 28px; right: 32px; }
@@ -113,6 +114,9 @@ a { color: var(--navy); }
 .icons {
   list-style: none; margin: 0; padding: 12px 8px;
   display: grid; gap: 14px; width: max-content;
+  /* Like Windows 95: when a column reaches the taskbar, icons continue in the next one */
+  height: calc(100% - var(--taskbar-h)); grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, minmax(76px, max-content)); align-content: start;
 }
 .icon {
   width: 96px; padding: 4px 2px; border: 0; background: none;
@@ -151,6 +155,8 @@ a { color: var(--navy); }
 .window-body {
   flex: 1; overflow: auto; margin-top: 3px; background: #fff;
   box-shadow: var(--sunken); padding: 2px; user-select: text;
+  /* Apps lay themselves out by the window's width (see @container below), not the screen's */
+  container-type: inline-size;
 }
 
 /* Content */
@@ -215,7 +221,7 @@ a { color: var(--navy); }
 .timeline-award { display: inline-block; margin-top: 4px; padding: 2px 8px; background: #ffffe1; border: 1px solid var(--dark); font-weight: 700; font-size: 16px; }
 .skill-group h3 { margin: 14px 0 4px; font-size: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .skill-row {
-  display: grid; grid-template-columns: 130px 104px 1fr; align-items: center; gap: 4px 10px;
+  display: grid; grid-template-columns: 130px max-content 1fr; align-items: center; gap: 4px 10px;
   padding: 4px 0; border-top: 1px dotted var(--shadow);
 }
 .skill-name { font-weight: 700; }
@@ -318,13 +324,6 @@ a { color: var(--navy); }
 .gb-reply-form { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-top: 6px; align-items: start; }
 .gb-admin { display: flex; gap: 6px; margin-top: 6px; }
 .gb-admin .btn, .gb-reply-form .btn { min-width: 0; padding: 2px 10px; font-size: 15px; }
-@media (max-width: 700px) {
-  .gb-row { grid-template-columns: 1fr; }
-  .ie-body.with-favorites { grid-template-columns: 1fr; grid-template-rows: 30vh 1fr; }
-  .ie-tool { min-width: 34px; }
-  .perf-top, .perf-bottom { grid-template-columns: 1fr; }
-  .taskmgr-actions { flex-wrap: wrap; }
-}
 
 /* Task Manager */
 .taskmgr { display: flex; flex-direction: column; height: 100%; padding: 8px; background: var(--face); gap: 6px; }
@@ -470,7 +469,13 @@ a { color: var(--navy); }
 /* The D-pad is only for touch screens; keyboards use arrows / WASD */
 @media (hover: hover) and (pointer: fine) { .snake-pad { display: none; } }
 /* Touch screens also fit the D-pad under the board */
-@media not ((hover: hover) and (pointer: fine)) { .snake { --snake-y: 244px; } }
+@media not ((hover: hover) and (pointer: fine)) {
+  .snake { --snake-y: 244px; }
+  /* Phones held sideways: the D-pad goes beside the board instead */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .snake { flex-direction: row; justify-content: center; --snake-x: 210px; --snake-y: 116px; }
+  }
+}
 
 /* Projects: Explorer with a folder tree, a content pane and a status bar */
 .explorer { display: flex; flex-direction: column; height: 100%; }
@@ -662,13 +667,31 @@ a { color: var(--navy); }
 .task.pressed { font-weight: 700; background: repeating-conic-gradient(var(--face) 0 25%, var(--hilite) 0 50%) 0 0 / 2px 2px; }
 .tray { height: 32px; padding: 0 14px; display: flex; align-items: center; }
 
-/* Phones: full-screen windows, icons in a grid, roomier touch targets */
-@media (max-width: 700px) {
+/* Phones and short landscape screens: full-screen windows, icons in a grid, roomier touch targets */
+@media (max-width: 700px), (max-height: 500px) {
   :root { font-size: 17px; --taskbar-h: 48px; }
-  .icons { grid-template-columns: repeat(3, 1fr); width: 100%; padding: 16px 8px; }
+  .icons {
+    grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    width: 100%; height: auto; max-height: calc(100% - var(--taskbar-h)); overflow: auto; padding: 16px 8px;
+  }
   .icon { width: auto; }
   .titlebar { height: 34px; }
   .controls button { width: 30px; height: 26px; }
+  .bios { padding: 20px 16px; }
+  .bios-logo { top: 20px; right: 16px; }
+  .bios-logo svg { width: 48px; height: 48px; }
+  .bios-footer { left: 16px; bottom: 20px; }
+  .taskbar { padding: 4px; }
+  .taskbar button { height: 40px; }
+  .task { width: auto; flex: 1; max-width: 160px; }
+  .start-menu { bottom: 44px; min-width: 260px; max-height: calc(100vh - 56px); overflow: auto; }
+  /* No room for a flyout on phones: the languages open inline under the item */
+  .start-sub { position: static; box-shadow: none; padding: 0 0 0 44px !important; }
+  .start-menu .start-sub li button { height: 44px !important; }
+}
+
+/* Narrow windows (every window on a phone, or a small one on a desktop): stack the layouts */
+@container (max-width: 600px) {
   .doc { padding: 16px; }
   .doc h1 { font-size: 30px; }
   .hobbies.with-photo { grid-template-columns: 1fr; }
@@ -679,11 +702,13 @@ a { color: var(--navy); }
   .split { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .tree { border-right: 0; border-bottom: 2px groove var(--light); max-height: 34vh; }
   .facts th { width: 80px; }
-  .taskbar { padding: 4px; }
-  .taskbar button { height: 40px; }
-  .task { width: auto; flex: 1; max-width: 160px; }
-  .start-menu { bottom: 44px; min-width: 260px; }
-  /* No room for a flyout on phones: the languages open inline under the item */
-  .start-sub { position: static; box-shadow: none; padding: 0 0 0 44px !important; }
-  .start-menu .start-sub li button { height: 44px !important; }
+  .gb-row { grid-template-columns: 1fr; }
+  .ie-body.with-favorites { grid-template-columns: 1fr; grid-template-rows: 30vh 1fr; }
+  .ie-tool { min-width: 34px; }
+  .perf-top, .perf-bottom { grid-template-columns: 1fr; }
+  .taskmgr-actions { flex-wrap: wrap; }
+}
+@container (max-width: 400px) {
+  .tabs button { padding: 4px 8px; }
+  .status-bar { flex-wrap: wrap; }
 }
