@@ -631,6 +631,7 @@ a { color: var(--navy); }
 .ie-home a { color: #0000ee; font-weight: 700; }
 .ie-home small { color: #333; }
 .ie-host { font-size: 14px; color: #008000; }
+.ie-home a.ie-story { font-weight: 400; }
 .ie-marquee { overflow: hidden; white-space: nowrap; margin: 0 0 12px; padding: 3px 0; background: #000080; color: #ffff00; font-weight: 700; }
 .ie-marquee span { display: inline-block; padding-left: 100%; animation: ie-marquee 22s linear infinite; }
 @keyframes ie-marquee { to { transform: translateX(-100%); } }

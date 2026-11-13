@@ -3,7 +3,7 @@ import type { AppContext } from './registry.tsx'
 import { eventCount, profile, projects } from '../data/profile.ts'
 import { folders } from '../data/projectFolders.ts'
 import { BrowserIcon, CategoryFolderIcon, IEIcon, type BrowserButton } from '../components/icons.tsx'
-import { clearPendingUrl, onUrlRequest, peekPendingUrl } from '../projectLink.ts'
+import { clearPendingUrl, onUrlRequest, peekPendingUrl, requestProject } from '../projectLink.ts'
 import { visitorNumber } from '../guestbook.ts'
 import { useCompact } from '../useCompact.ts'
 import { t } from '../i18n.ts'
@@ -25,6 +25,8 @@ const blocksFrames = (url: string) => {
   const host = hostOf(url)
   return NO_FRAME.some((d) => host === d || host.endsWith(`.${d}`))
 }
+// A trophy after projects that won a prize or placed
+const trophy = (p: { awards?: string[] }) => (p.awards ? ' 🏆' : '')
 const isWeb = (page: string) => /^https?:\/\//.test(page)
 const isFramed = (page: string) => isWeb(page) && !blocksFrames(page)
 // Error pages are kept in history as "error:<what was typed>"
@@ -215,7 +217,15 @@ export default function InternetExplorer({ ctx }: { ctx: AppContext }) {
       <div className={`ie-body ${showFavorites ? 'with-favorites' : ''}`}>
         {showFavorites && <Favorites current={page} go={go} close={() => setShowFavorites(false)} />}
         <div className="ie-page sunken">
-          {page === HOME && <HomePage go={go} />}
+          {page === HOME && (
+            <HomePage
+              go={go}
+              openStory={(name) => {
+                requestProject(name)
+                ctx.launch('projects')
+              }}
+            />
+          )}
           {page.startsWith('error:') && <NotFound text={page.slice(6)} />}
           {isWeb(page) && blocksFrames(page) && <Blocked url={page} />}
           {isFramed(page) && (
@@ -294,7 +304,7 @@ function Favorites({ current, go, close }: { current: string; go: (page: string)
             <ul>
               {f.items
                 .filter((p) => p.url)
-                .map((p) => link(p.url!, <><img src={p.logo} alt="" width={16} height={16} /> {p.name}</>, p.name))}
+                .map((p) => link(p.url!, <><img src={p.logo} alt="" width={16} height={16} /> {p.name}{trophy(p)}</>, p.name))}
             </ul>
           </li>
           ))}
@@ -309,7 +319,7 @@ function Favorites({ current, go, close }: { current: string; go: (page: string)
   )
 }
 
-function HomePage({ go }: { go: (page: string) => void }) {
+function HomePage({ go, openStory }: { go: (page: string) => void; openStory: (name: string) => void }) {
   const [visitor, setVisitor] = useState<number | null>(null)
   useEffect(() => {
     visitorNumber().then(setVisitor)
@@ -363,11 +373,24 @@ function HomePage({ go }: { go: (page: string) => void }) {
                   <img src={p.logo} alt="" width={18} height={18} />
                   <a href={p.url} onClick={open(p.url!)}>
                     {p.name}
-                  </a>{' '}
+                  </a>
+                  {p.awards && <span title={p.awards.join(', ')}>{trophy(p)}</span>}{' '}
                   <span className="ie-host">{hostOf(p.url!)}</span>
                   {blocksFrames(p.url!) && <span className="ie-host"> {t('(opens in a new window)', '(terbuka di jendela baru)')}</span>}
                   <br />
-                  <small>{p.summary.split('. ')[0].replace(/\.$/, '')}.</small>
+                  <small>
+                    {p.tagline}.{' '}
+                    <a
+                      href="#"
+                      className="ie-story"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        openStory(p.name)
+                      }}
+                    >
+                      {t('Read the story', 'Baca ceritanya')} »
+                    </a>
+                  </small>
                 </li>
               ))}
             </ul>
