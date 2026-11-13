@@ -13,8 +13,8 @@ type Line = { path: string; size: string };
 // Shown once the build finishes (kept in sync with the OS content by hand)
 const STATS: [string, string][] = [
     ['Projects shipped', '12'],
-    ['Hackathons won', '3'],
-    ['Prize money', '$7,550'],
+    ['Hackathons won', '5'],
+    ['Prize money', '$12,550'],
 ];
 
 const SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];

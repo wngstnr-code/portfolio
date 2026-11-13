@@ -196,6 +196,7 @@ export const projects: Project[] = [
     logo: logo('levra.svg'),
     date: 'Oct 2026',
     event: 'Monad Metropolis (Onchain Finance & Trading track)',
+    awards: [t('Privy Bounty Winner', 'Pemenang Bounty Privy')],
     summary: t(
       'A margin account for tokenized stocks on Monad: go long with leverage, short, or lend for interest from one account. Each trade opens in one transaction with a Morpho flash loan and a KyberSwap route, positions stay in the user\'s own Morpho account, and risk limits tighten before the US market closes so a weekend gap does not catch anyone off guard.',
       'Margin account untuk saham tokenisasi di Monad: ambil posisi long dengan leverage, short, atau pinjamkan untuk mendapat bunga dari satu akun. Setiap trade dibuka dalam satu transaksi dengan flash loan Morpho dan rute KyberSwap, posisi tetap berada di akun Morpho milik pengguna sendiri, dan batas risiko diperketat sebelum pasar AS tutup agar gap akhir pekan tidak membuat siapa pun kaget.',
@@ -434,6 +435,14 @@ export const achievements: Achievement[] = [
     project: 'Tarkam',
     prize: t('$6,000 ($5,000 overall + $1,000 track)', '$6.000 ($5.000 juara umum + $1.000 track)'),
     prizeUsd: 6000,
+  },
+  {
+    title: t('Privy Bounty Winner', 'Pemenang Bounty Privy'),
+    event: 'Monad Metropolis',
+    date: 'Nov 2026',
+    project: 'Levra',
+    prize: '$5,000',
+    prizeUsd: 5000,
   },
   {
     title: t('1st Place', 'Juara 1'),
