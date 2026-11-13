@@ -10,41 +10,35 @@ export const profile = {
   // Shown under the "Welcome" heading in About Me
   intro: t(
     [
-    "I'm an Information Engineering student at Universitas Gadjah Mada in Yogyakarta, and I build full stack and Web3 products, most of them at hackathons.",
+      "I'm a fifth-semester Information Engineering student at Universitas Gadjah Mada in Yogyakarta, graduating around 2028. I build full stack and Web3 products, most of them at hackathons, and I'm open to internships, remote roles and freelance work as a software or Web3 engineer.",
     ],
     [
-      'Saya mahasiswa Teknologi Informasi di Universitas Gadjah Mada, Yogyakarta, dan saya membuat produk full stack dan Web3, kebanyakan di hackathon.',
+      'Saya mahasiswa semester 5 Teknologi Informasi di Universitas Gadjah Mada, Yogyakarta, dengan perkiraan lulus 2028. Saya membuat produk full stack dan Web3, kebanyakan di hackathon, dan sekarang terbuka untuk internship, kerja remote, dan freelance sebagai software engineer atau Web3 engineer.',
     ],
   ),
   // The "About Me" story, in order
   about: t(
     [
-    'I wrote my first lines of code in mid 2024, because I wanted to get into Information Engineering at Universitas Gadjah Mada. I got in, and I have been building things ever since.',
-    'Campus life started fast. In my first semester I joined the event team of Open House DTETI UGM, the open house of my department, and a year later I came back to it as a sub coordinator.',
-    'My first real competition was GEMASTIK XVIII in 2025, where I represented UGM in Software Development. I built the frontend of Laporin Aja!, a platform where citizens across Indonesia report public problems, track them, and upvote the reports that matter most.',
-    'My first hackathon came after that: Monad Blitz Jogja Vol. 1, and it was fully offline. Six hours to build on site, then straight into pitching, with the winners announced the same day. Our team took 1st place with PassChick, a skill-based Web3 arcade game.',
-    'That win is what pulled me into Web3 and into hackathons for good. We kept building PassChick and reached the Top 10 of Celo Proof of Ship, as the 1st ranked project from Indonesia. A few months later Tarkam, on-chain prize escrow for grassroots football tournaments, won Overall Winner and the WDK track at the Tether Developers Cup, and Snitch took 3rd place at ChainHack.',
-    'Lately I keep coming back to one problem: tokenized stocks. They trade on-chain around the clock, but the real market closes every night and every weekend, and that gap is where people get hurt. Nokturn, Reckonz, Halyard and Levra each take on a different side of it, and along the way I moved closer to smart contracts, which is where I spend most of my time now.',
+      'I wrote my first lines of code in mid 2024, because I wanted to get into Information Engineering at Universitas Gadjah Mada. I got in, and I have been building things ever since. In my first semester I joined the event team of Open House DTETI UGM, the open house of my department, and a year later I came back to it as a sub coordinator.',
+      'My first real competition was GEMASTIK XVIII in 2025, where I represented UGM in Software Development. I built the frontend of Laporin Aja!, a platform where citizens across Indonesia report public problems, track them, and upvote the reports that matter most.',
+      'My first hackathon came after that: Monad Blitz Jogja Vol. 1, and it was fully offline. Six hours to build on site, then straight into pitching, with the winners announced the same day. Our team took 1st place with PassChick, a skill-based Web3 arcade game.',
+      'That win is what pulled me into Web3 and into hackathons for good, and the pace picked up fast: from April to November 2026 I entered 15 hackathons, up to four in a single month. We kept building PassChick and reached the Top 10 of Celo Proof of Ship, as the 1st ranked project from Indonesia. Tarkam, on-chain prize escrow for grassroots football tournaments, won Overall Winner and the WDK track at the Tether Developers Cup, and Snitch took 3rd place at ChainHack.',
+      'Most of my entries went home without a prize, and those taught me the most. A demo a judge can try in two minutes beats ten half-finished features. The problem has to be clear before the tech. And something that really runs on a live network is far more convincing than a slide.',
+      'My role kept shifting along the way: frontend on Laporin Aja!, backend on PassChick, full stack on Tarkam, and then deeper and deeper into smart contracts, which is where I spend most of my time now.',
+      'Lately I keep coming back to one problem: tokenized stocks. They trade on-chain around the clock, but the real market closes every night and every weekend, and that gap is where people get hurt. Nokturn, Reckonz, Halyard and Levra each take on a different side of it, and Levra went on to win the Privy bounty at Monad Metropolis.',
+      'I built my two latest projects on my own. Potluck gives any dApp its on-chain history without an indexer server: the data lives on Portaldot, and the browser checks it against the chain it came from. Ejecto is a memecoin launchpad on NEAR where every coin has an ejection seat, so when a coin dies, its holders all get out together at one fair split. With no teammate to double-check my work, I learned to build the checks myself: a test for every claim, and a way for judges to verify everything without taking my word for it.',
+      "I don't know exactly what I'll build next, and I'm fine with that. What I do know is that I want to keep learning from people with more experience and work on products people actually use. If your team needs an engineer for an internship, a remote role or a freelance project, I'd love to hear from you.",
     ],
     [
-      'Saya menulis baris kode pertama saya pertengahan 2024, karena saya ingin masuk Teknologi Informasi di Universitas Gadjah Mada. Saya diterima, dan sejak itu saya terus membangun berbagai hal.',
-      'Kehidupan kampus langsung berjalan cepat. Di semester pertama saya bergabung dengan tim acara Open House DTETI UGM, open house departemen saya, dan setahun kemudian saya kembali sebagai sub koordinator.',
+      'Saya menulis baris kode pertama saya pertengahan 2024, karena ingin masuk Teknologi Informasi di Universitas Gadjah Mada. Saya diterima, dan sejak itu terus membangun berbagai hal. Di semester pertama saya bergabung dengan tim acara Open House DTETI UGM, open house departemen saya, dan setahun kemudian kembali sebagai sub koordinator.',
       'Kompetisi sungguhan pertama saya adalah GEMASTIK XVIII tahun 2025, saat saya mewakili UGM di bidang Pengembangan Perangkat Lunak. Saya membuat frontend Laporin Aja!, platform tempat warga di seluruh Indonesia melaporkan masalah publik, memantaunya, dan memberi upvote pada laporan yang paling penting.',
       'Hackathon pertama saya menyusul setelah itu: Monad Blitz Jogja Vol. 1, dan sepenuhnya offline. Enam jam untuk membangun di lokasi, lalu langsung pitching, dengan pemenang diumumkan di hari yang sama. Tim kami meraih juara 1 dengan PassChick, game arcade Web3 berbasis skill.',
-      'Kemenangan itulah yang menarik saya ke Web3 dan ke dunia hackathon untuk seterusnya. Kami terus mengembangkan PassChick dan masuk Top 10 Celo Proof of Ship, sebagai proyek peringkat 1 dari Indonesia. Beberapa bulan kemudian Tarkam, escrow hadiah on-chain untuk turnamen sepak bola akar rumput, menjadi Overall Winner dan pemenang track WDK di Tether Developers Cup, dan Snitch meraih juara 3 di ChainHack.',
-      'Belakangan saya terus kembali ke satu masalah: saham tokenisasi. Sahamnya diperdagangkan on-chain nonstop, tapi pasar aslinya tutup setiap malam dan setiap akhir pekan, dan celah itulah yang merugikan orang. Nokturn, Reckonz, Halyard, dan Levra masing-masing menangani sisi yang berbeda, dan sepanjang jalan saya makin dekat dengan smart contract, yang sekarang jadi tempat saya menghabiskan sebagian besar waktu.',
-    ],
-  ),
-  howIWork: t(
-    [
-    'I learn best by shipping things: side projects, weekend experiments, and more hackathon builds than my sleep schedule would like.',
-    'I work across the whole stack. On the frontend I care about interfaces that feel fast and a little bit fun, like this tiny OS. On the backend I like designing clean APIs and figuring out how data should flow. On-chain, I write smart contracts in Solidity and test them with Foundry, often against a fork of the real network.',
-    'Hackathons taught me to go from idea to working demo in a couple of days, work with people I just met, and keep calm when the deploy breaks five minutes before judging.',
-    ],
-    [
-      'Saya belajar paling baik dengan merilis sesuatu: side project, eksperimen akhir pekan, dan lebih banyak proyek hackathon daripada yang diinginkan jam tidur saya.',
-      'Saya mengerjakan seluruh stack. Di frontend saya peduli pada antarmuka yang terasa cepat dan sedikit menyenangkan, seperti OS mungil ini. Di backend saya suka merancang API yang rapi dan memikirkan bagaimana data seharusnya mengalir. On-chain, saya menulis smart contract dengan Solidity dan mengujinya dengan Foundry, sering kali pada fork dari jaringan aslinya.',
-      'Hackathon mengajari saya membawa ide jadi demo yang jalan dalam beberapa hari, bekerja dengan orang yang baru saya kenal, dan tetap tenang saat deploy rusak lima menit sebelum penjurian.',
+      'Kemenangan itulah yang menarik saya ke Web3 dan ke dunia hackathon untuk seterusnya, dan ritmenya langsung cepat: dari April sampai November 2026 saya ikut 15 hackathon, sampai empat sekaligus dalam satu bulan. Kami terus mengembangkan PassChick dan masuk Top 10 Celo Proof of Ship, sebagai proyek peringkat 1 dari Indonesia. Tarkam, escrow hadiah on-chain untuk turnamen sepak bola akar rumput, menjadi Overall Winner dan pemenang track WDK di Tether Developers Cup, dan Snitch meraih juara 3 di ChainHack.',
+      'Sebagian besar proyek saya pulang tanpa hadiah, dan justru dari situ saya paling banyak belajar. Demo yang bisa dicoba juri dalam dua menit lebih berharga daripada sepuluh fitur setengah jadi. Masalahnya harus jelas dulu sebelum teknologinya. Dan sesuatu yang benar-benar jalan di jaringan asli jauh lebih meyakinkan daripada slide.',
+      'Peran saya ikut bergeser di sepanjang jalan: frontend di Laporin Aja!, backend di PassChick, full stack di Tarkam, lalu makin dalam ke smart contract, yang sekarang jadi tempat saya menghabiskan sebagian besar waktu.',
+      'Belakangan saya terus kembali ke satu masalah: saham tokenisasi. Sahamnya diperdagangkan on-chain nonstop, tapi pasar aslinya tutup setiap malam dan setiap akhir pekan, dan celah itulah yang merugikan orang. Nokturn, Reckonz, Halyard, dan Levra masing-masing menangani sisi yang berbeda, dan Levra akhirnya memenangkan bounty Privy di Monad Metropolis.',
+      'Dua proyek terakhir saya kerjakan sendirian. Potluck memberi dApp apa pun riwayat on-chain-nya tanpa server indexer: datanya disimpan di Portaldot, dan browser memeriksanya langsung ke chain asalnya. Ejecto adalah launchpad memecoin di NEAR yang tiap koinnya punya kursi lontar, jadi saat sebuah koin mati, semua holder-nya keluar bersama dengan pembagian yang adil. Tanpa rekan setim yang mengecek pekerjaan saya, saya belajar membuat pemeriksanya sendiri: tes untuk setiap klaim, dan cara bagi juri untuk memverifikasi semuanya tanpa harus percaya begitu saja pada saya.',
+      'Saya belum tahu persis apa yang akan saya bangun berikutnya, dan itu tidak masalah. Yang saya tahu, saya ingin terus belajar dari orang yang lebih berpengalaman dan mengerjakan produk yang benar-benar dipakai orang. Kalau timmu butuh engineer untuk internship, kerja remote, atau proyek freelance, saya senang sekali diajak ngobrol.',
     ],
   ),
   hobbies: t(
@@ -69,7 +63,7 @@ export const profile = {
     ],
   ),
   // Photos in the About Me story. Each one shows right after the paragraph at index `after` in `about`,
-  // and figures are numbered in reading order. A hackathon photo would go after 3 (Monad Blitz Jogja).
+  // and figures are numbered in reading order. A hackathon photo would go after 2 (Monad Blitz Jogja).
   storyPhotos: [
     {
       after: 0,

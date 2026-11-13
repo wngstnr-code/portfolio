@@ -29,12 +29,10 @@ export default function About({ ctx }: { ctx: AppContext }) {
       <p>
         {t(
           <>
-            Thanks for stopping by! I hope you enjoy poking around this little OS as much as I enjoyed building it. If
-            you want to talk, use the {open('contact', 'contact page')} or email me at {email}.
+            Thanks for stopping by! I hope you enjoy poking around this little OS as much as I enjoyed building it.
           </>,
           <>
-            Terima kasih sudah mampir! Semoga kamu senang menjelajahi OS mungil ini seperti saya senang membuatnya. Kalau
-            mau ngobrol, pakai {open('contact', 'halaman kontak')} atau kirim email ke {email}.
+            Terima kasih sudah mampir! Semoga kamu senang menjelajahi OS mungil ini seperti saya senang membuatnya.
           </>,
         )}
       </p>
@@ -66,11 +64,6 @@ export default function About({ ctx }: { ctx: AppContext }) {
         <li>{open('experience', <><b>{eventCount}</b> {t('hackathons', 'hackathon')}</>)}</li>
         <li>{open('experience', <><b>{awards}</b> {t('awards', 'penghargaan')}</>)}</li>
       </ul>
-
-      <h2>{t('How I Work', 'Cara Saya Bekerja')}</h2>
-      {profile.howIWork.map((p) => (
-        <p key={p}>{p}</p>
-      ))}
 
       <h2>{t('Outside of Code', 'Di Luar Kode')}</h2>
       <div className={profile.hobbyPhoto ? 'hobbies with-photo' : 'hobbies'}>

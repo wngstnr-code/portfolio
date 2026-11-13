@@ -67,8 +67,6 @@ export function aboutText() {
     '',
     heading(t('About me', 'Tentang saya')),
     ...profile.about.map((p) => wrap(p) + '\n'),
-    heading(t('How I work', 'Cara saya bekerja')),
-    ...profile.howIWork.map((p) => wrap(p) + '\n'),
     heading(t('Outside of code', 'Di luar kode')),
     ...profile.hobbies.map((p) => wrap(p) + '\n'),
   ].join('\n')
