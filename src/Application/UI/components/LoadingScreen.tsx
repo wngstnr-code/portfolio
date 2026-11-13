@@ -12,7 +12,7 @@ type Line = { path: string; size: string };
 
 // Shown once the build finishes (kept in sync with the OS content by hand)
 const STATS: [string, string][] = [
-    ['Projects shipped', '12'],
+    ['Projects shipped', '14'],
     ['Hackathons won', '5'],
     ['Prize money', '$12,550'],
 ];

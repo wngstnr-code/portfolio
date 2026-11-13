@@ -67,17 +67,17 @@ export const projectFolders: FolderInfo[] = [
     topic: 'Proof & trust',
     badge: 'shield',
     blurb: t(
-      "Claims that usually ask you to take someone's word for it, turned into something you can check on-chain: compliance, originality, a sealed strategy and a credit history.",
-      'Klaim yang biasanya meminta kamu percaya begitu saja, diubah jadi sesuatu yang bisa dicek on-chain: kepatuhan, orisinalitas, strategi tersegel, dan riwayat kredit.',
+      "Claims that usually ask you to take someone's word for it, turned into something you can check on-chain: compliance, originality, a sealed strategy, a credit history and a dApp's own history.",
+      'Klaim yang biasanya meminta kamu percaya begitu saja, diubah jadi sesuatu yang bisa dicek on-chain: kepatuhan, orisinalitas, strategi tersegel, riwayat kredit, dan riwayat sebuah dApp.',
     ),
     story: t(
       [
-        "A lot of systems still run on someone's word: a PDF certificate, a claim that a work is original, a strategist promising to follow the rules, a credit history nobody outside one chain can see. These four projects each take one of those promises and turn it into something anyone can check on-chain.",
-        'They use different tools to get there, from attestations and bonds to trusted hardware and block proofs. The idea behind them is the same: trust the proof, not the person making the claim.',
+        "A lot of systems still run on someone's word: a PDF certificate, a claim that a work is original, a strategist promising to follow the rules, a credit history nobody outside one chain can see, an indexer database every dApp has to trust. These five projects each take one of those promises and turn it into something anyone can check on-chain.",
+        'They use different tools to get there, from attestations and bonds to trusted hardware, block proofs and history checked row by row against the chain. The idea behind them is the same: trust the proof, not the person making the claim.',
       ],
       [
-        'Banyak sistem masih berjalan dengan mengandalkan omongan seseorang: sertifikat PDF, klaim bahwa sebuah karya orisinal, strategist yang berjanji mengikuti aturan, riwayat kredit yang tidak bisa dilihat siapa pun di luar satu chain. Keempat proyek ini masing-masing mengambil satu janji semacam itu dan mengubahnya jadi sesuatu yang bisa dicek siapa pun on-chain.',
-        'Alat yang dipakai berbeda-beda, dari atestasi dan bond sampai hardware tepercaya dan block proof. Gagasan di baliknya sama: percayai buktinya, bukan orang yang membuat klaim.',
+        'Banyak sistem masih berjalan dengan mengandalkan omongan seseorang: sertifikat PDF, klaim bahwa sebuah karya orisinal, strategist yang berjanji mengikuti aturan, riwayat kredit yang tidak bisa dilihat siapa pun di luar satu chain, database indexer yang harus dipercaya setiap dApp. Kelima proyek ini masing-masing mengambil satu janji semacam itu dan mengubahnya jadi sesuatu yang bisa dicek siapa pun on-chain.',
+        'Alat yang dipakai berbeda-beda, dari atestasi dan bond sampai hardware tepercaya, block proof, dan riwayat yang dicek baris demi baris ke chain-nya. Gagasan di baliknya sama: percayai buktinya, bukan orang yang membuat klaim.',
       ],
     ),
     angles: {
@@ -97,6 +97,10 @@ export const projectFolders: FolderInfo[] = [
         'EUDR compliance attestations on Base that revoke themselves when new satellite alerts contradict the evidence.',
         'Atestasi kepatuhan EUDR di Base yang mencabut dirinya sendiri saat peringatan satelit baru bertentangan dengan buktinya.',
       ),
+      Potluck: t(
+        'On-chain history for any dApp with no indexer server: stored on Portaldot, and checked in the browser against the chain it came from, down to every balance.',
+        'Riwayat on-chain untuk dApp apa pun tanpa server indexer: disimpan di Portaldot, dan dicek di browser langsung ke chain asalnya, sampai ke setiap saldo.',
+      ),
     },
   },
   {
@@ -104,16 +108,16 @@ export const projectFolders: FolderInfo[] = [
     topic: 'Community apps',
     badge: 'people',
     blurb: t(
-      'Apps for everyday people: football tournaments, an arcade game and a way to report public problems.',
-      'Aplikasi untuk orang sehari-hari: turnamen sepak bola, game arcade, dan cara melaporkan masalah publik.',
+      'Apps for everyday people: football tournaments, an arcade game, a way to report public problems and memecoins that do not leave their holders behind.',
+      'Aplikasi untuk orang sehari-hari: turnamen sepak bola, game arcade, cara melaporkan masalah publik, dan memecoin yang tidak meninggalkan holder-nya.',
     ),
     story: t(
       [
-        'Not everything I build is for traders. These three are for everyday people: amateur football teams, players looking for a quick game, and citizens who want a public problem fixed.',
+        'Not everything I build is for traders. These four are for everyday people: amateur football teams, players looking for a quick game, citizens who want a public problem fixed, and memecoin holders who do not want to be the last one out.',
         'They are also where my competition story started. Laporin Aja! was my first real competition, at GEMASTIK XVIII. PassChick won my first hackathon at Monad Blitz Jogja, and Tarkam became my biggest win so far a few months later.',
       ],
       [
-        'Tidak semua yang saya buat ditujukan untuk trader. Ketiga proyek ini untuk orang sehari-hari: tim sepak bola amatir, pemain yang mencari game singkat, dan warga yang ingin masalah publik diselesaikan.',
+        'Tidak semua yang saya buat ditujukan untuk trader. Keempat proyek ini untuk orang sehari-hari: tim sepak bola amatir, pemain yang mencari game singkat, warga yang ingin masalah publik diselesaikan, dan holder memecoin yang tidak mau jadi yang terakhir keluar.',
         'Di sinilah juga cerita kompetisi saya dimulai. Laporin Aja! adalah kompetisi sungguhan pertama saya, di GEMASTIK XVIII. PassChick memenangkan hackathon pertama saya di Monad Blitz Jogja, dan Tarkam menjadi kemenangan terbesar saya sejauh ini beberapa bulan kemudian.',
       ],
     ),
@@ -129,6 +133,10 @@ export const projectFolders: FolderInfo[] = [
       Tarkam: t(
         'Prize money for grassroots football tournaments, held in an escrow contract the organizer cannot withdraw from.',
         'Uang hadiah turnamen sepak bola akar rumput, disimpan di contract escrow yang tidak bisa ditarik oleh panitia.',
+      ),
+      Ejecto: t(
+        'Memecoins on NEAR with an ejection seat: when a coin dies, every holder exits together at one fair split, and the most loyal get paid from its fund.',
+        'Memecoin di NEAR dengan kursi lontar: saat sebuah koin mati, semua holder keluar bersama dengan pembagian yang adil, dan yang paling setia dibayar dari dananya.',
       ),
     },
   },

@@ -189,6 +189,99 @@ export const projectDetails: Record<string, ProjectDetails> = {
     ),
     links: [],
   },
+  'Potluck': {
+    screenshot: shot('potluck'),
+    problem: t(
+      [
+        'RPC nodes tell a dApp what the state is right now. But dApps also need history: transfers, holders, who inherited what, and when. Today almost every dApp runs or rents an indexer server to get it.',
+        'That means users have to trust the server database, and when the server goes away, the history goes with it.',
+      ],
+      [
+        'Node RPC hanya memberi tahu kondisi state saat ini. Padahal dApp juga butuh riwayat: transfer, holder, siapa mewarisi apa, dan kapan. Sekarang hampir semua dApp menjalankan atau menyewa indexer server untuk itu.',
+        'Artinya pengguna harus percaya pada database server tersebut, dan kalau servernya hilang, riwayatnya ikut hilang.',
+      ],
+    ),
+    howItWorks: t(
+      [
+        'A publisher runs a JSON spec against a source chain (Polkadot Asset Hub, Kusama Asset Hub or Portaldot). The result is compact index chunks stored in Portaldot TransactionStorage, where validators must keep proving they hold the data. A manifest is registered in PotluckRegistry.sol, a Solidity contract on pallet-revive that I deployed to both PVM and EVM.',
+        'The browser fetches only the chunks it needs and verifies them against the source chain, not against the publisher. L1 checks integrity, L2 re-derives every row from its block events, and L3 reconciles balances so even hidden rows get caught. When direct sync is cheap the SDK syncs directly, otherwise it uses verified snapshots. A lying publisher gets flagged on chain.',
+      ],
+      [
+        'Seorang publisher menjalankan spec JSON terhadap source chain (Polkadot Asset Hub, Kusama Asset Hub, atau Portaldot). Hasilnya chunk index yang ringkas, disimpan di Portaldot TransactionStorage, tempat validator harus terus membuktikan mereka menyimpan datanya. Manifest didaftarkan di PotluckRegistry.sol, smart contract Solidity di pallet-revive yang saya deploy ke PVM dan EVM.',
+        'Browser hanya mengambil chunk yang dibutuhkan lalu memverifikasinya ke source chain, bukan ke publisher. L1 memeriksa integritas, L2 menurunkan ulang tiap baris dari event blok, dan L3 merekonsiliasi saldo sehingga baris yang disembunyikan pun ketahuan. Kalau direct sync murah, SDK langsung sync. Kalau tidak, SDK memakai snapshot terverifikasi. Publisher yang berbohong akan ditandai on chain.',
+      ],
+    ),
+    whatIDid: t(
+      [
+        'Wrote PotluckRegistry.sol in Solidity, built for PVM and EVM and deployed to the Portaldot V3 testnet, with 21 Foundry tests at 100% coverage.',
+        'Built the core verification library: runtime-aware event decoding, canonical chunks and manifests, and the L1, L2 and L3 checks.',
+        'Built @potluck/client, a browser SDK with direct sync, snapshot loading, account history and a live tail.',
+        'Built the publisher CLI (build, verify, publish, renew, sync and a tamper demo that forges a chunk to show L3 catching it).',
+        'Built two static apps, Pantry for browsing and verifying histories and Wasiat-lite for inheritance plans, plus the landing page.',
+        'Published real histories to Portaldot, for example 114,460 Polkadot Asset Hub rows that load in the browser in about 6 seconds.',
+      ],
+      [
+        'Menulis PotluckRegistry.sol dalam Solidity, di-build untuk PVM dan EVM dan di-deploy ke testnet Portaldot V3, dengan 21 test Foundry dan coverage 100%.',
+        'Membangun library verifikasi inti: decoding event yang sadar runtime, chunk dan manifest kanonik, serta pemeriksaan L1, L2, dan L3.',
+        'Membangun @potluck/client, SDK browser dengan direct sync, loading snapshot, riwayat akun, dan live tail.',
+        'Membangun CLI publisher (build, verify, publish, renew, sync, dan demo tamper yang memalsukan chunk untuk menunjukkan L3 menangkapnya).',
+        'Membangun dua app statis, Pantry untuk menjelajah dan memverifikasi riwayat serta Wasiat-lite untuk rencana warisan, plus landing page.',
+        'Mempublikasikan riwayat nyata ke Portaldot, misalnya 114.460 baris Polkadot Asset Hub yang termuat di browser dalam sekitar 6 detik.',
+      ],
+    ),
+    links: [
+      { label: t('Pantry app', 'App Pantry'), url: 'https://wngstnr-code.github.io/potluck/pantry/' },
+      { label: 'Wasiat-lite', url: 'https://wngstnr-code.github.io/potluck/wasiat/' },
+      { label: t('Contract', 'Kontrak'), url: 'https://node-console.portaldot.dev/#/explorer/query/236926' },
+      { label: t('Docs', 'Dokumentasi'), url: 'https://github.com/wngstnr-code/potluck/blob/main/docs/ARCHITECTURE.md' },
+    ],
+  },
+  'Ejecto': {
+    screenshot: shot('ejecto'),
+    problem: t(
+      [
+        'Most memecoins die fast. When one does, holders race to sell into a falling curve: the fastest get something, the last ones get almost nothing.',
+        'The most loyal holders lose the most, and the fees they paid never come back to them.',
+      ],
+      [
+        'Kebanyakan memecoin mati cepat. Saat itu terjadi, holder berebut menjual ke curve yang jatuh: yang tercepat dapat sedikit, yang terakhir hampir tidak dapat apa-apa.',
+        'Holder paling setia justru rugi paling banyak, dan fee yang mereka bayar tidak pernah kembali.',
+      ],
+    ),
+    howItWorks: t(
+      [
+        'Every coin is its own Rust contract on NEAR with a bonding curve and no access keys, so nobody can upgrade or drain it. A small part of each trade goes into the Ejecto Fund. When trading volume stays under the alive line for 14 days, anyone can press EJECT. Trading stops forever and each holder claims a pro-rata share of the reserve, plus a fund share weighted by NEAR at risk times time held.',
+        'A dying coin can also be rescued. In a Mayday, the crew pledges NEAR for 3 days toward a target. If it is reached, all pledges buy in at one price and the coin lives on. If not, every pledge comes back in full. In my 500-coin simulation, the share of the last quarter of sellers wiped out fell from 24.8% to 0%.',
+      ],
+      [
+        'Setiap coin adalah contract Rust sendiri di NEAR dengan bonding curve dan tanpa access key, jadi tidak ada yang bisa meng-upgrade atau menguras isinya. Sebagian kecil dari tiap trade masuk ke Ejecto Fund. Kalau volume trading tetap di bawah alive line selama 14 hari, siapa pun bisa menekan EJECT. Trading berhenti selamanya dan tiap holder mengklaim bagian pro-rata dari reserve, ditambah bagian fund yang dibobot oleh NEAR yang dipertaruhkan dikali lama memegang.',
+        'Coin yang sekarat juga bisa diselamatkan. Dalam Mayday, crew menjanjikan NEAR selama 3 hari menuju sebuah target. Kalau tercapai, semua pledge membeli di satu harga dan coin hidup lagi. Kalau tidak, setiap pledge kembali penuh. Dalam simulasi 500 coin saya, porsi seperempat penjual terakhir yang habis terkuras turun dari 24,8% menjadi 0%.',
+      ],
+    ),
+    whatIDid: t(
+      [
+        'Wrote the coin contract in Rust: bonding curve, Ejecto Fund, alive detector, EJECT and claim, and the Mayday rescue with no loop over pledgers.',
+        'Wrote the factory contract that launches each coin keyless in one atomic batch, then froze it and removed its key. Both contracts are source verified on NearBlocks.',
+        'Wrote 100 coin unit tests, 18 factory tests and 5 sandbox tests, plus a chain check script that re-verifies the live deployment without a wallet.',
+        'Built an agent-based simulation of 500 coins first, to test the fund and the Mayday before writing the contracts.',
+        'Built the static web app in Next.js: landing, Coins, Coin, Launch and My seats, with price history rebuilt from on-chain events and wallet sign-in through NEAR Connect.',
+        'Deployed everything to NEAR testnet, recorded the demo run on chain and shipped the app on Vercel.',
+      ],
+      [
+        'Menulis contract coin dalam Rust: bonding curve, Ejecto Fund, alive detector, EJECT dan claim, serta rescue Mayday tanpa loop atas para pledger.',
+        'Menulis contract factory yang meluncurkan tiap coin tanpa key dalam satu atomic batch, lalu membekukannya dan menghapus key-nya. Kedua contract sudah source verified di NearBlocks.',
+        'Menulis 100 unit test coin, 18 test factory, dan 5 test sandbox, plus script chain check yang memverifikasi ulang deployment live tanpa wallet.',
+        'Membangun simulasi berbasis agen untuk 500 coin lebih dulu, untuk menguji fund dan Mayday sebelum contract ditulis.',
+        'Membangun web app statis dengan Next.js: landing, Coins, Coin, Launch, dan My seats, dengan riwayat harga yang disusun ulang dari event on-chain dan login wallet lewat NEAR Connect.',
+        'Men-deploy semuanya ke testnet NEAR, merekam demo run on chain, dan merilis app di Vercel.',
+      ],
+    ),
+    links: [
+      { label: t('Demo video', 'Video demo'), url: 'https://x.com/Dudung_gg/status/2120827304754766145' },
+      { label: t('Contract', 'Kontrak'), url: 'https://testnet.nearblocks.io/address/fleet.ejecto.testnet/contract/code' },
+      { label: t('Docs', 'Dokumentasi'), url: 'https://github.com/wngstnr-code/ejecto/blob/main/docs/mechanism.md' },
+    ],
+  },
   'Levra': {
     screenshot: shot('levra'),
     awardImages: [

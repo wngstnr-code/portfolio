@@ -139,6 +139,36 @@ const logo = (file: string) => `${import.meta.env.BASE_URL}logos/${file}`
 
 export const projects: Project[] = [
   {
+    name: 'Ejecto',
+    topic: 'Community apps',
+    role: 'Full Stack Engineer',
+    logo: logo('ejecto.svg'),
+    date: 'Nov 2026',
+    event: 'NEAR Hackathon 2026 (Memecoins With Mechanics track)',
+    summary: t(
+      'A memecoin launchpad on NEAR where every coin has an ejection seat. Each coin is a keyless Rust contract that fills a fund from its own trades. When the coin dies, anyone can press EJECT and every holder claims one fair split, with the fund paying the most loyal. A Mayday lets the crew buy a dying coin back to life together, and nobody loses a cent if the rescue fails.',
+      'Launchpad memecoin di NEAR yang tiap koinnya punya kursi lontar. Setiap koin adalah contract Rust tanpa key yang mengisi dananya sendiri dari setiap trade. Saat koinnya mati, siapa pun bisa menekan EJECT dan setiap holder mengklaim pembagian yang adil, dengan dana yang membayar holder paling setia. Lewat Mayday, crew bisa membeli koin yang sekarat bersama-sama sampai hidup lagi, dan tidak ada yang rugi sepeser pun kalau penyelamatannya gagal.',
+    ),
+    stack: ['Rust (NEAR)', 'TypeScript', 'Next.js', 'React Three Fiber', 'Tailwind CSS', 'NEAR Connect'],
+    url: 'https://ejecto.vercel.app',
+    repo: gh('ejecto'),
+  },
+  {
+    name: 'Potluck',
+    topic: 'Proof & trust',
+    role: 'Full Stack Engineer',
+    logo: logo('potluck.svg'),
+    date: 'Oct 2026',
+    event: 'Portaldot Hacker House 2026 (Modular Cloud & Middleware track)',
+    summary: t(
+      'On-chain history for any dApp, with no indexer server. Publishers store compact index chunks on Portaldot, and the browser loads only the chunks it needs and checks every row and every balance against the chain the data came from, so a lying publisher gets caught.',
+      'Riwayat on-chain untuk dApp apa pun, tanpa server indexer. Publisher menyimpan chunk index yang ringkas di Portaldot, lalu browser hanya memuat chunk yang dibutuhkan dan mengecek setiap baris dan setiap saldo langsung ke chain asal datanya, sehingga publisher yang berbohong pasti ketahuan.',
+    ),
+    stack: ['Solidity (pallet-revive)', 'TypeScript', 'React', 'Polkadot.js', 'Foundry', 'Next.js'],
+    url: 'https://wngstnr-code.github.io/potluck/',
+    repo: gh('potluck'),
+  },
+  {
     name: 'Tarkam',
     topic: 'Community apps',
     role: 'Full Stack Engineer',
