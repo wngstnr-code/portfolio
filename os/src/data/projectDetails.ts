@@ -5,6 +5,8 @@ import { t } from '../i18n.ts'
 
 export type ProjectDetails = {
   screenshot?: string
+  // Award proof shown after the screenshot, like a winner card from the organizer
+  awardImages?: { src: string; width: number; height: number; caption: string }[]
   problem: string[]
   howItWorks: string[]
   whatIDid: string[]
@@ -14,10 +16,23 @@ export type ProjectDetails = {
 
 // Screenshots live in os/public/shots; BASE_URL keeps paths right when served under /os/
 const shot = (slug: string) => `${import.meta.env.BASE_URL}shots/${slug}.jpg`
+// Award images live in os/public/awards
+const award = (file: string) => `${import.meta.env.BASE_URL}awards/${file}`
 
 export const projectDetails: Record<string, ProjectDetails> = {
   'Tarkam': {
     screenshot: shot('tarkam'),
+    awardImages: [
+      {
+        src: award('tarkam-winners.jpg'),
+        width: 1600,
+        height: 900,
+        caption: t(
+          'The Tether Developers Cup winners announcement: Tarkam took both Overall Winner and the WDK track.',
+          'Pengumuman pemenang Tether Developers Cup: Tarkam meraih Overall Winner sekaligus track WDK.',
+        ),
+      },
+    ],
     problem: t(
       [
         'Indonesia runs thousands of grassroots football tournaments each year, called tarkam. Village cups and neighborhood leagues collect entry fees of Rp 200K to 2M per team and offer prize pools worth millions of rupiah. All of that money is cash, held personally by the organizing committee.',
@@ -61,6 +76,26 @@ export const projectDetails: Record<string, ProjectDetails> = {
   },
   'PassChick': {
     screenshot: shot('passchick'),
+    awardImages: [
+      {
+        src: award('passchick-blitz.jpg'),
+        width: 1600,
+        height: 900,
+        caption: t(
+          '1st place and $600 at Monad Blitz Jogja Vol. 1, my first hackathon.',
+          'Juara 1 dan $600 di Monad Blitz Jogja Vol. 1, hackathon pertama saya.',
+        ),
+      },
+      {
+        src: award('passchick-celo.jpg'),
+        width: 1600,
+        height: 900,
+        caption: t(
+          'The final Celo Proof of Ship (May 2026) leaderboard for Indonesia: PassChick ranked 1st, and 10th overall.',
+          'Leaderboard final Celo Proof of Ship (Mei 2026) dari Indonesia: PassChick di peringkat 1, dan peringkat 10 secara keseluruhan.',
+        ),
+      },
+    ],
     problem: t(
       [
         'Crash games are easy to exploit with bots. A script can time its exit perfectly, drain rewards and make the game worse for real players.',
@@ -105,6 +140,17 @@ export const projectDetails: Record<string, ProjectDetails> = {
   },
   'Snitch': {
     screenshot: shot('snitch'),
+    awardImages: [
+      {
+        src: award('snitch-chainhack.jpg'),
+        width: 1600,
+        height: 900,
+        caption: t(
+          'The ChainHack 2026 results, announced after Demo Day: Snitch took 3rd place.',
+          'Hasil ChainHack 2026 yang diumumkan setelah Demo Day: Snitch meraih juara 3.',
+        ),
+      },
+    ],
     problem: t(
       [
         'The EU deforestation regulation (EUDR) applies from 30 December 2026. Exporters of palm oil, rubber and timber must show plot-level geolocation and proof of no deforestation after 31 December 2020. Today the proof is usually a PDF certificate, signed once and valid for a year.',
@@ -145,6 +191,17 @@ export const projectDetails: Record<string, ProjectDetails> = {
   },
   'Levra': {
     screenshot: shot('levra'),
+    awardImages: [
+      {
+        src: award('levra-card.jpg'),
+        width: 1600,
+        height: 900,
+        caption: t(
+          'The Metropolis winner card: $5,000 from the Privy bounty, shared by Monad.',
+          'Kartu pemenang Metropolis: $5.000 dari bounty Privy, dibagikan oleh Monad.',
+        ),
+      },
+    ],
     problem: t(
       [
         'Tokenized stocks trade around the clock on Monad, but their price only moves for real while the US market is open. A leveraged position that looks safe on Friday evening can sit far past its liquidation price on Monday morning, and the holder cannot react over the weekend.',

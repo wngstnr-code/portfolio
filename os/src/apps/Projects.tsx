@@ -224,6 +224,15 @@ function ProjectPage({ p, go, ctx }: { p: Project; go: (v: View) => void; ctx: A
         </figure>
       )}
 
+      {d?.awardImages?.map((img, n) => (
+        <figure key={img.src} className="figure wide">
+          <img src={img.src} alt={img.caption} width={img.width} height={img.height} loading="lazy" />
+          <figcaption>
+            <b>{t(`Figure ${n + (d.screenshot ? 2 : 1)}:`, `Gambar ${n + (d.screenshot ? 2 : 1)}:`)}</b> {img.caption}
+          </figcaption>
+        </figure>
+      ))}
+
       {d && (
         <>
           <h2>{t('The problem', 'Masalahnya')}</h2>
