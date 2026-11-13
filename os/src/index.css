@@ -218,6 +218,16 @@ a { color: var(--navy); }
 }
 .timeline li.won::before { background: #ffd700; }
 .timeline-date { color: var(--muted); font-size: 16px; white-space: nowrap; padding-top: 1px; }
+.timeline-filter { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 0; }
+.timeline-filter .btn { min-width: 0; padding: 4px 12px; font-size: 16px; }
+.timeline-filter .btn.pressed { box-shadow: var(--pressed); background: var(--light); font-weight: 700; }
+.timeline li.timeline-month { display: block; padding: 0 0 4px; }
+.timeline li.timeline-month::before { background: var(--navy); }
+.timeline-month h3 { margin: 0 0 8px; font-size: 17px; color: var(--navy); }
+.timeline-month ol { list-style: none; margin: 0; padding: 0; }
+.timeline-month ol li { display: block; padding: 0 0 12px; }
+.timeline-month ol li::before { display: none; }
+.timeline-what { font-size: 16px; color: var(--muted); }
 .timeline-award { display: inline-block; margin-top: 4px; padding: 2px 8px; background: #ffffe1; border: 1px solid var(--dark); font-weight: 700; font-size: 16px; }
 .skill-group h3 { margin: 14px 0 4px; font-size: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .skill-row {

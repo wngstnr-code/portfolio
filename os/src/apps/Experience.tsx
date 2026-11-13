@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { education, eventCount, experience, organizations, profile, projects, type Job, type Project } from '../data/profile.ts'
-import { stops, totalPrize, wins } from '../data/timeline.ts'
+import { stops, totalPrize, wins, type Stop } from '../data/timeline.ts'
 import ResumeButton from '../components/ResumeButton.tsx'
 import { requestProject } from '../projectLink.ts'
 import { skillUsage } from '../data/skillUsage.ts'
@@ -37,11 +37,28 @@ function Entry({ name, period, role, place, about, points }: {
   )
 }
 
+// Chains across all projects, the most used first
+const chains = [...new Set(projects.flatMap((p) => p.chains ?? []))]
+  .map((chain) => ({ chain, used: projects.filter((p) => p.chains?.includes(chain)) }))
+  .sort((a, b) => b.used.length - a.used.length)
+
+const won = (s: Stop) => Boolean(s.award?.prizeUsd)
+
+// Consecutive stops in the same month, under one heading
+const byMonth = (list: Stop[]) =>
+  list.reduce<{ month: string; items: Stop[] }[]>((groups, s) => {
+    const last = groups[groups.length - 1]
+    if (last?.month === s.date) last.items.push(s)
+    else groups.push({ month: s.date, items: [s] })
+    return groups
+  }, [])
+
 const jobEntry = (job: Job) => (
   <Entry key={job.company + job.period} name={job.company} period={job.period} role={job.title} about={job.about} points={job.points} />
 )
 
 export default function Experience({ ctx }: { ctx: AppContext }) {
+  const [winsOnly, setWinsOnly] = useState(false)
   const link = (label: ReactNode, onClick: () => void) => (
     <button type="button" className="link-btn" onClick={onClick}>
       {label}
@@ -59,18 +76,19 @@ export default function Experience({ ctx }: { ctx: AppContext }) {
       <p className="subtitle">{t('& the road so far', '& perjalanan sejauh ini')}</p>
       <p>
         {t(
-          'I have not had a job or an internship yet. So far my experience comes from three places: my degree at UGM, the committees I joined on campus, and a lot of hackathons. The hackathons are where I learned the most, so they get the biggest part of this page.',
-          'Saya belum pernah punya pekerjaan atau magang. Sejauh ini pengalaman saya datang dari tiga tempat: kuliah di UGM, kepanitiaan yang saya ikuti di kampus, dan banyak hackathon. Hackathon adalah tempat saya belajar paling banyak, jadi bagian terbesar halaman ini untuk mereka.',
+          'My experience so far comes from three places: 15 hackathons in eight months, two projects I built entirely on my own, and the committees I joined at UGM. The hackathons are where I learned the most, so they get the biggest part of this page.',
+          'Pengalaman saya sejauh ini datang dari tiga tempat: 15 hackathon dalam delapan bulan, dua proyek yang saya bangun sepenuhnya sendiri, dan kepanitiaan yang saya ikuti di UGM. Hackathon adalah tempat saya belajar paling banyak, jadi bagian terbesar halaman ini untuk mereka.',
         )}
       </p>
       <p>
         {t(
           <>
-            If you have an internship or a team that needs another builder, I would love to hear about it through the{' '}
-            {link('contact page', () => ctx.launch('contact'))}.
+            I'm looking for an internship, a remote role or freelance work. If you have one, or a team that needs another
+            builder, I would love to hear about it through the {link('contact page', () => ctx.launch('contact'))}.
           </>,
           <>
-            Kalau kamu punya lowongan magang atau tim yang butuh builder tambahan, saya senang sekali mendengarnya lewat{' '}
+            Saya sedang mencari internship, kerja remote, atau proyek freelance. Kalau kamu punya salah satunya, atau tim
+            yang butuh builder tambahan, saya senang sekali mendengarnya lewat{' '}
             {link('halaman kontak', () => ctx.launch('contact'))}.
           </>,
         )}
@@ -115,23 +133,36 @@ export default function Experience({ ctx }: { ctx: AppContext }) {
           <b>{eventCount}</b> {t('events', 'acara')}
         </li>
       </ul>
+      <div className="timeline-filter" role="group" aria-label={t('Filter the timeline', 'Saring timeline')}>
+        <button type="button" className={winsOnly ? 'btn' : 'btn pressed'} aria-pressed={!winsOnly} onClick={() => setWinsOnly(false)}>
+          {t('All', 'Semua')} ({stops.length})
+        </button>
+        <button type="button" className={winsOnly ? 'btn pressed' : 'btn'} aria-pressed={winsOnly} onClick={() => setWinsOnly(true)}>
+          🏆 {t('Wins', 'Yang menang')} ({stops.filter(won).length})
+        </button>
+      </div>
       <ol className="timeline">
-        {stops.map((s) => (
-          <li key={s.event + s.project.name} className={s.award?.prizeUsd ? 'won' : undefined}>
-            <span className="timeline-date">{localDate(s.date)}</span>
-            <div>
-              <b>{s.event}</b>
-              <div>
-                {t('with', 'bersama')} {openProject(s.project)} <span className="muted">· {s.project.role}</span>
-              </div>
-              {s.award && (
-                <div className="timeline-award">
-                  {s.award.badge ?? '🏆'} {s.award.title}
-                  {s.award.prize && ` · ${s.award.prize}`}
-                  {s.award.note && ` · ${s.award.note}`}
-                </div>
-              )}
-            </div>
+        {byMonth(winsOnly ? stops.filter(won) : stops).map((g) => (
+          <li key={g.month} className="timeline-month">
+            <h3>{localDate(g.month)}</h3>
+            <ol>
+              {g.items.map((s) => (
+                <li key={s.event + s.project.name} className={won(s) ? 'won' : undefined}>
+                  <b>{s.event}</b>
+                  <div>
+                    {t('with', 'bersama')} {openProject(s.project)} <span className="muted">· {s.project.role}</span>
+                  </div>
+                  <div className="timeline-what">{s.project.tagline}</div>
+                  {s.award && (
+                    <div className="timeline-award">
+                      {s.award.badge ?? '🏆'} {s.award.title}
+                      {s.award.prize && ` · ${s.award.prize}`}
+                      {s.award.note && ` · ${s.award.note}`}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ol>
           </li>
         ))}
       </ol>
@@ -181,6 +212,39 @@ export default function Experience({ ctx }: { ctx: AppContext }) {
             })}
         </section>
       ))}
+      <section className="skill-group">
+        <h3>{t('Chains', 'Chain')}</h3>
+        <p className="muted">
+          {t(
+            `Every chain I have deployed to, on mainnet or testnet: ${chains.length} so far.`,
+            `Setiap chain yang pernah saya deploy, di mainnet atau testnet: ${chains.length} sejauh ini.`,
+          )}
+        </p>
+        {chains.map(({ chain, used }) => (
+          <div key={chain} className="skill-row">
+            <span className="skill-name">{chain}</span>
+            <span className="muted skill-count">
+              {t(`${used.length} ${used.length === 1 ? 'project' : 'projects'}`, `${used.length} proyek`)}
+            </span>
+            <span className="skill-projects">
+              {used.map((p) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  className="logo-btn"
+                  title={p.name}
+                  onClick={() => {
+                    requestProject(p.name)
+                    ctx.launch('projects')
+                  }}
+                >
+                  <img src={p.logo} alt={p.name} width={18} height={18} />
+                </button>
+              ))}
+            </span>
+          </div>
+        ))}
+      </section>
     </div>
   )
 }

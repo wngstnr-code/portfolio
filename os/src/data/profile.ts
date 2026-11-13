@@ -119,6 +119,10 @@ export type Project = {
   date: string
   summary: string
   stack: string[]
+  // One short line about the project, shown in the hackathon timeline
+  tagline: string
+  // Chains the project was deployed to (mainnet or testnet), listed in Experience
+  chains?: string[]
   event?: string
   awards?: string[]
   // The folder the project lives in, in the Projects window
@@ -134,6 +138,8 @@ const logo = (file: string) => `${import.meta.env.BASE_URL}logos/${file}`
 export const projects: Project[] = [
   {
     name: 'Ejecto',
+    tagline: t('Memecoins on NEAR with an ejection seat', 'Memecoin di NEAR dengan kursi lontar'),
+    chains: ['NEAR'],
     topic: 'Community apps',
     role: 'Full Stack Engineer',
     logo: logo('ejecto.svg'),
@@ -149,6 +155,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Potluck',
+    tagline: t('Verifiable dApp history with no indexer server', 'Riwayat dApp yang bisa diverifikasi tanpa server indexer'),
+    chains: ['Portaldot'],
     topic: 'Proof & trust',
     role: 'Full Stack Engineer',
     logo: logo('potluck.svg'),
@@ -164,6 +172,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Tarkam',
+    tagline: t('Prize escrow for grassroots football tournaments', 'Escrow hadiah untuk turnamen sepak bola akar rumput'),
+    chains: ['Ethereum'],
     topic: 'Community apps',
     role: 'Full Stack Engineer',
     logo: logo('tarkam.png'),
@@ -180,6 +190,8 @@ export const projects: Project[] = [
   },
   {
     name: 'PassChick',
+    tagline: t('A skill-based Web3 arcade game', 'Game arcade Web3 berbasis skill'),
+    chains: ['Celo'],
     topic: 'Community apps',
     role: 'Backend Engineer',
     logo: logo('passchick.png'),
@@ -199,6 +211,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Snitch',
+    tagline: t('EUDR compliance attestations that revoke themselves', 'Atestasi kepatuhan EUDR yang bisa mencabut dirinya sendiri'),
+    chains: ['Base'],
     topic: 'Proof & trust',
     role: 'Backend & Smart Contract Engineer',
     logo: logo('snitch.svg'),
@@ -215,6 +229,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Levra',
+    tagline: t('A margin account for tokenized stocks on Monad', 'Margin account untuk saham tokenisasi di Monad'),
+    chains: ['Monad'],
     topic: 'Tokenized stocks',
     role: 'Smart Contract Engineer',
     logo: logo('levra.svg'),
@@ -231,6 +247,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Halyard',
+    tagline: t('Weekend-safe loans against tokenized stocks', 'Pinjaman berjaminan saham tokenisasi yang aman di akhir pekan'),
+    chains: ['BNB Chain'],
     topic: 'Tokenized stocks',
     role: 'Full Stack Engineer',
     logo: logo('halyard.svg'),
@@ -246,6 +264,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Nokturn',
+    tagline: t('Batch-auction settlement for tokenized equities', 'Settlement batch auction untuk ekuitas tokenisasi'),
+    chains: ['Robinhood Chain'],
     topic: 'Tokenized stocks',
     role: 'Smart Contract Engineer',
     logo: logo('nokturn.svg'),
@@ -261,6 +281,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Dayzro',
+    tagline: t('Accepted invoices as on-chain receivables', 'Invoice yang sudah diterima jadi piutang on-chain'),
+    chains: ['Arc'],
     topic: 'Real-world assets',
     role: 'Full Stack Engineer',
     logo: logo('dayzro.svg'),
@@ -276,6 +298,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Reckonz',
+    tagline: t('Fair-value pricing and execution for tokenized equities', 'Harga wajar dan eksekusi untuk ekuitas tokenisasi'),
+    chains: ['X Layer'],
     topic: 'Tokenized stocks',
     role: 'Backend & Smart Contract Engineer',
     logo: logo('reckonz.svg'),
@@ -291,6 +315,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Corolary',
+    tagline: t('Portable on-chain credit history', 'Riwayat kredit on-chain yang portabel'),
+    chains: ['Creditcoin', 'Ethereum'],
     topic: 'Proof & trust',
     role: 'Backend & Smart Contract Engineer',
     logo: logo('corolary.svg'),
@@ -306,6 +332,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Cachet',
+    tagline: t('Collateral-backed originality certificates', 'Sertifikat orisinalitas berjaminan'),
+    chains: ['X Layer'],
     topic: 'Proof & trust',
     role: 'Backend & Frontend Engineer',
     logo: logo('cachet.svg'),
@@ -321,6 +349,8 @@ export const projects: Project[] = [
   },
   {
     name: 'SealedFi',
+    tagline: t('Sealed trading strategies with on-chain guardrails', 'Strategi trading tersegel dengan batasan on-chain'),
+    chains: ['Flare'],
     topic: 'Proof & trust',
     role: 'Backend & Frontend Engineer',
     logo: logo('sealedfi.svg'),
@@ -336,6 +366,8 @@ export const projects: Project[] = [
   },
   {
     name: 'Tanur',
+    tagline: t('Tokenized Indonesian nickel revenue', 'Pendapatan nikel Indonesia yang ditokenisasi'),
+    chains: ['Stellar'],
     topic: 'Real-world assets',
     role: 'Full Stack Engineer',
     logo: logo('tanur.svg'),
@@ -351,6 +383,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Traffic Volume Prediction',
+    tagline: t('Weighted KNN traffic prediction, written from scratch', 'Prediksi lalu lintas dengan Weighted KNN, ditulis dari nol'),
     topic: 'Machine learning',
     role: 'Machine Learning Engineer',
     logo: logo('traffic-knn.svg'),
@@ -364,6 +397,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Laporin Aja!',
+    tagline: t('A public complaint platform for Indonesian citizens', 'Platform pengaduan publik untuk warga Indonesia'),
     topic: 'Community apps',
     role: 'Frontend Engineer',
     logo: logo('laporinaja.png'),
@@ -435,8 +469,8 @@ export const education = {
   period: t('2024 – 2028 (expected)', '2024 – 2028 (perkiraan)'),
   location: 'Yogyakarta, Indonesia',
   about: t(
-    'Department of Electrical and Information Engineering (DTETI), Faculty of Engineering.',
-    'Departemen Teknik Elektro dan Teknologi Informasi (DTETI), Fakultas Teknik.',
+    'Currently in my fifth semester, at the Department of Electrical and Information Engineering (DTETI), Faculty of Engineering.',
+    'Saat ini semester 5, di Departemen Teknik Elektro dan Teknologi Informasi (DTETI), Fakultas Teknik.',
   ),
 }
 
