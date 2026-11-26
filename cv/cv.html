@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <title>CV - Wangsit Nursyahada</title>
 <style>
-  @page { size: A4; margin: 11mm 15mm; }
+  @page { size: A4; margin: 9mm 15mm; }
   * { box-sizing: border-box; }
   body {
     margin: 0; color: #111;
-    font-family: 'Times New Roman', Times, serif; font-size: 10.3pt; line-height: 1.26;
+    font-family: 'Times New Roman', Times, serif; font-size: 10.1pt; line-height: 1.24;
   }
   h1 { text-align: center; color: #1f3864; font-size: 21pt; letter-spacing: 0.5px; margin: 0; }
+  .headline { text-align: center; font-size: 10.5pt; margin: 1px 0 0; }
   .contact { text-align: center; font-size: 9pt; color: #444; margin: 2px 0 6px; white-space: nowrap; }
   .contact a { color: #1155cc; }
   h2 {
@@ -19,10 +20,10 @@
   }
   p { margin: 0; }
   .row { display: flex; justify-content: space-between; gap: 12px; }
-  .row + .row { margin-top: 0; }
+  .row > span:last-child { white-space: nowrap; }
   .sub { font-style: italic; color: #333; }
   .entry { margin-bottom: 3px; }
-  ul { margin: 2px 0 0; padding-left: 18px; }
+  ul { margin: 1px 0 0; padding-left: 18px; }
   li { margin: 0; }
   .skills p { margin: 0 0 1px; }
   .muted { color: #444; }
@@ -30,7 +31,9 @@
 </head>
 <body>
   <h1>WANGSIT NURSYAHADA</h1>
+  <p class="headline">Software Engineer (Full Stack &amp; Smart Contract)</p>
   <p class="contact">
+    Yogyakarta, Indonesia |
     wangsitsada1234@gmail.com |
     <a href="https://wngstnr.space">wngstnr.space</a> |
     <a href="https://www.linkedin.com/in/wangsitnursyahada">linkedin.com/in/wangsitnursyahada</a> |
@@ -39,71 +42,79 @@
 
   <h2>Profile Summary</h2>
   <p>
-    Information Engineering student (Class of 2024) at Universitas Gadjah Mada who learns best by shipping.
-    I build across the whole stack: interfaces that feel fast and a little bit fun, clean APIs and data flows on the
-    backend, and Web3 products with smart contracts on-chain. Since 2025 I have competed in 16 hackathons and
-    competitions, winning 5 awards and $12,550 in prizes, including Overall Winner at the Tether Developers Cup 2026.
-    Comfortable going from idea to working demo in days with new teams. Seeking Software Engineer internships
-    or full-time roles.
+    Full stack and smart contract engineer, studying Information Engineering at Universitas Gadjah Mada (Class of 2024).
+    I build Web3 products end to end: tested Solidity contracts, TypeScript backends with wallet login and on-chain
+    settlement, and Next.js frontends, with products live on Monad and Celo mainnet. Since 2025 I have entered 16 hackathons and competitions,
+    winning 5 awards and $12,550, including Overall Winner at the Tether Developers Cup 2026. Seeking Software Engineer or
+    Smart Contract Engineer internships and full-time roles.
   </p>
 
   <h2>Education</h2>
   <div class="entry">
-    <div class="row"><b>Universitas Gadjah Mada</b><span>2024 – 2028 (expected)</span></div>
+    <div class="row"><b>Universitas Gadjah Mada</b><span>2024 - 2028 (expected)</span></div>
     <div class="row sub"><span>Bachelor of Engineering, Information Engineering</span><span>Yogyakarta, Indonesia</span></div>
   </div>
 
-  <h2>Organizational &amp; Committee Experience</h2>
-  <div class="row"><span><b>Sub Coordinator of Event</b> | <i>Open House DTETI UGM 2025 — KMTETI FT UGM</i></span><span>Oct – Nov 2025</span></div>
-  <div class="row"><span><b>Staff of Event</b> | <i>Open House DTETI UGM 2024 — KMTETI FT UGM</i></span><span>Sep – Nov 2024</span></div>
-
   <h2>Projects</h2>
   <div class="entry">
-    <div class="row"><b>Tarkam — Full Stack Engineer</b><span>Jul 2026</span></div>
-    <div class="row sub"><span>Individual Project (Web3)</span><span>Next.js, TypeScript, Solidity, Tether WDK</span></div>
-    <ul><li>Designed and built an on-chain prize escrow app for grassroots football tournaments with no backend, using
-      self-custodial Tether WDK wallets; won Overall Winner and WDK Track Winner at the Tether Developers Cup 2026.</li></ul>
+    <div class="row"><b>Levra | Smart Contract Engineer</b><span>Oct 2026 - Now</span></div>
+    <div class="row sub"><span>Team Project: Margin account for tokenized stocks on Monad</span><span>Solidity, Foundry, Morpho, KyberSwap</span></div>
+    <ul>
+      <li>Wrote the core contracts for leveraged longs, shorts and lending from one account, using Morpho flash loans and KyberSwap
+        routing, with risk limits that tighten before the US market closes.</li>
+      <li>Tested with mainnet forks, fuzzing, invariants and Slither in CI; deployed five markets and a USDC vault to Monad mainnet.
+        Privy Bounty Winner at Monad Metropolis.</li>
+    </ul>
   </div>
   <div class="entry">
-    <div class="row"><b>PassChick — Backend Engineer</b><span>Apr 2026 – Now</span></div>
-    <div class="row sub"><span>Group Project (Web3 &amp; GameFi)</span><span>Node.js, TypeScript, PostgreSQL, WebSocket, Solidity</span></div>
-    <ul><li>Designed the backend architecture and integrated smart contracts for a skill-based Web3 arcade game; won 1st Place
-      at Monad Blitz Jogja and placed Top 10 (1st ranked from Indonesia) at Celo Proof of Ship.</li></ul>
+    <div class="row"><b>Tarkam | Full Stack Engineer</b><span>Jun 2026 - Jul 2026</span></div>
+    <div class="row sub"><span>Individual Project: On-chain prize escrow for grassroots football</span><span>Next.js, TypeScript, Solidity, Tether WDK</span></div>
+    <ul>
+      <li>Built the app from scratch on self-custodial Tether WDK wallets, with an escrow contract that needs M-of-N team approval
+        for payouts and refunds teams if the organizer disappears.</li>
+      <li>Added gasless onboarding with EIP-7702 and ERC-4337 and wrote 51 automated tests. Overall Winner and WDK Track Winner
+        at the Tether Developers Cup 2026.</li>
+    </ul>
   </div>
   <div class="entry">
-    <div class="row"><b>Snitch — Backend &amp; Smart Contract Engineer</b><span>Jul 2026 – Aug 2026</span></div>
-    <div class="row sub"><span>Group Project (Web3 &amp; AI)</span><span>Node.js, TypeScript, PostgreSQL, viem, Base (EAS)</span></div>
-    <ul><li>Designed the backend and integrated EAS attestations on Base for EUDR compliance certificates; built an AI agent and
-      cron watcher that check exporter claims against satellite deforestation alerts. 3rd Place at ChainHack 2026.</li></ul>
+    <div class="row"><b>PassChick | Backend Engineer</b><span>Apr 2026 - Now</span></div>
+    <div class="row sub"><span>Team Project: Skill-based Web3 arcade game on Celo mainnet</span><span>Node.js, Express, TypeScript, Socket.IO, Solidity</span></div>
+    <ul>
+      <li>Built the backend core: SIWE wallet login, settlement services, a real-time Socket.IO gateway, EIP-712 result signing,
+        and a chain listener with a recovery worker that replays missed events.</li>
+      <li>1st Place at Monad Blitz Jogja; Top 10 at Celo Proof of Ship (1st ranked project from Indonesia).</li>
+    </ul>
   </div>
   <div class="entry">
-    <div class="row"><b>Dayzro — Full Stack Engineer</b><span>Sep 2026</span></div>
-    <div class="row sub"><span>Group Project (Web3 &amp; Finance)</span><span>Next.js, Solidity, Foundry, wagmi</span></div>
-    <ul><li>Built the web app and contracts that turn buyer-accepted invoices into transferable on-chain receivables on Arc.</li></ul>
+    <div class="row"><b>Snitch | Backend &amp; Smart Contract Engineer</b><span>Jul 2026 - Aug 2026</span></div>
+    <div class="row sub"><span>Team Project: Self-revoking EUDR compliance attestations on Base</span><span>Node.js, TypeScript, PostgreSQL, viem, EAS</span></div>
+    <ul>
+      <li>Wrote the EAS client for attestations on Base, an AI agent that checks exporter claims against satellite deforestation
+        alerts, and a watcher that revokes attestations on new evidence. 3rd Place at ChainHack 2026.</li>
+    </ul>
   </div>
-  <div class="entry">
-    <div class="row"><b>Laporin Aja! — Frontend Engineer</b><span>Aug 2025</span></div>
-    <div class="row sub"><span>Group Project · GEMASTIK XVIII 2025 (Software Development)</span><span>React, Vite, Tailwind CSS</span></div>
-    <ul><li>Built the frontend of a public complaint platform where citizens across Indonesia report issues, track their status,
-      and upvote reports from others.</li></ul>
-  </div>
-  <p class="muted" style="margin-top:2px">More projects (Ejecto, Potluck, Levra, Halyard, Nokturn, Reckonz, Corolary, Cachet, SealedFi, Tanur): github.com/wngstnr-code</p>
+  <p class="muted" style="margin-top:2px">More projects (Potluck, Dayzro, Halyard, Nokturn, Reckonz, SealedFi, Laporin Aja!): github.com/wngstnr-code</p>
 
   <h2>Technical Skills</h2>
   <div class="skills">
     <p><b>Languages:</b> TypeScript, JavaScript, Solidity, Rust, Python, Go</p>
-    <p><b>Frontend:</b> Next.js, React, Tailwind CSS, Three.js, GSAP</p>
-    <p><b>Backend:</b> Node.js, Express, Fastify, Socket.IO, REST API, WebSocket</p>
-    <p><b>Database:</b> PostgreSQL, Supabase, Drizzle, MongoDB</p>
-    <p><b>Web3:</b> viem, wagmi, Foundry, Reown AppKit, Smart Contract Integration, Wallet Login (SIWE)</p>
+    <p><b>Smart Contracts:</b> Foundry (fork, fuzz &amp; invariant testing), Slither, EIP-712, ERC-4337, EIP-7702, EAS, Morpho</p>
+    <p><b>Web3 Integration:</b> viem, wagmi, Reown AppKit, Tether WDK, Wallet Login (SIWE)</p>
+    <p><b>Backend:</b> Node.js, Express, Fastify, FastAPI, Socket.IO, PostgreSQL, Supabase, Drizzle, MongoDB</p>
+    <p><b>Frontend:</b> Next.js, React, Tailwind CSS, Three.js</p>
   </div>
 
   <h2>Honors &amp; Awards</h2>
-  <div class="row"><span><b>Overall Winner &amp; WDK Track Winner — Tether Developers Cup 2026</b> <span class="sub">· Tether · $6,000 · Tarkam</span></span><span>Jul 2026</span></div>
-  <div class="row"><span><b>Privy Bounty Winner — Monad Metropolis</b> <span class="sub">· Privy · $5,000 · Levra</span></span><span>Nov 2026</span></div>
-  <div class="row"><span><b>3rd Place — ChainHack 2026</b> <span class="sub">· CCACC Hub · $700 · Snitch</span></span><span>Aug 2026</span></div>
-  <div class="row"><span><b>1st Place — Monad Blitz Jogja</b> <span class="sub">· Monad · $600 · PassChick</span></span><span>Apr 2026</span></div>
-  <div class="row"><span><b>Top 10 — Celo Proof of Ship</b> <span class="sub">· Celo · $250 · 1st ranked from Indonesia · PassChick</span></span><span>May 2026</span></div>
-  <div class="row"><span><b>UGM Representative — GEMASTIK XVIII 2025 (Software Development)</b> <span class="sub">· Laporin Aja!</span></span><span>Aug 2025</span></div>
+  <div class="row"><span><b>Overall Winner &amp; WDK Track Winner, Tether Developers Cup 2026</b> <span class="sub">(Tether, $6,000, Tarkam)</span></span><span>Jul 2026</span></div>
+  <div class="row"><span><b>Privy Bounty Winner, Monad Metropolis</b> <span class="sub">(Privy, $5,000, Levra)</span></span><span>Nov 2026</span></div>
+  <div class="row"><span><b>3rd Place, ChainHack 2026</b> <span class="sub">(CCACC Hub, $700, Snitch)</span></span><span>Aug 2026</span></div>
+  <div class="row"><span><b>1st Place, Monad Blitz Jogja</b> <span class="sub">(Monad, $600, PassChick)</span></span><span>Apr 2026</span></div>
+  <div class="row"><span><b>Top 10, Celo Proof of Ship</b> <span class="sub">(Celo, $250, 1st ranked from Indonesia, PassChick)</span></span><span>May 2026</span></div>
+  <div class="row"><span><b>UGM Representative, GEMASTIK XVIII 2025 (Software Development)</b> <span class="sub">(Laporin Aja!)</span></span><span>Aug 2025</span></div>
+
+  <h2>Organizational &amp; Committee Experience</h2>
+  <div class="row"><span><b>Sub Coordinator of Event</b> | <i>Open House DTETI UGM 2025, KMTETI FT UGM</i></span><span>Oct - Nov 2025</span></div>
+  <div class="row"><span><b>Staff of Equipment &amp; Consumption</b> | <i>Technocorner UGM and Find IT! UGM</i></span><span>Oct 2024 - Jun 2025</span></div>
+  <div class="row"><span><b>Staff of Event and Setting Man</b> | <i>Open House DTETI UGM 2024 and ENFORIAN 2024, KMTETI</i></span><span>Sep - Dec 2024</span></div>
 </body>
 </html>

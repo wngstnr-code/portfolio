@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>CV - Wangsit Nursyahada</title>
+<style>
+  @page { size: A4; margin: 9mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #111;
+    font-family: 'Times New Roman', Times, serif; font-size: 10.1pt; line-height: 1.24;
+  }
+  h1 { text-align: center; color: #1f3864; font-size: 21pt; letter-spacing: 0.5px; margin: 0; }
+  .headline { text-align: center; font-size: 10.5pt; margin: 1px 0 0; }
+  .contact { text-align: center; font-size: 9pt; color: #444; margin: 2px 0 6px; white-space: nowrap; }
+  .contact a { color: #1155cc; }
+  h2 {
+    color: #1f3864; font-size: 11.2pt; letter-spacing: 0.3px; text-transform: uppercase;
+    border-bottom: 1.4px solid #1f3864; padding-bottom: 1px; margin: 7px 0 3px;
+  }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row > span:last-child { white-space: nowrap; }
+  .sub { font-style: italic; color: #333; }
+  .entry { margin-bottom: 3px; }
+  ul { margin: 1px 0 0; padding-left: 18px; }
+  li { margin: 0; }
+  .skills p { margin: 0 0 1px; }
+  .muted { color: #444; }
+</style>
+</head>
+<body>
+  <h1>WANGSIT NURSYAHADA</h1>
+  <p class="headline">Software Engineer (Full Stack &amp; Smart Contract)</p>
+  <p class="contact">
+    Yogyakarta, Indonesia |
+    wangsitsada1234@gmail.com |
+    <a href="https://wngstnr.space">wngstnr.space</a> |
+    <a href="https://www.linkedin.com/in/wangsitnursyahada">linkedin.com/in/wangsitnursyahada</a> |
+    <a href="https://github.com/wngstnr-code">github.com/wngstnr-code</a>
+  </p>
+
+  <h2>Ringkasan Profil</h2>
+  <p>
+    Full stack dan smart contract engineer, mahasiswa Teknologi Informasi Universitas Gadjah Mada (angkatan 2024). Saya membangun
+    produk Web3 dari ujung ke ujung: smart contract Solidity yang teruji, backend TypeScript dengan login wallet dan settlement
+    on-chain, serta frontend Next.js, dengan produk yang sudah live di mainnet Monad dan Celo. Sejak 2025 saya telah mengikuti
+    16 hackathon dan kompetisi, meraih 5 penghargaan dan total hadiah $12,550, termasuk Overall Winner di Tether Developers Cup 2026.
+    Mencari posisi magang atau full-time sebagai Software Engineer atau Smart Contract Engineer.
+  </p>
+
+  <h2>Pendidikan</h2>
+  <div class="entry">
+    <div class="row"><b>Universitas Gadjah Mada</b><span>2024 - 2028 (perkiraan)</span></div>
+    <div class="row sub"><span>Sarjana Teknik, Teknologi Informasi</span><span>Yogyakarta, Indonesia</span></div>
+  </div>
+
+  <h2>Proyek</h2>
+  <div class="entry">
+    <div class="row"><b>Levra | Smart Contract Engineer</b><span>Okt 2026 - Sekarang</span></div>
+    <div class="row sub"><span>Proyek Tim: Margin account untuk saham tokenisasi di Monad</span><span>Solidity, Foundry, Morpho, KyberSwap</span></div>
+    <ul>
+      <li>Menulis kontrak inti untuk posisi long dengan leverage, short, dan lending dari satu akun, memakai flash loan Morpho dan
+        routing KyberSwap, dengan batas risiko yang diperketat sebelum pasar AS tutup.</li>
+      <li>Diuji dengan mainnet fork, fuzzing, invariant test, dan Slither di CI; men-deploy lima market dan satu vault USDC ke mainnet
+        Monad. Pemenang Privy Bounty di Monad Metropolis.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><b>Tarkam | Full Stack Engineer</b><span>Jun 2026 - Jul 2026</span></div>
+    <div class="row sub"><span>Proyek Individu: Escrow hadiah on-chain untuk turnamen sepak bola</span><span>Next.js, TypeScript, Solidity, Tether WDK</span></div>
+    <ul>
+      <li>Membangun aplikasi dari nol di atas wallet self-custodial Tether WDK, dengan kontrak escrow yang membutuhkan persetujuan
+        M-of-N tim untuk pencairan hadiah dan mengembalikan dana tim jika panitia menghilang.</li>
+      <li>Menambahkan onboarding tanpa gas dengan EIP-7702 dan ERC-4337 serta menulis 51 tes otomatis. Overall Winner dan WDK Track
+        Winner di Tether Developers Cup 2026.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><b>PassChick | Backend Engineer</b><span>Apr 2026 - Sekarang</span></div>
+    <div class="row sub"><span>Proyek Tim: Game arcade Web3 berbasis skill di mainnet Celo</span><span>Node.js, Express, TypeScript, Socket.IO, Solidity</span></div>
+    <ul>
+      <li>Membangun inti backend: login wallet SIWE, layanan settlement, gateway real-time Socket.IO, penandatanganan hasil EIP-712,
+        serta listener blockchain dengan recovery worker yang memutar ulang event yang terlewat.</li>
+      <li>Juara 1 Monad Blitz Jogja; Top 10 Celo Proof of Ship (proyek peringkat 1 dari Indonesia).</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><b>Snitch | Backend &amp; Smart Contract Engineer</b><span>Jul 2026 - Agt 2026</span></div>
+    <div class="row sub"><span>Proyek Tim: Atestasi kepatuhan EUDR yang tercabut otomatis di Base</span><span>Node.js, TypeScript, PostgreSQL, viem, EAS</span></div>
+    <ul>
+      <li>Menulis klien EAS untuk atestasi di Base, agen AI yang memeriksa klaim eksportir terhadap peringatan deforestasi dari satelit,
+        dan watcher yang mencabut atestasi saat ada bukti baru. Juara 3 ChainHack 2026.</li>
+    </ul>
+  </div>
+  <p class="muted" style="margin-top:2px">Proyek lainnya (Potluck, Dayzro, Halyard, Nokturn, Reckonz, SealedFi, Laporin Aja!): github.com/wngstnr-code</p>
+
+  <h2>Keahlian Teknis</h2>
+  <div class="skills">
+    <p><b>Bahasa Pemrograman:</b> TypeScript, JavaScript, Solidity, Rust, Python, Go</p>
+    <p><b>Smart Contract:</b> Foundry (fork, fuzz &amp; invariant testing), Slither, EIP-712, ERC-4337, EIP-7702, EAS, Morpho</p>
+    <p><b>Integrasi Web3:</b> viem, wagmi, Reown AppKit, Tether WDK, Wallet Login (SIWE)</p>
+    <p><b>Backend:</b> Node.js, Express, Fastify, FastAPI, Socket.IO, PostgreSQL, Supabase, Drizzle, MongoDB</p>
+    <p><b>Frontend:</b> Next.js, React, Tailwind CSS, Three.js</p>
+  </div>
+
+  <h2>Prestasi &amp; Penghargaan</h2>
+  <div class="row"><span><b>Overall Winner &amp; WDK Track Winner, Tether Developers Cup 2026</b> <span class="sub">(Tether, $6,000, Tarkam)</span></span><span>Jul 2026</span></div>
+  <div class="row"><span><b>Pemenang Privy Bounty, Monad Metropolis</b> <span class="sub">(Privy, $5,000, Levra)</span></span><span>Nov 2026</span></div>
+  <div class="row"><span><b>Juara 3, ChainHack 2026</b> <span class="sub">(CCACC Hub, $700, Snitch)</span></span><span>Agt 2026</span></div>
+  <div class="row"><span><b>Juara 1, Monad Blitz Jogja</b> <span class="sub">(Monad, $600, PassChick)</span></span><span>Apr 2026</span></div>
+  <div class="row"><span><b>Top 10, Celo Proof of Ship</b> <span class="sub">(Celo, $250, peringkat 1 dari Indonesia, PassChick)</span></span><span>Mei 2026</span></div>
+  <div class="row"><span><b>Perwakilan UGM, GEMASTIK XVIII 2025 (Pengembangan Perangkat Lunak)</b> <span class="sub">(Laporin Aja!)</span></span><span>Agt 2025</span></div>
+
+  <h2>Pengalaman Organisasi &amp; Kepanitiaan</h2>
+  <div class="row"><span><b>Sub Koordinator Divisi Acara</b> | <i>Open House DTETI UGM 2025, KMTETI FT UGM</i></span><span>Okt - Nov 2025</span></div>
+  <div class="row"><span><b>Staf Perlengkapan &amp; Konsumsi</b> | <i>Technocorner UGM dan Find IT! UGM</i></span><span>Okt 2024 - Jun 2025</span></div>
+  <div class="row"><span><b>Staf Acara dan Setting Man</b> | <i>Open House DTETI UGM 2024 dan ENFORIAN 2024, KMTETI</i></span><span>Sep - Des 2024</span></div>
+</body>
+</html>
